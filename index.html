@@ -19,7 +19,7 @@
       --footer: #162232;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #f5f6f8; color: var(--ink); padding-bottom: 112px; }
+    body { margin: 0; background: #f5f6f8; color: var(--ink); padding-bottom: 40px; }
 
     header {
       position: sticky; top: 0; z-index: 40;
@@ -53,21 +53,17 @@
       border-radius: 10px; padding: 11px 13px; margin-bottom: 6px; font-weight: 800; cursor: pointer; color: var(--ink);
     }
 
-    .hero-banner {
-      height: 124px;
-      background: linear-gradient(180deg, rgba(11,77,162,0.82), rgba(22,34,50,0.92));
-      color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px;
-    }
+    .strip { height: 116px; background: linear-gradient(180deg, #567698 0%, #374f6b 100%); }
     .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
     .page { display: none; }
     .page.active { display: block; }
 
     .booking-card {
-      max-width: 560px; margin: -48px auto 20px; background: var(--yellow);
+      max-width: 560px; margin: -54px auto 20px; background: var(--yellow);
       border-radius: 18px; padding: 18px 16px; box-shadow: 0 10px 24px rgba(0,0,0,0.16);
     }
     .lbl { display: block; font-size: 13px; font-weight: 800; margin: 10px 0 5px; color: #111827; }
-    select, input, textarea {
+    select, input {
       width: 100%; padding: 11px 12px; border-radius: 10px;
       border: 1px solid #d1d5db; background: #fff; font-size: 14px; color: #111827;
     }
@@ -112,21 +108,13 @@
     .loc-card { display: flex; gap: 12px; align-items: flex-start; }
     .loc-badge { width: 42px; height: 42px; border-radius: 12px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
 
-    .summary-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      background: #fff; border-top-left-radius: 20px; border-top-right-radius: 20px;
-      box-shadow: 0 -6px 24px rgba(0,0,0,0.12); padding: 12px 16px;
-    }
-    .summary-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .continue-btn { background: var(--coral); color: #fff; border: none; border-radius: 12px; padding: 12px 20px; font-size: 15px; font-weight: 800; cursor: pointer; }
-
-    footer { background: var(--footer); color: #e5e7eb; padding: 28px 16px 104px; margin-top: 28px; }
+    footer { background: var(--footer); color: #e5e7eb; padding: 28px 16px 40px; margin-top: 28px; }
     .footer-grid { max-width: 720px; margin: 18px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; text-align: start; font-size: 13px; }
     .footer-grid a { display: block; color: #cbd5e1; text-decoration: none; margin-bottom: 6px; }
     .pay-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0; font-size: 11px; font-weight: 800; }
     .pay-chip { background: #fff; color: #111827; padding: 5px 10px; border-radius: 6px; }
     .info-fab {
-      position: fixed; bottom: 92px; inset-inline-start: 16px; width: 44px; height: 44px;
+      position: fixed; bottom: 20px; inset-inline-start: 16px; width: 44px; height: 44px;
       border-radius: 50%; border: none; background: #fff; color: var(--blue);
       font-family: Georgia, serif; font-style: italic; font-size: 22px; font-weight: 700;
       box-shadow: 0 6px 18px rgba(0,0,0,0.2); cursor: pointer; z-index: 55;
@@ -157,12 +145,7 @@
     </div>
   </div>
 
-  <div class="hero-banner">
-    <div>
-      <div style="font-size:20px;font-weight:900;" data-t="hero_title"></div>
-      <div style="font-size:13px;opacity:.92;" data-t="hero_sub"></div>
-    </div>
-  </div>
+  <div class="strip"></div>
 
   <section class="page active" id="page-home">
     <div class="booking-card">
@@ -298,23 +281,12 @@
 
   <button class="info-fab" onclick="alert('SOVANA10 = -10%')">i</button>
 
-  <div class="summary-bar">
-    <div class="summary-inner">
-      <div>
-        <div style="font-size:11px;font-weight:800;color:var(--muted);" data-t="total_res"></div>
-        <div id="barTotal" class="price-red">0.00 MAD</div>
-      </div>
-      <button class="continue-btn" onclick="goPage('booking')" data-t="book_now"></button>
-    </div>
-  </div>
-
   <script>
     const FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="150"><rect width="320" height="150" rx="12" fill="#e5e7eb"/><text x="160" y="80" text-anchor="middle" font-family="Arial" font-size="16" fill="#374151">Sovana Car</text></svg>');
     const WHATSAPP_NUMBER = "212600000000";
     const DICT = {
       ar: {
         dir:"rtl", home:"الرئيسية", cars:"الأسطول", booking:"تأكيد طلب الحجز", admin:"لوحة الإدارة",
-        hero_title:"Sovana Car — النواصر ومطار محمد الخامس", hero_sub:"استلام سريع • بدون رسوم خفية • دعم 24/7",
         pickup:"موقع الاستلام", diff_drop:"أرغب في إعادة السيارة إلى موقع مختلف", pickup_date:"تاريخ الالتحاق", return_date:"تاريخ العودة",
         change_booking:"تغيير حجزي", promo_hint:"لدي رمز خصم: SOVANA10 (-10%)", search_now:"ابحث الآن",
         rev_1:"خدمة ممتازة والسيارات بحالة جيدة. الاستلام في مطار محمد الخامس كان سريعاً جداً.",
@@ -328,12 +300,11 @@
         why_book:"لماذا يجب عليك الحجز معنا؟", b1:"أسعار تنافسية وعروض واضحة.", b2:"سيارات مفحوصة ومؤمنة.", b3:"مواعيد مرنة للاستلام والتسليم.", b4:"دعم مستمر قبل وأثناء فترة الكراء.",
         full_name:"الاسم الكامل", phone:"رقم الهاتف / واتساب", confirm_booking:"تأكيد الحجز",
         footer_note:"هدفنا تقديم خدمة كراء سيارات موثوقة بأسعار واضحة في النواصر ومطار محمد الخامس.",
-        destinations:"أشهر الوجهات", help_booking:"المساعدة والحجز", total_res:"إجمالي الحجز", book_now:"احجز الآن ‹", select:"احجز الآن",
+        destinations:"أشهر الوجهات", help_booking:"المساعدة والحجز", select:"احجز الآن",
         per_day:"/ يوم", days_lbl:"أيام", send_wa:"إرسال عبر WhatsApp", no_bookings:"لا توجد حجوزات مسجلة بعد."
       },
       fr: {
         dir:"ltr", home:"Accueil", cars:"Flotte", booking:"Confirmation de réservation", admin:"Admin",
-        hero_title:"Sovana Car — Nouaceur & Aéroport Mohammed V", hero_sub:"Prise en charge rapide • Sans frais cachés • 24/7",
         pickup:"Lieu de prise en charge", diff_drop:"Retour dans une autre agence", pickup_date:"Date de départ", return_date:"Date de retour",
         change_booking:"Modifier ma réservation", promo_hint:"Code promo : SOVANA10 (-10%)", search_now:"Rechercher",
         rev_1:"Service sérieux et véhicules propres. Accueil rapide à l'aéroport Mohammed V.",
@@ -347,12 +318,11 @@
         why_book:"Pourquoi réserver avec nous ?", b1:"Tarifs compétitifs et transparents.", b2:"Véhicules contrôlés et assurés.", b3:"Horaires flexibles.", b4:"Assistance continue.",
         full_name:"Nom complet", phone:"Téléphone / WhatsApp", confirm_booking:"Confirmer la réservation",
         footer_note:"Location de voitures fiable à Nouaceur et à l'aéroport Mohammed V.",
-        destinations:"Destinations", help_booking:"Aide & Réservation", total_res:"TOTAL RÉSERVATION", book_now:"Réserver ›", select:"Réserver",
+        destinations:"Destinations", help_booking:"Aide & Réservation", select:"Réserver",
         per_day:"/ jour", days_lbl:"jours", send_wa:"Envoyer sur WhatsApp", no_bookings:"Aucune réservation enregistrée."
       },
       en: {
         dir:"ltr", home:"Home", cars:"Fleet", booking:"Booking Confirmation", admin:"Admin",
-        hero_title:"Sovana Car — Nouaceur & Mohammed V Airport", hero_sub:"Fast pickup • No hidden fees • 24/7 support",
         pickup:"Pickup location", diff_drop:"Different drop-off location", pickup_date:"Pickup date", return_date:"Return date",
         change_booking:"Manage booking", promo_hint:"Promo code: SOVANA10 (-10%)", search_now:"Search Now",
         rev_1:"Smooth service and clean cars. Fast handover near Mohammed V Airport.",
@@ -366,7 +336,7 @@
         why_book:"Why Book With Us?", b1:"Competitive, transparent pricing.", b2:"Inspected and insured vehicles.", b3:"Flexible pickup/return times.", b4:"Ongoing support.",
         full_name:"Full name", phone:"Phone / WhatsApp", confirm_booking:"Confirm Booking",
         footer_note:"Reliable car rental in Nouaceur and at Mohammed V Airport.",
-        destinations:"Destinations", help_booking:"Help & Booking", total_res:"TOTAL RESERVATION", book_now:"Book Now ›", select:"Book Now",
+        destinations:"Destinations", help_booking:"Help & Booking", select:"Book Now",
         per_day:"/ day", days_lbl:"days", send_wa:"Send on WhatsApp", no_bookings:"No bookings saved yet."
       }
     };
@@ -430,15 +400,15 @@
       const promo = (document.getElementById("promoCode").value || "").trim().toUpperCase() === "SOVANA10" ? 0.9 : 1;
       const total = (selectedCar.price * days * promo).toFixed(2);
       const loc = document.getElementById("pickupLoc").value;
-      document.getElementById("barTotal").textContent = `${total} MAD`;
       document.getElementById("bookingSummary").innerHTML = `${selectedCar.name} • ${loc} • ${days} ${t.days_lbl} • ${total} MAD`;
+      return total;
     }
     function confirmBooking() {
       const t = DICT[lang];
       const name = document.getElementById("cName").value.trim() || "Client";
       const phone = document.getElementById("cPhone").value.trim() || "-";
       const ref = "SVC-" + Math.floor(100000 + Math.random() * 900000);
-      const total = document.getElementById("barTotal").textContent;
+      const total = renderTotal() + " MAD";
       const loc = document.getElementById("pickupLoc").value;
       bookings.unshift({ ref, name, phone, car: selectedCar.name, loc, total });
       localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
