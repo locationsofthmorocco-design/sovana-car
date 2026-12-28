@@ -1,41 +1,179 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sovana Car — Nouaceur</title>
+  <title>Sovana Car — كراء السيارات بالنواصر</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0; background: #111; color: #fff; }
-    header { background: #e61e2a; padding: 18px; text-align: center; font-weight: 700; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 20px; max-width: 900px; margin: auto; }
-    .card { background: #1c1c1c; border-radius: 12px; overflow: hidden; border: 1px solid #333; }
-    .card img { width: 100%; height: 170px; object-fit: cover; display: block; }
-    .card .body { padding: 14px; }
-    button { width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #00b84c; color: #fff; font-weight: 700; cursor: pointer; }
+    :root { --bg:#0d0f12; --card:#161a20; --line:#28303b; --red:#d91e2a; --green:#00a859; --txt:#f4f6f8; --muted:#a7b1bd; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--txt); }
+    header { position:sticky; top:0; z-index:20; background:rgba(13,15,18,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .nav { max-width:1100px; margin:auto; padding:14px 18px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.1rem; }
+    .badge { width:14px; height:14px; border-radius:50%; background:var(--red); box-shadow:0 0 0 3px var(--green); }
+    .links { display:flex; gap:14px; font-size:.92rem; }
+    .links a { color:var(--muted); text-decoration:none; }
+    .hero { max-width:1100px; margin:24px auto 12px; padding:0 18px; }
+    .hero-box { background:linear-gradient(135deg, rgba(217,30,42,.22), rgba(0,168,89,.14)), var(--card); border:1px solid var(--line); border-radius:18px; padding:26px 22px; }
+    .hero-box h1 { margin:0 0 8px; font-size:clamp(1.5rem,3vw,2.2rem); }
+    .hero-box p { margin:0 0 18px; color:var(--muted); line-height:1.6; }
+    .controls { display:grid; grid-template-columns:2fr 1fr 1fr; gap:10px; }
+    input, select { width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:#0f1318; color:var(--txt); }
+    .section { max-width:1100px; margin:22px auto; padding:0 18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+    .card img { width:100%; height:190px; object-fit:cover; background:#101317; display:block; }
+    .card-body { padding:16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .price { color:#4ade80; font-weight:800; }
+    .meta { color:var(--muted); font-size:.88rem; }
+    .btn { margin-top:auto; width:100%; padding:11px; border:0; border-radius:10px; background:var(--red); color:#fff; font-weight:700; cursor:pointer; }
+    .btn:hover { background:#b91621; }
+    .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .modal { position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; align-items:center; justify-content:center; padding:16px; z-index:50; }
+    .modal.open { display:flex; }
+    .sheet { width:100%; max-width:440px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; display:grid; gap:10px; }
+    .row { display:flex; gap:8px; }
+    .btn-green { background:var(--green); color:#fff; border:0; border-radius:10px; padding:11px; font-weight:700; cursor:pointer; flex:1; }
+    .btn-ghost { background:#242b35; color:#fff; border:0; border-radius:10px; padding:11px; cursor:pointer; }
+    footer { max-width:1100px; margin:34px auto 24px; padding:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; text-align:center; }
+    @media (max-width:720px) { .controls { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
-  <header>Sovana Car — كراء السيارات بالنواصر</header>
-  <main class="grid">
-    <div class="card">
-      <img src="dacia-logan.png" alt="Dacia Logan" />
-      <div class="body">
-        <h3>Dacia Logan</h3>
-        <button onclick="book('Dacia Logan')">احجز الآن</button>
+  <header>
+    <div class="nav">
+      <div class="brand"><span class="badge"></span> Sovana Car</div>
+      <nav class="links">
+        <a href="#fleet">الأسطول</a>
+        <a href="#services">الخدمات</a>
+        <a href="#contact">التواصل</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <h1>كراء السيارات بالنواصر ومطار محمد الخامس</h1>
+      <p>حجز سريع، تسليم مرن، وأسعار واضحة بالدرهم المغربي مع تأكيد فوري.</p>
+      <div class="controls">
+        <input id="q" type="search" placeholder="ابحث عن سيارة (Logan, i10...)" oninput="renderCars()" />
+        <select id="gear" onchange="renderCars()">
+          <option value="all">كل نواقل الحركة</option>
+          <option value="يدوي">يدوي</option>
+          <option value="أوتوماتيك">أوتوماتيك</option>
+        </select>
+        <select id="sort" onchange="renderCars()">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="asc">الأرخص أولاً</option>
+          <option value="desc">الأغلى أولاً</option>
+        </select>
       </div>
     </div>
-    <div class="card">
-      <img src="hyundai-i10.png" alt="Hyundai i10" />
-      <div class="body">
-        <h3>Hyundai i10</h3>
-        <button onclick="book('Hyundai i10')">احجز الآن</button>
-      </div>
+  </section>
+
+  <section id="fleet" class="section">
+    <h2>الأسطول المتوفر</h2>
+    <div id="cars" class="grid"></div>
+  </section>
+
+  <section id="services" class="section">
+    <h2>لماذا Sovana Car؟</h2>
+    <div class="info-grid">
+      <div class="box"><strong>تسليم في المطار</strong><p class="meta">استلام وتسليم قريب من النواصر ومطار محمد الخامس.</p></div>
+      <div class="box"><strong>تأمين وشفافية</strong><p class="meta">شروط واضحة بدون مفاجآت عند الاستلام.</p></div>
+      <div class="box"><strong>دعم مستمر</strong><p class="meta">متابعة سريعة قبل وأثناء فترة الكراء.</p></div>
     </div>
-  </main>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="box">
+      <strong>الموقع:</strong> النواصر، الدار البيضاء — المغرب
+      <div class="meta" style="margin-top:6px;">للطلبات الخاصة أو العقود الطويلة، استعمل زر «احجز الآن» على السيارة المطلوبة.</div>
+    </div>
+  </section>
+
+  <div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+    <form class="sheet" onsubmit="submitBooking(event)">
+      <h3 id="modalTitle" style="margin:0;">طلب حجز</h3>
+      <input id="clientName" required placeholder="الاسم الكامل" />
+      <input id="clientPhone" required placeholder="رقم الهاتف (مثال: 06...)" />
+      <div class="row">
+        <input id="days" type="number" min="1" value="3" required onchange="updateTotal()" placeholder="عدد الأيام" />
+        <input id="pickup" value="النواصر / المطار" required placeholder="مكان الاستلام" />
+      </div>
+      <div id="totalBox" class="meta"></div>
+      <div class="row">
+        <button type="submit" class="btn-green">تأكيد الحجز</button>
+        <button type="button" class="btn-ghost" onclick="closeModal()">إلغاء</button>
+      </div>
+      <div id="statusMsg" class="price"></div>
+    </form>
+  </div>
+
+  <footer>Sovana Car — جميع الحقوق محفوظة</footer>
+
   <script>
-    function book(car) {
-      alert("تم تسجيل طلب حجز: " + car);
+    const FLEET = [
+      { id:"logan", name:"Dacia Logan", price:300, gear:"يدوي", fuel:"مازوط", img:"dacia-logan.png" },
+      { id:"i10", name:"Hyundai i10", price:280, gear:"أوتوماتيك", fuel:"بنزين", img:"hyundai-i10.png" }
+    ];
+    let selectedCar = null;
+
+    function renderCars() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const gear = document.getElementById("gear").value;
+      const sort = document.getElementById("sort").value;
+      let list = FLEET.filter(c =>
+        (!q || c.name.toLowerCase().includes(q)) &&
+        (gear === "all" || c.gear === gear)
+      );
+      if (sort === "asc") list.sort((a,b) => a.price - b.price);
+      if (sort === "desc") list.sort((a,b) => b.price - a.price);
+
+      const container = document.getElementById("cars");
+      container.innerHTML = list.map(c => `
+        <article class="card">
+          <img src="${c.img}" alt="${c.name}" onerror="this.alt='الصورة غير متوفرة حالياً'" />
+          <div class="card-body">
+            <div class="top"><strong>${c.name}</strong><span class="price">${c.price} DH / يوم</span></div>
+            <div class="meta">${c.gear} • ${c.fuel}</div>
+            <button class="btn" onclick="openModal('${c.id}')">احجز الآن</button>
+          </div>
+        </article>
+      `).join("") || "<p class='meta'>لا توجد سيارات مطابقة للبحث.</p>";
     }
+
+    function openModal(id) {
+      selectedCar = FLEET.find(c => c.id === id);
+      document.getElementById("modalTitle").textContent = "حجز " + selectedCar.name;
+      document.getElementById("statusMsg").textContent = "";
+      updateTotal();
+      document.getElementById("modal").classList.add("open");
+    }
+    function closeModal() { document.getElementById("modal").classList.remove("open"); }
+    function updateTotal() {
+      const days = Math.max(1, Number(document.getElementById("days").value || 1));
+      document.getElementById("totalBox").textContent = "المجموع التقديري: " + (days * selectedCar.price) + " DH";
+    }
+    function submitBooking(e) {
+      e.preventDefault();
+      const bookings = JSON.parse(localStorage.getItem("sovana_bookings") || "[]");
+      bookings.push({
+        car: selectedCar.name,
+        name: document.getElementById("clientName").value.trim(),
+        phone: document.getElementById("clientPhone").value.trim(),
+        days: Number(document.getElementById("days").value),
+        pickup: document.getElementById("pickup").value.trim(),
+        date: new Date().toISOString()
+      });
+      localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
+      document.getElementById("statusMsg").textContent = "تم تسجيل طلب الحجز محلياً بنجاح.";
+    }
+    renderCars();
   </script>
 </body>
 </html>
