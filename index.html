@@ -1,48 +1,46 @@
+
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sovana Car — Drive more Pay less</title>
+  <title>Sovana Car — Choose a vehicle</title>
   <style>
     :root {
       --red: #d93848;
-      --coral: #e94b5a;
       --navy: #0b4da2;
       --blue: #1e88e5;
-      --yellow: #ffd600;
-      --green: #00c853;
-      --ink: #2b2f36;
+      --ink: #1f2937;
       --muted: #6b7280;
-      --row: #f7f8fa;
+      --bg: #f5f6f8;
       --border: #e5e7eb;
       --footer: #162232;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #f5f6f8; color: var(--ink); padding-bottom: 40px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 48px; }
 
     header {
       position: sticky; top: 0; z-index: 40;
       background: #fff; border-bottom: 1px solid var(--border);
       padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
     }
-    .logo { font-size: 24px; font-weight: 900; color: var(--red); cursor: pointer; line-height: 1; }
-    .logo span { color: #1f2937; font-weight: 800; }
+    .logo { font-size: 25px; font-weight: 900; color: var(--red); cursor: pointer; line-height: 1; }
+    .logo span { color: #374151; font-weight: 800; }
     .logo small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
-    .hdr-right { display: flex; align-items: center; gap: 8px; position: relative; }
+    .hdr-right { display: flex; align-items: center; gap: 10px; position: relative; }
     .lang-pill {
-      height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid #d1d5db;
-      background: #f9fafb; font-size: 12px; font-weight: 800; cursor: pointer;
+      height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .lang-menu {
-      display: none; position: absolute; top: 40px; inset-inline-end: 0;
+      display: none; position: absolute; top: 42px; inset-inline-end: 0;
       background: #fff; border: 1px solid var(--border); border-radius: 12px;
-      padding: 4px; box-shadow: 0 8px 20px rgba(0,0,0,0.14); z-index: 60;
+      padding: 4px; box-shadow: 0 10px 24px rgba(0,0,0,0.14); z-index: 60;
     }
     .lang-menu.open { display: flex; flex-direction: column; gap: 2px; }
     .lang-opt { border: none; background: transparent; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .lang-opt.active { background: var(--red); color: #fff; }
-    .burger { background: #f9fafb; border: 1px solid var(--border); border-radius: 10px; font-size: 22px; cursor: pointer; color: #111827; padding: 3px 9px; }
+    .burger { background: none; border: none; font-size: 26px; cursor: pointer; color: #111827; padding: 2px 6px; }
 
     .drawer { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 80; padding: 16px; }
     .drawer.open { display: flex; justify-content: center; align-items: flex-start; }
@@ -53,83 +51,85 @@
       border-radius: 10px; padding: 11px 13px; margin-bottom: 6px; font-weight: 800; cursor: pointer; color: var(--ink);
     }
 
-    .strip { height: 116px; background: linear-gradient(180deg, #567698 0%, #374f6b 100%); }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .strip { height: 68px; background: linear-gradient(180deg, #567698 0%, #374f6b 100%); }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
     .page { display: none; }
     .page.active { display: block; }
 
-    .booking-card {
-      max-width: 560px; margin: -54px auto 20px; background: var(--yellow);
-      border-radius: 18px; padding: 18px 16px; box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    h1.fleet-title { margin: 0; font-size: 32px; font-weight: 800; color: #111827; }
+    h1.fleet-title span { display: inline-block; border-bottom: 3.5px solid var(--red); padding-bottom: 3px; }
+    .filter-btn {
+      width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
+      background: #fff; color: var(--navy); font-size: 20px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,0.05);
     }
-    .lbl { display: block; font-size: 13px; font-weight: 800; margin: 10px 0 5px; color: #111827; }
+
+    .filter-panel {
+      display: none; background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 16px; gap: 10px;
+    }
+    .filter-panel.open { display: grid; grid-template-columns: 1fr 1fr; }
     select, input {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid #d1d5db; background: #fff; font-size: 14px; color: #111827;
     }
-    .row-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
-    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; font-weight: 700; }
-    .check-row input { width: 18px; height: 18px; }
-    .helper-row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; font-weight: 800; }
-    .helper-row a { color: var(--navy); text-decoration: none; }
 
-    .btn-green {
-      width: 100%; margin-top: 14px; background: var(--green); color: #fff;
-      border: none; border-radius: 999px; padding: 14px; font-size: 16px; font-weight: 900; cursor: pointer;
+    .car-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 20px;
+      padding: 20px 18px; margin-bottom: 18px; box-shadow: 0 6px 18px rgba(15,23,42,0.06);
     }
-    .btn-outline {
-      background: #fff; color: var(--navy); border: 2px solid var(--navy);
-      border-radius: 999px; padding: 8px 16px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-block;
-    }
-
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 12px; }
-    .section-head h2 { margin: 0; font-size: 22px; font-weight: 900; }
-    .section-head button { background: none; border: none; color: var(--navy); font-weight: 800; cursor: pointer; }
-
-    .reviews-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .card {
-      background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-    .stars { color: #16a34a; font-weight: 900; margin-bottom: 6px; }
-
-    .featured-card { border-top: 4px solid var(--red); }
-    .car-cat { color: var(--red); font-weight: 800; font-size: 14px; }
-    .car-name { font-size: 21px; font-weight: 900; margin: 4px 0 8px; }
+    .car-cat { color: var(--red); font-weight: 800; font-size: 14px; margin-bottom: 4px; }
+    .car-name { font-size: 24px; font-weight: 900; color: #111827; line-height: 1.2; }
+    .car-sub { color: var(--muted); font-size: 14px; margin-top: 4px; margin-bottom: 14px; }
     .img-box {
-      background: #f3f4f6; border-radius: 12px; height: 170px;
-      display: flex; align-items: center; justify-content: center; margin: 10px 0; overflow: hidden;
+      background: #f3f4f6; border-radius: 14px; height: 175px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 16px; overflow: hidden;
     }
     .img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12px; font-weight: 700; color: #374151; margin: 10px 0 14px; }
-    .spec-item { background: var(--row); border-radius: 8px; padding: 8px; text-align: center; }
-    .price-red { color: var(--red); font-size: 20px; font-weight: 900; }
 
-    .loc-card { display: flex; gap: 12px; align-items: flex-start; }
-    .loc-badge { width: 42px; height: 42px; border-radius: 12px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
+    .specs-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px;
+      margin-bottom: 18px; font-size: 14px; font-weight: 600; color: #1f2937;
+    }
+    .spec { display: flex; align-items: center; gap: 7px; }
+    .spec i { color: var(--blue); font-style: normal; font-weight: 900; font-size: 16px; }
 
-    footer { background: var(--footer); color: #e5e7eb; padding: 28px 16px 40px; margin-top: 28px; }
-    .footer-grid { max-width: 720px; margin: 18px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; text-align: start; font-size: 13px; }
-    .footer-grid a { display: block; color: #cbd5e1; text-decoration: none; margin-bottom: 6px; }
-    .pay-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0; font-size: 11px; font-weight: 800; }
-    .pay-chip { background: #fff; color: #111827; padding: 5px 10px; border-radius: 6px; }
+    .book-btn {
+      background: #fff; color: var(--navy); border: 2px solid var(--navy);
+      border-radius: 12px; padding: 11px 22px; font-size: 15px; font-weight: 800; cursor: pointer;
+      text-decoration: none; display: inline-block;
+    }
+    .book-btn:hover { background: var(--navy); color: #fff; }
+
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+    }
+    .lbl { display: block; font-size: 13px; font-weight: 800; margin: 12px 0 6px; }
+    .btn-primary {
+      width: 100%; margin-top: 14px; background: var(--navy); color: #fff;
+      border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+
+    footer { background: var(--footer); color: #e5e7eb; padding: 26px 16px; text-align: center; margin-top: 32px; }
     .info-fab {
-      position: fixed; bottom: 20px; inset-inline-start: 16px; width: 44px; height: 44px;
+      position: fixed; bottom: 18px; inset-inline-end: 18px; width: 46px; height: 46px;
       border-radius: 50%; border: none; background: #fff; color: var(--blue);
       font-family: Georgia, serif; font-style: italic; font-size: 22px; font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.2); cursor: pointer; z-index: 55;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.22); cursor: pointer; z-index: 55;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="logo" onclick="goPage('home')">Sovana<span>Car</span><small>Drive more Pay less</small></div>
+    <div class="logo" onclick="goPage('fleet')">Sovana<span>Car</span><small>Drive more Pay less</small></div>
     <div class="hdr-right">
-      <button type="button" class="lang-pill" id="langBtn" onclick="toggleLang()">🌐 AR ▾</button>
+      <button type="button" class="lang-pill" id="langBtn" onclick="toggleLang()">🌐 EN ▾</button>
       <div class="lang-menu" id="langMenu">
-        <button type="button" class="lang-opt active" data-l="ar" onclick="setLang('ar')">AR</button>
+        <button type="button" class="lang-opt active" data-l="en" onclick="setLang('en')">EN</button>
         <button type="button" class="lang-opt" data-l="fr" onclick="setLang('fr')">FR</button>
-        <button type="button" class="lang-opt" data-l="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-opt" data-l="ar" onclick="setLang('ar')">AR</button>
       </div>
       <button type="button" class="burger" onclick="toggleDrawer(true)">☰</button>
     </div>
@@ -138,8 +138,7 @@
   <div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer(false)">
     <div class="drawer-card">
       <div class="drawer-top"><strong>Sovana Car</strong><button class="burger" onclick="toggleDrawer(false)">✕</button></div>
-      <button class="drawer-link" onclick="nav('home')" data-t="home"></button>
-      <button class="drawer-link" onclick="nav('cars')" data-t="cars"></button>
+      <button class="drawer-link" onclick="nav('fleet')" data-t="fleet"></button>
       <button class="drawer-link" onclick="nav('booking')" data-t="booking"></button>
       <button class="drawer-link" onclick="nav('admin')" data-t="admin"></button>
     </div>
@@ -147,90 +146,39 @@
 
   <div class="strip"></div>
 
-  <section class="page active" id="page-home">
-    <div class="booking-card">
-      <label class="lbl" data-t="pickup"></label>
-      <select id="pickupLoc">
-        <option data-t="loc_cmn"></option>
-        <option data-t="loc_casa"></option>
-        <option data-t="loc_rak"></option>
-        <option data-t="loc_rba"></option>
-        <option data-t="loc_tng"></option>
-      </select>
-      <label class="check-row"><input type="checkbox" id="diffDrop" /> <span data-t="diff_drop"></span></label>
-      <label class="lbl" data-t="pickup_date"></label>
-      <div class="row-2">
-        <input type="date" id="dStart" value="2027-01-01" onchange="renderTotal()" />
-        <select id="tStart"><option>10:00</option><option selected>21:00</option></select>
-      </div>
-      <label class="lbl" data-t="return_date"></label>
-      <div class="row-2">
-        <input type="date" id="dEnd" value="2027-01-07" onchange="renderTotal()" />
-        <select id="tEnd"><option>10:00</option><option selected>21:00</option></select>
-      </div>
-      <div class="helper-row">
-        <a href="#fleet" onclick="goPage('cars');return false;" data-t="change_booking"></a>
-        <span data-t="promo_hint"></span>
-      </div>
-      <input type="text" id="promoCode" placeholder="SOVANA10" oninput="renderTotal()" style="margin-top:8px" />
-      <button class="btn-green" onclick="goPage('cars')" data-t="search_now"></button>
-    </div>
-
+  <section class="page active" id="page-fleet">
     <div class="wrap">
-      <div class="reviews-strip">
-        <div class="card">
-          <div class="stars">★★★★★ 5.00 / 5</div>
-          <p style="margin:0;font-size:13px;line-height:1.6;" data-t="rev_1"></p>
-        </div>
-        <div class="card">
-          <div class="stars">★★★★★ 5.00 / 5</div>
-          <p style="margin:0;font-size:13px;line-height:1.6;" data-t="rev_2"></p>
-        </div>
+      <div class="title-row">
+        <h1 class="fleet-title"><span data-t="choose_vehicle"></span></h1>
+        <button type="button" class="filter-btn" onclick="toggleFilter()" aria-label="Filter">⚙</button>
       </div>
 
-      <div class="section-head">
-        <h2 data-t="featured_title"></h2>
-        <button onclick="goPage('cars')" data-t="all_cars"></button>
-      </div>
-      <div id="featuredFleet"></div>
-
-      <div class="section-head"><h2 data-t="locations_title"></h2></div>
-      <div class="card loc-card"><div class="loc-badge">✈</div><div><strong data-t="loc_cmn"></strong><p style="margin:4px 0 0;font-size:13px;color:var(--muted);" data-t="loc_cmn_desc"></p></div></div>
-      <div class="card loc-card"><div class="loc-badge">🏙</div><div><strong data-t="loc_casa"></strong><p style="margin:4px 0 0;font-size:13px;color:var(--muted);" data-t="loc_casa_desc"></p></div></div>
-      <div class="card loc-card"><div class="loc-badge">✈</div><div><strong data-t="loc_other"></strong><p style="margin:4px 0 0;font-size:13px;color:var(--muted);" data-t="loc_other_desc"></p></div></div>
-
-      <div class="card">
-        <h3 style="margin:0 0 8px;" data-t="why_us"></h3>
-        <p style="margin:0;font-size:14px;line-height:1.7;color:#374151;" data-t="why_us_text"></p>
+      <div class="filter-panel" id="filterPanel">
+        <select id="catFilter" onchange="renderFleet()">
+          <option value="all">All categories</option>
+          <option value="Compact">Compact</option>
+          <option value="Economy">Economy</option>
+        </select>
+        <select id="gearFilter" onchange="renderFleet()">
+          <option value="all">All gearboxes</option>
+          <option value="Manual">Manual</option>
+          <option value="Automatic">Automatic</option>
+        </select>
       </div>
 
-      <div class="card">
-        <h3 style="margin:0 0 8px;" data-t="why_book"></h3>
-        <ul style="margin:0;padding-inline-start:18px;line-height:1.8;font-size:14px;color:#374151;">
-          <li data-t="b1"></li>
-          <li data-t="b2"></li>
-          <li data-t="b3"></li>
-          <li data-t="b4"></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="page" id="page-cars">
-    <div class="wrap">
-      <div class="section-head"><h2 data-t="cars"></h2><button onclick="goPage('home')" data-t="home"></button></div>
-      <div id="allFleet"></div>
+      <div id="fleetList"></div>
     </div>
   </section>
 
   <section class="page" id="page-booking">
     <div class="wrap">
       <div class="card">
-        <h2 style="margin-top:0;" data-t="booking"></h2>
+        <div class="car-cat" id="bkCat"></div>
+        <h2 id="bkCar" style="margin:4px 0 12px;"></h2>
         <label class="lbl" data-t="full_name"></label><input type="text" id="cName" />
         <label class="lbl" data-t="phone"></label><input type="text" id="cPhone" placeholder="06..." />
-        <div id="bookingSummary" class="card" style="background:var(--row);margin-top:14px;font-weight:800;"></div>
-        <button class="btn-green" onclick="confirmBooking()" data-t="confirm_booking"></button>
+        <label class="lbl" data-t="days"></label><input type="number" id="cDays" min="1" value="3" />
+        <button class="btn-primary" onclick="confirmBooking()" data-t="book_now"></button>
       </div>
     </div>
   </section>
@@ -240,203 +188,101 @@
   </section>
 
   <section class="page" id="page-admin">
-    <div class="wrap">
-      <div class="card">
-        <h2 style="margin-top:0;" data-t="admin"></h2>
-        <div id="adminList"></div>
-      </div>
-    </div>
+    <div class="wrap"><div class="card"><h2 style="margin-top:0;" data-t="admin"></h2><div id="adminList"></div></div></div>
   </section>
 
   <footer>
-    <div style="text-align:center;">
-      <div class="logo" style="color:#fff;">Sovana<span style="color:#ffd600;">Car</span></div>
-      <p style="max-width:460px;margin:8px auto 0;font-size:13px;color:#cbd5e1;" data-t="footer_note"></p>
-    </div>
-    <div class="footer-grid">
-      <div>
-        <strong data-t="destinations"></strong>
-        <a href="#home" onclick="goPage('home');return false;" data-t="loc_cmn"></a>
-        <a href="#home" onclick="goPage('home');return false;" data-t="loc_casa"></a>
-        <a href="#home" onclick="goPage('home');return false;" data-t="loc_rak"></a>
-        <a href="#home" onclick="goPage('home');return false;" data-t="loc_rba"></a>
-        <a href="#home" onclick="goPage('home');return false;" data-t="loc_tng"></a>
-      </div>
-      <div>
-        <strong data-t="help_booking"></strong>
-        <a href="#fleet" onclick="goPage('cars');return false;" data-t="cars"></a>
-        <a href="#booking" onclick="goPage('booking');return false;" data-t="booking"></a>
-        <a href="#admin" onclick="goPage('admin');return false;" data-t="admin"></a>
-      </div>
-    </div>
-    <div class="pay-row">
-      <span class="pay-chip">VISA</span>
-      <span class="pay-chip">Mastercard</span>
-      <span class="pay-chip">Amex</span>
-      <span class="pay-chip">PayPal</span>
-      <span class="pay-chip">Cash / WhatsApp</span>
-    </div>
-    <div style="text-align:center;font-size:12px;color:#9ca3af;">© 2026 Sovana Car</div>
+    <div class="logo" style="color:#fff;">Sovana<span style="color:#e5e7eb;">Car</span><small style="color:#cbd5e1;">Drive more Pay less</small></div>
+    <div style="font-size:12px;color:#9ca3af;margin-top:10px;">© 2026 Sovana Car</div>
   </footer>
 
-  <button class="info-fab" onclick="alert('SOVANA10 = -10%')">i</button>
+  <button class="info-fab" onclick="alert('Sovana Car')">i</button>
 
   <script>
     const FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="150"><rect width="320" height="150" rx="12" fill="#e5e7eb"/><text x="160" y="80" text-anchor="middle" font-family="Arial" font-size="16" fill="#374151">Sovana Car</text></svg>');
     const WHATSAPP_NUMBER = "212600000000";
-    const DICT = {
-      ar: {
-        dir:"rtl", home:"الرئيسية", cars:"الأسطول", booking:"تأكيد طلب الحجز", admin:"لوحة الإدارة",
-        pickup:"موقع الاستلام", diff_drop:"أرغب في إعادة السيارة إلى موقع مختلف", pickup_date:"تاريخ الالتحاق", return_date:"تاريخ العودة",
-        change_booking:"تغيير حجزي", promo_hint:"لدي رمز خصم: SOVANA10 (-10%)", search_now:"ابحث الآن",
-        rev_1:"خدمة ممتازة والسيارات بحالة جيدة. الاستلام في مطار محمد الخامس كان سريعاً جداً.",
-        rev_2:"تواصل واضح وأسعار مضبوطة بدون مفاجآت. أنصح بشدة بوكالة Sovana Car.",
-        featured_title:"السيارات المميزة", all_cars:"جميع المركبات ‹", locations_title:"أشهر مواقع تأجير السيارات",
-        loc_cmn:"مطار محمد الخامس - النواصر (CMN)", loc_cmn_desc:"استلام سريع قرب النواصر والمطار، شروط واضحة ومساعدة على مدار الساعة.",
-        loc_casa:"مدينة الدار البيضاء", loc_casa_desc:"خيارات اقتصادية وعائلية مناسبة للتنقل اليومي والمهني.",
-        loc_rak:"مطار مراكش المنارة (RAK)", loc_rba:"مطار الرباط - سلا (RBA)", loc_tng:"مطار طنجة ابن بطوطة (TNG)",
-        loc_other:"مطار مراكش / الرباط / طنجة", loc_other_desc:"تغطية واسعة لمختلف المدن والمطارات المغربية.",
-        why_us:"لماذا تختار Sovana Car؟", why_us_text:"نركز على السيارات النظيفة، التسليم السريع في النواصر ومطار محمد الخامس، والأسعار الواضحة بالدرهم المغربي.",
-        why_book:"لماذا يجب عليك الحجز معنا؟", b1:"أسعار تنافسية وعروض واضحة.", b2:"سيارات مفحوصة ومؤمنة.", b3:"مواعيد مرنة للاستلام والتسليم.", b4:"دعم مستمر قبل وأثناء فترة الكراء.",
-        full_name:"الاسم الكامل", phone:"رقم الهاتف / واتساب", confirm_booking:"تأكيد الحجز",
-        footer_note:"هدفنا تقديم خدمة كراء سيارات موثوقة بأسعار واضحة في النواصر ومطار محمد الخامس.",
-        destinations:"أشهر الوجهات", help_booking:"المساعدة والحجز", select:"احجز الآن",
-        per_day:"/ يوم", days_lbl:"أيام", send_wa:"إرسال عبر WhatsApp", no_bookings:"لا توجد حجوزات مسجلة بعد."
-      },
-      fr: {
-        dir:"ltr", home:"Accueil", cars:"Flotte", booking:"Confirmation de réservation", admin:"Admin",
-        pickup:"Lieu de prise en charge", diff_drop:"Retour dans une autre agence", pickup_date:"Date de départ", return_date:"Date de retour",
-        change_booking:"Modifier ma réservation", promo_hint:"Code promo : SOVANA10 (-10%)", search_now:"Rechercher",
-        rev_1:"Service sérieux et véhicules propres. Accueil rapide à l'aéroport Mohammed V.",
-        rev_2:"Communication claire et tarifs transparents. Je recommande Sovana Car.",
-        featured_title:"Véhicules à la une", all_cars:"Tous les véhicules ›", locations_title:"Principales agences",
-        loc_cmn:"Aéroport Mohammed V - Nouaceur (CMN)", loc_cmn_desc:"Livraison rapide près de Nouaceur et de l'aéroport, assistance 24h/24.",
-        loc_casa:"Casablanca", loc_casa_desc:"Options économiques et familiales pour vos déplacements.",
-        loc_rak:"Marrakech (RAK)", loc_rba:"Rabat-Salé (RBA)", loc_tng:"Tanger (TNG)",
-        loc_other:"Marrakech / Rabat / Tanger", loc_other_desc:"Couverture élargie dans les principales villes et aéroports.",
-        why_us:"Pourquoi choisir Sovana Car ?", why_us_text:"Véhicules entretenus, livraison rapide à Nouaceur et tarification claire en MAD.",
-        why_book:"Pourquoi réserver avec nous ?", b1:"Tarifs compétitifs et transparents.", b2:"Véhicules contrôlés et assurés.", b3:"Horaires flexibles.", b4:"Assistance continue.",
-        full_name:"Nom complet", phone:"Téléphone / WhatsApp", confirm_booking:"Confirmer la réservation",
-        footer_note:"Location de voitures fiable à Nouaceur et à l'aéroport Mohammed V.",
-        destinations:"Destinations", help_booking:"Aide & Réservation", select:"Réserver",
-        per_day:"/ jour", days_lbl:"jours", send_wa:"Envoyer sur WhatsApp", no_bookings:"Aucune réservation enregistrée."
-      },
-      en: {
-        dir:"ltr", home:"Home", cars:"Fleet", booking:"Booking Confirmation", admin:"Admin",
-        pickup:"Pickup location", diff_drop:"Different drop-off location", pickup_date:"Pickup date", return_date:"Return date",
-        change_booking:"Manage booking", promo_hint:"Promo code: SOVANA10 (-10%)", search_now:"Search Now",
-        rev_1:"Smooth service and clean cars. Fast handover near Mohammed V Airport.",
-        rev_2:"Clear communication and honest pricing. Recommend Sovana Car.",
-        featured_title:"Featured Cars", all_cars:"All vehicles ›", locations_title:"Popular Rental Locations",
-        loc_cmn:"Mohammed V Airport - Nouaceur (CMN)", loc_cmn_desc:"Quick pickup near Nouaceur and the airport with 24/7 support.",
-        loc_casa:"Casablanca", loc_casa_desc:"Economy and family options for daily and business trips.",
-        loc_rak:"Marrakech (RAK)", loc_rba:"Rabat-Salé (RBA)", loc_tng:"Tangier (TNG)",
-        loc_other:"Marrakech / Rabat / Tangier", loc_other_desc:"Coverage across major Moroccan cities and airports.",
-        why_us:"Why Choose Sovana Car?", why_us_text:"Clean fleet, fast Nouaceur & airport delivery, and transparent MAD rates.",
-        why_book:"Why Book With Us?", b1:"Competitive, transparent pricing.", b2:"Inspected and insured vehicles.", b3:"Flexible pickup/return times.", b4:"Ongoing support.",
-        full_name:"Full name", phone:"Phone / WhatsApp", confirm_booking:"Confirm Booking",
-        footer_note:"Reliable car rental in Nouaceur and at Mohammed V Airport.",
-        destinations:"Destinations", help_booking:"Help & Booking", select:"Book Now",
-        per_day:"/ day", days_lbl:"days", send_wa:"Send on WhatsApp", no_bookings:"No bookings saved yet."
-      }
-    };
     const FLEET = [
-      { id:"logan", cat:"Compact / Family", name:"Dacia Logan", price:250, img:"dacia-logan.png", doors:"5 doors", gear:"Manual", fuel:"Diesel", ac:"A/C", bags:"2 bags", seats:"5 seats" },
-      { id:"i10", cat:"Economy", name:"Hyundai i10", price:237, img:"hyundai-i10.png", doors:"5 doors", gear:"Automatic", fuel:"Petrol", ac:"A/C", bags:"1 bag", seats:"4 seats" }
+      { id:"logan", cat:"Compact", name:"Dacia Logan", similar:"or similar vehicle...", img:"dacia-logan.png", fuel:"Diesel", gear:"Manual", doors:"5 door(s)", seats:"5 people", bags:"2+1 bag(s)", ac:"A/C", price:250 },
+      { id:"i10", cat:"Economy", name:"Hyundai i10", similar:"or similar vehicle...", img:"hyundai-i10.png", fuel:"Petrol", gear:"Automatic", doors:"5 door(s)", seats:"4 people", bags:"1+1 bag(s)", ac:"A/C", price:237 }
     ];
-    let selectedCar = FLEET[0];
-    let lang = localStorage.getItem("sovana_lang") || "ar";
+    const DICT = {
+      en: { dir:"ltr", choose_vehicle:"Choose a vehicle", fleet:"Fleet", booking:"Booking", admin:"Admin", book_now:"Book now", full_name:"Full name", phone:"Phone / WhatsApp", days:"Days", send_wa:"Send on WhatsApp" },
+      fr: { dir:"ltr", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin", book_now:"Réserver", full_name:"Nom complet", phone:"Téléphone / WhatsApp", days:"Jours", send_wa:"Envoyer sur WhatsApp" },
+      ar: { dir:"rtl", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة", book_now:"احجز الآن", full_name:"الاسم الكامل", phone:"رقم الهاتف / واتساب", days:"عدد الأيام", send_wa:"إرسال عبر WhatsApp" }
+    };
+    let lang = "en", selectedCar = FLEET[0];
     let bookings = JSON.parse(localStorage.getItem("sovana_bookings") || "[]");
 
     function toggleLang() { document.getElementById("langMenu").classList.toggle("open"); }
     function setLang(l) {
-      lang = l; localStorage.setItem("sovana_lang", l);
+      lang = l;
+      document.documentElement.lang = l;
+      document.documentElement.dir = DICT[l].dir;
+      document.getElementById("langBtn").textContent = `🌐 ${l.toUpperCase()} ▾`;
+      document.querySelectorAll(".lang-opt").forEach(b => b.classList.toggle("active", b.dataset.l === l));
+      document.querySelectorAll("[data-t]").forEach(el => { if (DICT[l][el.dataset.t]) el.textContent = DICT[l][el.dataset.t]; });
       document.getElementById("langMenu").classList.remove("open");
-      applyLang();
+      renderFleet();
     }
     function toggleDrawer(o) { document.getElementById("drawer").classList.toggle("open", o); }
     function nav(p) { toggleDrawer(false); goPage(p); }
+    function toggleFilter() { document.getElementById("filterPanel").classList.toggle("open"); }
     function goPage(p) {
       document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === "page-" + p));
-      renderTotal(); renderAdmin(); window.scrollTo(0, 0);
+      renderAdmin();
+      window.scrollTo(0, 0);
     }
-    function getDays() {
-      const diff = Math.round((new Date(document.getElementById("dEnd").value) - new Date(document.getElementById("dStart").value)) / 86400000);
-      return diff > 0 ? diff : 6;
-    }
-    function carCard(c, featured) {
-      const t = DICT[lang];
-      return `
-        <div class="card ${featured ? "featured-card" : ""}">
-          <div class="car-cat">${c.cat}</div>
-          <div class="car-name">${c.name}</div>
-          <div class="img-box"><img src="${c.img}" alt="${c.name}" onerror="this.onerror=null;this.src='${FALLBACK}'"></div>
-          <div class="specs">
-            <div class="spec-item">${c.doors}</div>
-            <div class="spec-item">${c.gear}</div>
-            <div class="spec-item">${c.fuel}</div>
-            <div class="spec-item">${c.ac}</div>
-            <div class="spec-item">${c.bags}</div>
-            <div class="spec-item">${c.seats}</div>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <div class="price-red">${c.price} MAD <span style="font-size:12px;color:var(--muted);font-weight:700;">${t.per_day}</span></div>
-            <button class="btn-outline" onclick="selectCar('${c.id}')">${t.select}</button>
-          </div>
-        </div>`;
-    }
-    function selectCar(id) {
+    function openBooking(id) {
       selectedCar = FLEET.find(c => c.id === id) || FLEET[0];
-      renderTotal();
+      document.getElementById("bkCat").textContent = selectedCar.cat;
+      document.getElementById("bkCar").textContent = selectedCar.name;
       goPage("booking");
     }
     function renderFleet() {
-      document.getElementById("featuredFleet").innerHTML = carCard(FLEET[0], true);
-      document.getElementById("allFleet").innerHTML = FLEET.map(c => carCard(c, false)).join("");
-    }
-    function renderTotal() {
-      const t = DICT[lang];
-      const days = getDays();
-      const promo = (document.getElementById("promoCode").value || "").trim().toUpperCase() === "SOVANA10" ? 0.9 : 1;
-      const total = (selectedCar.price * days * promo).toFixed(2);
-      const loc = document.getElementById("pickupLoc").value;
-      document.getElementById("bookingSummary").innerHTML = `${selectedCar.name} • ${loc} • ${days} ${t.days_lbl} • ${total} MAD`;
-      return total;
+      const cat = document.getElementById("catFilter").value;
+      const gear = document.getElementById("gearFilter").value;
+      const list = FLEET.filter(c => (cat === "all" || c.cat === cat) && (gear === "all" || c.gear === gear));
+      document.getElementById("fleetList").innerHTML = list.map(c => `
+        <article class="car-card">
+          <div class="car-cat">${c.cat}</div>
+          <div class="car-name">${c.name}</div>
+          <div class="car-sub">${c.similar}</div>
+          <div class="img-box"><img src="${c.img}" alt="${c.name}" onerror="this.onerror=null;this.src='${FALLBACK}'"></div>
+          <div class="specs-grid">
+            <div class="spec"><i>⛽</i><span>${c.fuel}</span></div>
+            <div class="spec"><i>⚙</i><span>${c.gear}</span></div>
+            <div class="spec"><i>🚪</i><span>${c.doors}</span></div>
+            <div class="spec"><i>👥</i><span>${c.seats}</span></div>
+            <div class="spec"><i>🧳</i><span>${c.bags}</span></div>
+            <div class="spec"><i>❄</i><span>${c.ac}</span></div>
+          </div>
+          <button type="button" class="book-btn" onclick="openBooking('${c.id}')">${DICT[lang].book_now}</button>
+        </article>
+      `).join("");
     }
     function confirmBooking() {
-      const t = DICT[lang];
       const name = document.getElementById("cName").value.trim() || "Client";
       const phone = document.getElementById("cPhone").value.trim() || "-";
+      const days = Math.max(1, Number(document.getElementById("cDays").value || 1));
+      const total = days * selectedCar.price;
       const ref = "SVC-" + Math.floor(100000 + Math.random() * 900000);
-      const total = renderTotal() + " MAD";
-      const loc = document.getElementById("pickupLoc").value;
-      bookings.unshift({ ref, name, phone, car: selectedCar.name, loc, total });
+      bookings.unshift({ ref, name, phone, car: selectedCar.name, total });
       localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
-      const msg = encodeURIComponent(`Sovana Car (${ref}): ${name} - ${selectedCar.name} - ${loc} - ${total}`);
+      const msg = encodeURIComponent(`Sovana Car (${ref}): ${name} - ${selectedCar.name} - ${days}d - ${total} MAD`);
       document.getElementById("confirmBox").innerHTML = `
         <div class="car-cat">${ref}</div>
         <h2 style="margin:6px 0;">${name} — ${selectedCar.name}</h2>
-        <p style="font-weight:800;">${loc} • ${total}</p>
-        <a class="btn-outline" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}">${t.send_wa}</a>
+        <p style="font-weight:800;">${days}d • ${total} MAD</p>
+        <a class="book-btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}">${DICT[lang].send_wa}</a>
       `;
       goPage("confirmation");
     }
     function renderAdmin() {
-      const el = document.getElementById("adminList");
-      el.innerHTML = bookings.length
-        ? bookings.map(b => `<div class="card" style="background:var(--row);"><strong>${b.ref}</strong> — ${b.name} (${b.car})<div style="font-size:12px;color:var(--muted);">${b.loc} • ${b.total}</div></div>`).join("")
-        : `<p style='color:var(--muted);'>${DICT[lang].no_bookings}</p>`;
+      document.getElementById("adminList").innerHTML = bookings.length
+        ? bookings.map(b => `<div class="car-card"><strong>${b.ref}</strong> — ${b.name} (${b.car}) — ${b.total} MAD</div>`).join("")
+        : "<p style='color:var(--muted);'>No bookings yet.</p>";
     }
-    function applyLang() {
-      const t = DICT[lang];
-      document.documentElement.lang = lang;
-      document.documentElement.dir = t.dir;
-      document.getElementById("langBtn").textContent = `🌐 ${lang.toUpperCase()} ▾`;
-      document.querySelectorAll(".lang-opt").forEach(b => b.classList.toggle("active", b.dataset.l === lang));
-      document.querySelectorAll("[data-t]").forEach(el => { if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
-      renderFleet(); renderTotal(); renderAdmin();
-    }
-    applyLang();
+    setLang("en");
   </script>
 </body>
 </html>
