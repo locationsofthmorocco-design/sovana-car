@@ -32,16 +32,16 @@
     .logo small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
     .hdr-right { display: flex; align-items: center; gap: 10px; position: relative; }
 
-    /* Flag / Icon Language Switcher */
+    /* Flag SVG Language Switcher */
     .lang-pill {
-      height: 38px; padding: 0 8px; border-radius: 10px; border: none;
-      background: transparent; font-size: 12px; font-weight: 800; cursor: pointer;
+      height: 40px; padding: 0 8px; border-radius: 10px; border: none;
+      background: transparent; cursor: pointer;
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     }
     .lang-pill:hover { background: #f3f4f6; }
     .lang-caret { font-size: 10px; line-height: 1; color: #111827; }
     .lang-menu {
-      display: none; position: absolute; top: 48px; inset-inline-end: 0; min-width: 146px;
+      display: none; position: absolute; top: 50px; inset-inline-end: 0; min-width: 148px;
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
       padding: 8px; box-shadow: 0 14px 30px rgba(15,23,42,0.16); z-index: 60;
     }
@@ -49,19 +49,16 @@
     .lang-opt {
       border: none; background: transparent; padding: 8px 10px; border-radius: 10px;
       font-size: 13px; font-weight: 800; cursor: pointer; color: #111827;
-      display: flex; align-items: center; gap: 10px; text-align: start;
+      display: flex; align-items: center; gap: 12px; text-align: start;
     }
     .lang-opt:hover { background: #f3f4f6; }
     .lang-opt.active { background: #fef2f2; color: var(--red); }
-    .flag-ico {
-      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+    .flag-svg {
+      width: 28px; height: 28px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 10px; font-weight: 900; color: #fff; border: 1px solid rgba(0,0,0,0.08);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      border: 1px solid rgba(15,23,42,0.14); box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
-    .flag-en { background: linear-gradient(180deg, #0b4da2 0%, #d93848 100%); }
-    .flag-fr { background: linear-gradient(90deg, #0b4da2 33%, #fff 33%, #fff 66%, #d93848 66%); color: #111827; }
-    .flag-ar { background: linear-gradient(180deg, #16a34a 0%, #14532d 100%); }
+    .flag-svg svg { width: 100%; height: 100%; display: block; }
     .burger { background: none; border: none; font-size: 26px; cursor: pointer; color: #111827; padding: 2px 6px; }
 
     .drawer { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 80; padding: 16px; }
@@ -374,13 +371,15 @@
     <div class="logo" onclick="goPage('fleet')">Sovana<span>Car</span><small data-t="tagline">Drive more Pay less</small></div>
     <div class="hdr-right">
       <button type="button" class="lang-pill" id="langBtn" onclick="toggleLang()" aria-label="Language">
-        <span class="flag-ico flag-en" id="langFlag">EN</span>
+        <span class="flag-svg" id="langFlag"></span>
         <span class="lang-caret">⌄</span>
       </button>
       <div class="lang-menu" id="langMenu">
-        <button type="button" class="lang-opt active" data-l="en" onclick="setLang('en')"><span class="flag-ico flag-en">EN</span><span>EN</span></button>
-        <button type="button" class="lang-opt" data-l="fr" onclick="setLang('fr')"><span class="flag-ico flag-fr">FR</span><span>FR</span></button>
-        <button type="button" class="lang-opt" data-l="ar" onclick="setLang('ar')"><span class="flag-ico flag-ar">AR</span><span>AR</span></button>
+        <button type="button" class="lang-opt active" data-l="en" onclick="setLang('en')"><span class="flag-svg" data-flag="en"></span><span>EN</span></button>
+        <button type="button" class="lang-opt" data-l="fr" onclick="setLang('fr')"><span class="flag-svg" data-flag="fr"></span><span>FR</span></button>
+        <button type="button" class="lang-opt" data-l="ar" onclick="setLang('ar')"><span class="flag-svg" data-flag="ar"></span><span>AR</span></button>
+        <button type="button" class="lang-opt" data-l="es" onclick="setLang('es')"><span class="flag-svg" data-flag="es"></span><span>ES</span></button>
+        <button type="button" class="lang-opt" data-l="zh" onclick="setLang('zh')"><span class="flag-svg" data-flag="zh"></span><span>ZH</span></button>
       </div>
       <button type="button" class="burger" onclick="toggleDrawer(true)">☰</button>
     </div>
@@ -760,6 +759,13 @@
   <script>
     const FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="150"><rect width="320" height="150" rx="12" fill="#e5e7eb"/><text x="160" y="80" text-anchor="middle" font-family="Arial" font-size="16" fill="#374151">Sovana Car</text></svg>');
     const WHATSAPP_NUMBER = "212600000000";
+    const FLAGS = {
+      en: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="11"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="6"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="17"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="10"/></svg>',
+      fr: '<svg viewBox="0 0 60 60"><rect width="20" height="60" x="0" fill="#0055A4"/><rect width="20" height="60" x="20" fill="#fff"/><rect width="20" height="60" x="40" fill="#EF4135"/></svg>',
+      ar: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#006C35"/><rect x="12" y="34" width="36" height="4" rx="2" fill="#fff"/><circle cx="20" cy="24" r="3" fill="#fff"/><circle cx="30" cy="24" r="3" fill="#fff"/><circle cx="40" cy="24" r="3" fill="#fff"/></svg>',
+      es: '<svg viewBox="0 0 60 60"><rect width="60" height="15" y="0" fill="#AA151B"/><rect width="60" height="30" y="15" fill="#F1BF00"/><rect width="60" height="15" y="45" fill="#AA151B"/><circle cx="20" cy="30" r="6" fill="#AA151B"/></svg>',
+      zh: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#DE2910"/><polygon points="16,12 19,21 28,21 21,26 24,35 16,29 8,35 11,26 4,21 13,21" fill="#FFDE00"/></svg>'
+    };
     const INSURANCE_PLANS = {
       basic:   { key:"Basic Insurance",   deposit:10000, extraPerDay:0,   superCdw:false, fdw:false, scdw:false },
       premium: { key:"Premium Insurance", deposit:5000,  extraPerDay:100, superCdw:true,  fdw:true,  scdw:false }
@@ -905,12 +911,97 @@
         ft_conditions:"شروط الكراء", ft_contact:"اتصل بنا",
         ft_terms:"الشروط والأحكام", ft_privacy:"سياسة الخصوصية", ft_cookies:"ملفات تعريف الارتباط", ft_payments:"طرق الدفع",
         ft_copy:"© 2008 – 2026 Sovana Car. جميع الحقوق محفوظة."
+      },
+      es: {
+        dir:"ltr", tagline:"Conduce más, paga menos", choose_vehicle:"Elige un vehículo", fleet:"Flota", booking:"Reserva", admin:"Admin",
+        book_now:"Reservar", back:"← Volver", send_wa:"Enviar por WhatsApp", send_btn:"Enviar", from_lbl:"Desde", per_day:"/ por día", currency:"MAD",
+        similar_car:"o vehículo similar...", fuel_petrol:"Gasolina", fuel_diesel:"Diésel", gear_manual:"Manual", gear_auto:"Automático",
+        doors_lbl:"puerta(s)", seats_lbl:"personas", bags_lbl:"maleta(s)", ac_lbl:"A/A",
+        cat_economy:"Económico", cat_compact:"Compacto", cat_suv:"SUV", cat_luxury:"Lujo",
+        all_cats:"Todas las categorías", all_gears:"Todas las cajas",
+        price_all:"Todos los precios", price_300:"Hasta 300 MAD / día", price_600:"Hasta 600 MAD / día", price_1200:"Hasta 1200 MAD / día",
+        sort_default:"Orden predeterminado", sort_asc:"Precio: menor a mayor", sort_desc:"Precio: mayor a menor",
+        no_cars:"No hay vehículos para este filtro.",
+        price_includes:"El precio incluye:", inc_cdw:"CDW / TP", inc_airport:"Recargo aeropuerto", inc_km:"Kilometraje ilimitado",
+        we_recommend:"Recomendamos",
+        rec_1:"Trae tu licencia de conducir válida y DNI / pasaporte al recoger.",
+        rec_2:"Cancelación gratuita hasta 24 horas antes de la recogida.",
+        rec_3:"Asistencia en carretera 24/7 en Casablanca y Marruecos.",
+        rec_4:"Vehículo limpio e inspeccionado listo a tu hora.",
+        pickup_loc:"Lugar de recogida", diff_dropoff:"¿Lugar de devolución diferente?", dropoff_loc:"Lugar de devolución",
+        loc_cmn:"Aeropuerto Casablanca (CMN)", loc_casa_city:"Centro de Casablanca", loc_nouaceur:"Nouaceur", loc_rba:"Aeropuerto Rabat (RBA)", loc_rak:"Aeropuerto Marrakech (RAK)",
+        pickup_date:"Fecha de recogida", return_date:"Fecha de devolución",
+        choosing_insurance:"Elegir seguro", basic_ins:"Seguro Básico", premium_ins:"Seguro Premium",
+        deposit_lbl:"Fianza", total_res:"TOTAL RESERVA", vat_inc:"IVA incluido", continue_btn:"Continuar >",
+        cost_for_days:"Coste por {n} día(s)",
+        extras_title:"Selecciona tus extras",
+        wifi_title:"Wi-Fi", wifi_desc:"Mantente conectado con Wi-Fi a bordo para navegación y música.",
+        driver_title:"Conductor adicional", driver_desc:"Comparte la conducción añadiendo un conductor extra.",
+        seat_title:"Silla infantil", seat_desc:"Silla infantil segura y cómoda para los más pequeños.",
+        select_lbl:"Elegir", selected_lbl:"Seleccionado", no_extras:"Sin extras",
+        driver_info_title:"Datos del conductor",
+        lbl_first_name:"Nombre", lbl_last_name:"Apellido", lbl_email:"Correo electrónico", lbl_phone:"Teléfono",
+        lbl_license:"Licencia de conducir", lbl_issue_date:"Fecha de emisión", lbl_valid_until:"Válido hasta", lbl_id_doc:"DNI / Pasaporte",
+        info_required_err:"Completa todos los campos del conductor.",
+        rev_order:"DETALLES DEL PEDIDO", rev_vehicle:"Vehículo", rev_duration:"Duración", rev_pickup:"Recogida", rev_return:"Devolución", rev_amount:"Importe",
+        rev_ins_extras:"SEGURO Y EXTRAS", rev_ins:"Seguro", rev_extras:"Extras", rev_customer:"DATOS DEL CLIENTE",
+        ft_about:"Nuestro objetivo es ofrecer el mejor servicio y los precios más competitivos en Marruecos.",
+        ft_help:"Ayuda e Información", ft_faq:"FAQ", ft_support:"Ayuda / Soporte", ft_about_us:"Nosotros", ft_locations:"Ubicaciones",
+        ft_dest:"DESTINOS PRINCIPALES", ft_company:"EMPRESA Y RESERVA", ft_fleet:"Flota", ft_deals:"Ofertas y Promociones",
+        ft_conditions:"Condiciones de alquiler", ft_contact:"Contacto",
+        ft_terms:"Términos y condiciones", ft_privacy:"Política de privacidad", ft_cookies:"Cookies", ft_payments:"Métodos de pago",
+        ft_copy:"© 2008 – 2026 Sovana Car. Todos los derechos reservados."
+      },
+      zh: {
+        dir:"ltr", tagline:"畅行更省心", choose_vehicle:"选择车辆", fleet:"车队", booking:"预订", admin:"管理",
+        book_now:"立即预订", back:"← 返回", send_wa:"通过 WhatsApp 发送", send_btn:"发送", from_lbl:"起价", per_day:"/ 天", currency:"MAD",
+        similar_car:"或同级车型...", fuel_petrol:"汽油", fuel_diesel:"柴油", gear_manual:"手动挡", gear_auto:"自动挡",
+        doors_lbl:"门", seats_lbl:"座", bags_lbl:"行李", ac_lbl:"空调",
+        cat_economy:"经济型", cat_compact:"紧凑型", cat_suv:"SUV", cat_luxury:"豪华型",
+        all_cats:"所有类别", all_gears:"所有变速箱",
+        price_all:"所有价格", price_300:"300 MAD/天及以下", price_600:"600 MAD/天及以下", price_1200:"1200 MAD/天及以下",
+        sort_default:"默认排序", sort_asc:"价格：从低到高", sort_desc:"价格：从高到低",
+        no_cars:"没有符合价格筛选的车辆。",
+        price_includes:"价格包含：", inc_cdw:"CDW / TP", inc_airport:"机场附加费", inc_km:"无限里程",
+        we_recommend:"温馨提示",
+        rec_1:"取车时请携带有效驾照及身份证或护照。",
+        rec_2:"取车前24小时可免费取消。",
+        rec_3:"卡萨布兰卡及全摩洛哥 24/7 道路救援。",
+        rec_4:"车辆已清洁并检修完毕，按时交付。",
+        pickup_loc:"取车地点", diff_dropoff:"异地还车？", dropoff_loc:"还车地点",
+        loc_cmn:"卡萨布兰卡机场 (CMN)", loc_casa_city:"卡萨布兰卡市中心", loc_nouaceur:"努瓦瑟尔", loc_rba:"拉巴特机场 (RBA)", loc_rak:"马拉喀什机场 (RAK)",
+        pickup_date:"取车日期", return_date:"还车日期",
+        choosing_insurance:"选择保险", basic_ins:"基础保险", premium_ins:"尊享保险",
+        deposit_lbl:"押金", total_res:"预订总计", vat_inc:"含税", continue_btn:"继续 >",
+        cost_for_days:"{n} 天费用",
+        extras_title:"选择附加服务",
+        wifi_title:"车载 Wi-Fi", wifi_desc:"随时保持网络连接，方便导航、听歌和浏览。",
+        driver_title:"额外驾驶员", driver_desc:"添加额外驾驶员至租赁合同，轻松分担驾驶。",
+        seat_title:"儿童安全座椅", seat_desc:"为儿童提供安全舒适的车载座椅。",
+        select_lbl:"选择", selected_lbl:"已选择", no_extras:"无附加服务",
+        driver_info_title:"驾驶员信息",
+        lbl_first_name:"名", lbl_last_name:"姓", lbl_email:"电子邮箱", lbl_phone:"电话",
+        lbl_license:"驾驶证号", lbl_issue_date:"签发日期", lbl_valid_until:"有效期至", lbl_id_doc:"身份证 / 护照",
+        info_required_err:"请填写所有驾驶员信息。",
+        rev_order:"订单详情", rev_vehicle:"车辆", rev_duration:"租期", rev_pickup:"取车", rev_return:"还车", rev_amount:"金额",
+        rev_ins_extras:"保险与附加服务", rev_ins:"保险", rev_extras:"附加服务", rev_customer:"客户信息",
+        ft_about:"我们的目标是在不牺牲品质与服务的前提下，提供最具竞争力的租车价格。",
+        ft_help:"帮助与信息", ft_faq:"常见问题", ft_support:"帮助/支持", ft_about_us:"关于我们", ft_locations:"门店位置",
+        ft_dest:"热门目的地", ft_company:"公司与预订", ft_fleet:"车队", ft_deals:"优惠活动",
+        ft_conditions:"租赁条款", ft_contact:"联系我们",
+        ft_terms:"条款与条件", ft_privacy:"隐私政策", ft_cookies:"Cookie 政策", ft_payments:"支付方式",
+        ft_copy:"© 2008 – 2026 Sovana Car. 保留所有权利。"
       }
     };
     let lang = "en", selectedCar = FLEET[0], selectedIns = "basic", currentPage = "fleet";
     let extrasState = { wifi: false, driver: false, seat: false, driverQty: 1, seatQty: 1 };
     let bookings = JSON.parse(localStorage.getItem("sovana_bookings") || "[]");
 
+    function initFlags() {
+      document.querySelectorAll("[data-flag]").forEach(el => {
+        el.innerHTML = FLAGS[el.dataset.flag] || "";
+      });
+    }
     function trCat(cat) {
       return { Economy:DICT[lang].cat_economy, Compact:DICT[lang].cat_compact, SUV:DICT[lang].cat_suv, Luxury:DICT[lang].cat_luxury }[cat] || cat;
     }
@@ -923,9 +1014,7 @@
       lang = l;
       document.documentElement.lang = l;
       document.documentElement.dir = DICT[l].dir;
-      const flag = document.getElementById("langFlag");
-      flag.className = `flag-ico flag-${l}`;
-      flag.textContent = l.toUpperCase();
+      document.getElementById("langFlag").innerHTML = FLAGS[l] || FLAGS.en;
       document.querySelectorAll(".lang-opt").forEach(b => b.classList.toggle("active", b.dataset.l === l));
       document.querySelectorAll("[data-t]").forEach(el => { if (DICT[l][el.dataset.t]) el.textContent = DICT[l][el.dataset.t]; });
       document.getElementById("langMenu").classList.remove("open");
@@ -1251,10 +1340,12 @@
         ? bookings.map(b => `<div class="car-card"><strong>${b.ref}</strong> — ${b.car} (${trInsName(b.insType || "basic")}, ${DICT[lang].deposit_lbl}: ${b.deposit || 10000} ${DICT[lang].currency}) — ${b.total} ${DICT[lang].currency}<br><small style="color:#374151;">${DICT[lang].rev_extras}: ${b.extrasText || DICT[lang].no_extras}</small><br><small style="color:#111827;">${b.driver ? `${b.driver.firstName} ${b.driver.lastName} (${b.driver.phone}) — ${b.driver.idDoc}` : ""}</small><br><small style="color:var(--muted);">${b.pickup || ""} (${b.pDate || ""}) → ${b.dropoff || ""} (${b.rDate || ""})</small></div>`).join("")
         : "<p style='color:var(--muted);'>—</p>";
     }
+    initFlags();
     setLang("en");
   </script>
 </body>
 </html>
+
 
 
 
