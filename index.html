@@ -163,7 +163,7 @@
     }
     .btn-green:hover { filter: brightness(0.95); }
 
-    /* Insurance Step (Sovoy Style) */
+    /* Insurance Step */
     .ins-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
     .ins-tab {
       background: #fff; border: 1px solid var(--border); border-radius: 16px;
@@ -180,6 +180,48 @@
     .ins-badge-ok { color: var(--navy); font-weight: 900; font-size: 20px; }
     .ins-badge-no { color: var(--red); font-weight: 900; font-size: 20px; }
     .ins-price-box { text-align: center; padding: 20px 0 12px; }
+
+    /* Extras Step (Sovoy Style) */
+    .extra-card {
+      position: relative;
+      background: #fff; border: 1px solid var(--border); border-radius: 22px;
+      padding: 26px 20px 20px; margin: 30px 0 22px;
+      box-shadow: 0 8px 22px rgba(15,23,42,0.06);
+    }
+    .extra-icon {
+      position: absolute; top: -22px; inset-inline-start: 20px;
+      width: 48px; height: 48px; border-radius: 12px;
+      background: #f3f4f6; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+    }
+    .extra-title { font-size: 24px; font-weight: 900; color: #111827; margin: 4px 0 8px; }
+    .extra-desc { font-size: 15px; line-height: 1.5; color: #374151; margin: 0 0 18px; }
+    .extra-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .extra-price { font-size: 24px; font-weight: 900; color: var(--price-red); }
+    .extra-price small { font-size: 14px; font-weight: 700; color: #374151; }
+    .qty-box {
+      display: inline-flex; align-items: center; gap: 14px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 6px 12px; background: #fff;
+    }
+    .qty-btn {
+      width: 30px; height: 30px; border: none; background: #f3f4f6; border-radius: 8px;
+      font-size: 18px; font-weight: 900; color: var(--navy); cursor: pointer;
+    }
+    .qty-val { font-size: 18px; font-weight: 900; min-width: 18px; text-align: center; }
+    .extra-select-btn {
+      width: 100%; background: #fff; color: #111827;
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 18px; font-size: 17px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    .extra-select-btn.selected {
+      background: var(--navy); color: #fff; border-color: var(--navy);
+    }
 
     /* Sticky Bottom Total Reservation Bar */
     .sticky-res {
@@ -217,7 +259,7 @@
 
     footer { background: var(--footer); color: #e5e7eb; padding: 26px 16px; text-align: center; margin-top: 32px; }
     .info-fab {
-      position: fixed; bottom: 100px; inset-inline-end: 18px; width: 46px; height: 46px;
+      position: fixed; bottom: 104px; inset-inline-end: 18px; width: 46px; height: 46px;
       border-radius: 50%; border: none; background: #fff; color: var(--blue);
       font-family: Georgia, serif; font-style: italic; font-size: 22px; font-weight: 700;
       box-shadow: 0 8px 22px rgba(0,0,0,0.22); cursor: pointer; z-index: 55;
@@ -411,6 +453,63 @@
     </div>
   </section>
 
+  <!-- EXTRAS STEP (Wi-Fi / Additional Driver / Child Seat) -->
+  <section class="page" id="page-extras">
+    <div class="wrap">
+      <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('insurance')" data-t="back"></button>
+      <h2 class="fleet-title" style="margin:8px 0 22px;"><span data-t="extras_title"></span></h2>
+
+      <!-- Wi-Fi -->
+      <article class="extra-card">
+        <div class="extra-icon">📶</div>
+        <h3 class="extra-title" data-t="wifi_title"></h3>
+        <p class="extra-desc" data-t="wifi_desc"></p>
+        <div class="extra-meta">
+          <div class="extra-price">50 MAD <small data-t="per_day"></small></div>
+        </div>
+        <button type="button" class="extra-select-btn" id="btnWifi" onclick="toggleWifi()">
+          <span id="btnWifiText">Select</span> <span>&gt;</span>
+        </button>
+      </article>
+
+      <!-- Additional Driver -->
+      <article class="extra-card">
+        <div class="extra-icon">🪪</div>
+        <h3 class="extra-title" data-t="driver_title"></h3>
+        <p class="extra-desc" data-t="driver_desc"></p>
+        <div class="extra-meta">
+          <div class="extra-price">60 MAD <small data-t="per_day"></small></div>
+          <div class="qty-box">
+            <button type="button" class="qty-btn" onclick="changeExtraQty('driver', -1)">−</button>
+            <span class="qty-val" id="qtyDriver">1</span>
+            <button type="button" class="qty-btn" onclick="changeExtraQty('driver', 1)">+</button>
+          </div>
+        </div>
+        <button type="button" class="extra-select-btn" id="btnDriver" onclick="toggleExtra('driver')">
+          <span id="btnDriverText">Select</span> <span>&gt;</span>
+        </button>
+      </article>
+
+      <!-- Child Seat -->
+      <article class="extra-card">
+        <div class="extra-icon">👶</div>
+        <h3 class="extra-title" data-t="seat_title"></h3>
+        <p class="extra-desc" data-t="seat_desc"></p>
+        <div class="extra-meta">
+          <div class="extra-price">40 MAD <small data-t="per_day"></small></div>
+          <div class="qty-box">
+            <button type="button" class="qty-btn" onclick="changeExtraQty('seat', -1)">−</button>
+            <span class="qty-val" id="qtySeat">1</span>
+            <button type="button" class="qty-btn" onclick="changeExtraQty('seat', 1)">+</button>
+          </div>
+        </div>
+        <button type="button" class="extra-select-btn" id="btnSeat" onclick="toggleExtra('seat')">
+          <span id="btnSeatText">Select</span> <span>&gt;</span>
+        </button>
+      </article>
+    </div>
+  </section>
+
   <section class="page" id="page-confirmation">
     <div class="wrap"><div class="card" id="confirmBox"></div></div>
   </section>
@@ -434,7 +533,7 @@
           <div class="sticky-vat" data-t="vat_inc"></div>
         </div>
       </div>
-      <button type="button" class="btn-red-continue" onclick="confirmBooking()" data-t="continue_btn"></button>
+      <button type="button" class="btn-red-continue" id="stickyContinueBtn" onclick="onStickyContinue()" data-t="continue_btn"></button>
     </div>
   </div>
 
@@ -452,6 +551,7 @@
       basic:   { key:"Basic Insurance",   deposit:10000, extraPerDay:0,   superCdw:false, fdw:false, scdw:false },
       premium: { key:"Premium Insurance", deposit:5000,  extraPerDay:100, superCdw:true,  fdw:true,  scdw:false }
     };
+    const EXTRA_RATES = { wifi: 50, driver: 60, seat: 40 };
     const FLEET = [
       { id:"clio6", cat:"Economy", name:"Renault Clio 6", similar:"or similar vehicle...", img:"clio-6.png", fuel:"Petrol", gear:"Automatic", doors:"5 door(s)", seats:"5 people", bags:"2+1 bag(s)", ac:"A/C", price:270 },
       { id:"clio5", cat:"Economy", name:"Renault Clio 5", similar:"or similar vehicle...", img:"clio-5.png", fuel:"Diesel", gear:"Manual", doors:"5 door(s)", seats:"5 people", bags:"2+1 bag(s)", ac:"A/C", price:240 },
@@ -489,7 +589,12 @@
         pickup_loc:"Pickup location", diff_dropoff:"Different Drop-off Location?", dropoff_loc:"Drop-off location",
         pickup_date:"Date of pickup", return_date:"Date of return",
         choosing_insurance:"Choosing insurance", basic_ins:"Basic Insurance", premium_ins:"Premium Insurance",
-        deposit_lbl:"Deposit", total_res:"TOTAL RESERVATION", vat_inc:"VAT Included", continue_btn:"Continue >"
+        deposit_lbl:"Deposit", total_res:"TOTAL RESERVATION", vat_inc:"VAT Included", continue_btn:"Continue >",
+        extras_title:"Select your extras",
+        wifi_title:"Wi-Fi", wifi_desc:"Stay connected on the go with in-car Wi-Fi for navigation, music, and browsing.",
+        driver_title:"Additional Driver", driver_desc:"Share the drive by adding an extra driver legally to your rental agreement.",
+        seat_title:"Child Seat", seat_desc:"Safe and comfortable child seat installed for younger passengers.",
+        select_lbl:"Select", selected_lbl:"Selected"
       },
       fr: {
         dir:"ltr", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin", book_now:"Réserver", back:"← Retour",
@@ -507,7 +612,12 @@
         pickup_loc:"Lieu de prise en charge", diff_dropoff:"Lieu de retour différent ?", dropoff_loc:"Lieu de retour",
         pickup_date:"Date de prise en charge", return_date:"Date de retour",
         choosing_insurance:"Choisir l'assurance", basic_ins:"Basic Insurance", premium_ins:"Premium Insurance",
-        deposit_lbl:"Caution", total_res:"TOTAL RÉSERVATION", vat_inc:"TVA incluse", continue_btn:"Continuer >"
+        deposit_lbl:"Caution", total_res:"TOTAL RÉSERVATION", vat_inc:"TVA incluse", continue_btn:"Continuer >",
+        extras_title:"Choisir vos options",
+        wifi_title:"Wi-Fi", wifi_desc:"Restez connecté en déplacement avec le Wi-Fi à bord.",
+        driver_title:"Conducteur additionnel", driver_desc:"Partagez la conduite en ajoutant un conducteur supplémentaire.",
+        seat_title:"Siège enfant", seat_desc:"Siège auto sécurisé et confortable pour les enfants.",
+        select_lbl:"Choisir", selected_lbl:"Sélectionné"
       },
       ar: {
         dir:"rtl", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة", book_now:"احجز الآن", back:"→ رجوع",
@@ -525,10 +635,16 @@
         pickup_loc:"مكان الاستلام", diff_dropoff:"مكان إرجاع مختلف؟", dropoff_loc:"مكان الإرجاع",
         pickup_date:"تاريخ الاستلام", return_date:"تاريخ الإرجاع",
         choosing_insurance:"اختيار التأمين", basic_ins:"Basic Insurance", premium_ins:"Premium Insurance",
-        deposit_lbl:"الوديعة", total_res:"إجمالي الحجز", vat_inc:"شامل للضريبة", continue_btn:"متابعة >"
+        deposit_lbl:"الوديعة", total_res:"إجمالي الحجز", vat_inc:"شامل للضريبة", continue_btn:"متابعة >",
+        extras_title:"حدد الإضافات الخاصة بك",
+        wifi_title:"واي فاي", wifi_desc:"ابقَ على اتصال دائم أثناء التنقل مع إضافة الواي فاي داخل السيارة.",
+        driver_title:"سائق إضافي", driver_desc:"شارك في قيادة السيارة بإضافة سائق إضافي إلى عقد الكراء.",
+        seat_title:"مقعد أطفال", seat_desc:"مقعد أطفال آمن ومريح للرحلات العائلية.",
+        select_lbl:"حدد", selected_lbl:"محدد"
       }
     };
-    let lang = "en", selectedCar = FLEET[0], selectedIns = "basic";
+    let lang = "en", selectedCar = FLEET[0], selectedIns = "basic", currentPage = "fleet";
+    let extrasState = { wifi: false, driver: false, seat: false, driverQty: 1, seatQty: 1 };
     let bookings = JSON.parse(localStorage.getItem("sovana_bookings") || "[]");
 
     function toggleLang() { document.getElementById("langMenu").classList.toggle("open"); }
@@ -543,14 +659,19 @@
       renderFleet();
       updateTotal();
       renderInsurance();
+      renderExtras();
+      updateStickyBar();
     }
     function toggleDrawer(o) { document.getElementById("drawer").classList.toggle("open", o); }
     function nav(p) { toggleDrawer(false); goPage(p); }
     function toggleFilter() { document.getElementById("filterPanel").classList.toggle("open"); }
     function goPage(p) {
+      currentPage = p;
       document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === "page-" + p));
       document.getElementById("topStrip").style.display = (p === "booking") ? "none" : "block";
-      document.getElementById("stickyRes").classList.toggle("open", p === "insurance");
+      const showSticky = (p === "insurance" || p === "extras");
+      document.getElementById("stickyRes").classList.toggle("open", showSticky);
+      updateStickyBar();
       renderAdmin();
       window.scrollTo(0, 0);
     }
@@ -600,14 +721,10 @@
     function selectInsurance(type) {
       selectedIns = type;
       renderInsurance();
+      updateStickyBar();
     }
     function renderInsurance() {
       const plan = INSURANCE_PLANS[selectedIns] || INSURANCE_PLANS.basic;
-      const days = getDays();
-      const baseTotal = days * selectedCar.price;
-      const extraTotal = days * plan.extraPerDay;
-      const grandTotal = baseTotal + extraTotal;
-
       document.getElementById("tabBasic").classList.toggle("active", selectedIns === "basic");
       document.getElementById("tabPremium").classList.toggle("active", selectedIns === "premium");
       document.getElementById("insDeposit").textContent = `${plan.deposit.toLocaleString()} ${DICT[lang].currency}`;
@@ -618,17 +735,76 @@
       document.getElementById("insScdw").textContent = plan.scdw ? "✔" : "✕";
       document.getElementById("insScdw").className = plan.scdw ? "ins-badge-ok" : "ins-badge-no";
       document.getElementById("insExtraPrice").textContent = `${plan.extraPerDay} ${DICT[lang].currency}`;
+    }
+    function toggleWifi() {
+      extrasState.wifi = !extrasState.wifi;
+      renderExtras();
+      updateStickyBar();
+    }
+    function toggleExtra(key) {
+      extrasState[key] = !extrasState[key];
+      renderExtras();
+      updateStickyBar();
+    }
+    function changeExtraQty(key, delta) {
+      const prop = key + "Qty";
+      extrasState[prop] = Math.max(1, Math.min(5, extrasState[prop] + delta));
+      extrasState[key] = true;
+      renderExtras();
+      updateStickyBar();
+    }
+    function renderExtras() {
+      document.getElementById("qtyDriver").textContent = extrasState.driverQty;
+      document.getElementById("qtySeat").textContent = extrasState.seatQty;
+      const setBtn = (btnId, txtId, active) => {
+        const btn = document.getElementById(btnId);
+        const txt = document.getElementById(txtId);
+        btn.classList.toggle("selected", active);
+        txt.textContent = active ? DICT[lang].selected_lbl : DICT[lang].select_lbl;
+      };
+      setBtn("btnWifi", "btnWifiText", extrasState.wifi);
+      setBtn("btnDriver", "btnDriverText", extrasState.driver);
+      setBtn("btnSeat", "btnSeatText", extrasState.seat);
+    }
+    function getExtrasPerDay() {
+      let sum = 0;
+      if (extrasState.wifi) sum += EXTRA_RATES.wifi;
+      if (extrasState.driver) sum += EXTRA_RATES.driver * extrasState.driverQty;
+      if (extrasState.seat) sum += EXTRA_RATES.seat * extrasState.seatQty;
+      return sum;
+    }
+    function updateStickyBar() {
+      const plan = INSURANCE_PLANS[selectedIns] || INSURANCE_PLANS.basic;
+      const days = getDays();
+      const baseTotal = days * selectedCar.price;
+      const insTotal = days * plan.extraPerDay;
+      const extrasTotal = days * getExtrasPerDay();
+      const added = insTotal + extrasTotal;
+      const grandTotal = baseTotal + added;
 
       document.getElementById("stickyDays").textContent = `Cost for ${days} day(s)`;
       document.getElementById("stickyTotal").textContent = `${grandTotal} ${DICT[lang].currency}`;
-      document.getElementById("stickyDelta").textContent = `+${extraTotal} ${DICT[lang].currency}`;
+      document.getElementById("stickyDelta").textContent = `+${added} ${DICT[lang].currency}`;
+    }
+    function onStickyContinue() {
+      if (currentPage === "insurance") {
+        renderExtras();
+        goPage("extras");
+      } else {
+        confirmBooking();
+      }
     }
     function showResSummary() {
       const plan = INSURANCE_PLANS[selectedIns] || INSURANCE_PLANS.basic;
       const days = getDays();
-      const extraTotal = days * plan.extraPerDay;
-      const total = days * (selectedCar.price + plan.extraPerDay);
-      alert(`${selectedCar.name}\n${plan.key}\nDeposit: ${plan.deposit.toLocaleString()} MAD\nInsurance added: +${extraTotal} MAD\nTotal: ${total} MAD`);
+      const insTotal = days * plan.extraPerDay;
+      const extrasTotal = days * getExtrasPerDay();
+      const total = days * selectedCar.price + insTotal + extrasTotal;
+      const chosen = [];
+      if (extrasState.wifi) chosen.push("Wi-Fi");
+      if (extrasState.driver) chosen.push(`Driver ×${extrasState.driverQty}`);
+      if (extrasState.seat) chosen.push(`Child Seat ×${extrasState.seatQty}`);
+      alert(`${selectedCar.name}\n${plan.key} (Deposit: ${plan.deposit.toLocaleString()} MAD)\nExtras: ${chosen.length ? chosen.join(", ") : "None"}\nAdded: +${insTotal + extrasTotal} MAD\nTotal: ${total} MAD`);
     }
     function renderFleet() {
       const cat = document.getElementById("catFilter").value;
@@ -685,16 +861,23 @@
       const rTime = document.getElementById("returnTime").value;
       const plan = INSURANCE_PLANS[selectedIns] || INSURANCE_PLANS.basic;
       const days = getDays();
-      const extraTotal = days * plan.extraPerDay;
-      const total = days * (selectedCar.price + plan.extraPerDay);
+      const insTotal = days * plan.extraPerDay;
+      const extrasTotal = days * getExtrasPerDay();
+      const total = days * selectedCar.price + insTotal + extrasTotal;
+      const extrasList = [];
+      if (extrasState.wifi) extrasList.push("Wi-Fi");
+      if (extrasState.driver) extrasList.push(`Driver ×${extrasState.driverQty}`);
+      if (extrasState.seat) extrasList.push(`Child Seat ×${extrasState.seatQty}`);
+      const extrasText = extrasList.length ? extrasList.join(", ") : "No extras";
       const ref = "SVC-" + Math.floor(100000 + Math.random() * 900000);
-      bookings.unshift({ ref, car: selectedCar.name, insurance: plan.key, deposit: plan.deposit, extraTotal, pickup, dropoff, pDate, pTime, rDate, rTime, days, total });
+      bookings.unshift({ ref, car: selectedCar.name, insurance: plan.key, deposit: plan.deposit, extrasText, pickup, dropoff, pDate, pTime, rDate, rTime, days, total });
       localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
-      const msg = encodeURIComponent(`Sovana Car (${ref}): ${selectedCar.name} | ${plan.key} (Deposit: ${plan.deposit} MAD, +${extraTotal} MAD) | ${pickup} (${pDate} ${pTime}) -> ${dropoff} (${rDate} ${rTime}) | ${days}d | ${total} MAD`);
+      const msg = encodeURIComponent(`Sovana Car (${ref}): ${selectedCar.name} | ${plan.key} (Deposit: ${plan.deposit} MAD) | Extras: ${extrasText} | ${pickup} (${pDate} ${pTime}) -> ${dropoff} (${rDate} ${rTime}) | ${days}d | ${total} MAD`);
       document.getElementById("confirmBox").innerHTML = `
         <div class="car-cat">${ref}</div>
         <h2 style="margin:6px 0;">${selectedCar.name}</h2>
-        <p style="margin:4px 0;color:var(--navy);font-weight:800;">🛡️ ${plan.key} — Deposit: ${plan.deposit.toLocaleString()} MAD (+${extraTotal} MAD)</p>
+        <p style="margin:4px 0;color:var(--navy);font-weight:800;">🛡️ ${plan.key} — Deposit: ${plan.deposit.toLocaleString()} MAD</p>
+        <p style="margin:4px 0;color:#374151;font-weight:700;">➕ ${extrasText}</p>
         <p style="margin:4px 0;color:var(--muted);">📍 ${pickup} (${pDate} ${pTime})<br>🏁 ${dropoff} (${rDate} ${rTime})</p>
         <p style="font-weight:800;">${days}d • ${total} MAD</p>
         <a class="book-btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}">${DICT[lang].send_wa}</a>
@@ -703,13 +886,14 @@
     }
     function renderAdmin() {
       document.getElementById("adminList").innerHTML = bookings.length
-        ? bookings.map(b => `<div class="car-card"><strong>${b.ref}</strong> — ${b.car} (${b.insurance || "Basic Insurance"}, Deposit: ${b.deposit || 10000} MAD) — ${b.total} MAD<br><small style="color:var(--muted);">${b.pickup || ""} (${b.pDate || ""}) → ${b.dropoff || ""} (${b.rDate || ""})</small></div>`).join("")
+        ? bookings.map(b => `<div class="car-card"><strong>${b.ref}</strong> — ${b.car} (${b.insurance || "Basic Insurance"}, Deposit: ${b.deposit || 10000} MAD) — ${b.total} MAD<br><small style="color:#374151;">Extras: ${b.extrasText || "No extras"}</small><br><small style="color:var(--muted);">${b.pickup || ""} (${b.pDate || ""}) → ${b.dropoff || ""} (${b.rDate || ""})</small></div>`).join("")
         : "<p style='color:var(--muted);'>No bookings yet.</p>";
     }
     setLang("en");
   </script>
 </body>
 </html>
+
 
 
 
