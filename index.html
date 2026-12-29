@@ -8,7 +8,10 @@
     :root {
       --red: #d93848;
       --navy: #0b4da2;
+      --navy-dark: #072f5f;
       --blue: #1e88e5;
+      --yellow: #facc15;
+      --green: #16a34a;
       --ink: #1f2937;
       --muted: #6b7280;
       --bg: #f5f6f8;
@@ -101,6 +104,57 @@
     }
     .book-btn:hover { background: var(--navy); color: #fff; }
 
+    /* Booking Detail Page (Sovoy Style) */
+    .hero-car {
+      background: linear-gradient(135deg, #1d5d9b 0%, #0b4da2 100%);
+      color: #fff; padding: 24px 16px 28px;
+    }
+    .hero-inner { max-width: 680px; margin: 0 auto; }
+    .back-btn {
+      background: rgba(255,255,255,0.16); color: #fff; border: none; border-radius: 10px;
+      padding: 7px 14px; font-size: 13px; font-weight: 800; cursor: pointer; margin-bottom: 12px;
+    }
+    .hero-cat { color: var(--yellow); font-weight: 800; font-size: 15px; }
+    .hero-name { font-size: 32px; font-weight: 900; margin: 4px 0; line-height: 1.15; }
+    .hero-sub { color: #dbeafe; font-size: 14px; margin-bottom: 16px; }
+    .hero-specs {
+      background: var(--navy-dark); border-radius: 14px; padding: 14px 16px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px;
+      font-size: 13px; font-weight: 600;
+    }
+    .hero-img-box {
+      background: #fff; border-radius: 14px; margin-top: 16px; height: 175px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px;
+    }
+    .hero-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    .detail-section { max-width: 680px; margin: 0 auto; padding: 24px 16px 4px; }
+    .detail-section h3 { font-size: 26px; font-weight: 900; margin: 0 0 14px; color: #111827; }
+    .check-list, .dot-list { list-style: none; padding: 0; margin: 0; }
+    .check-list li { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 16px; font-weight: 500; }
+    .check-list .tick { color: var(--blue); font-weight: 900; font-size: 18px; }
+    .dot-list li { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; font-size: 15px; color: #374151; }
+    .dot-list .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); margin-top: 6px; flex-shrink: 0; }
+
+    .yellow-box { background: var(--yellow); padding: 24px 16px 32px; margin-top: 22px; }
+    .yellow-inner { max-width: 680px; margin: 0 auto; }
+    .yellow-box .lbl { display: block; font-size: 14px; font-weight: 800; margin: 12px 0 6px; color: #111827; }
+    .yellow-box select, .yellow-box input {
+      border: none; padding: 13px 14px; font-size: 15px; font-weight: 600; border-radius: 10px;
+    }
+    .row-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .check-row input { width: 18px; height: 18px; margin: 0; }
+    .summary-bar {
+      background: rgba(255,255,255,0.88); border-radius: 12px; padding: 12px 14px;
+      margin: 16px 0; display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 15px;
+    }
+    .btn-green {
+      width: 100%; background: var(--green); color: #fff; border: none;
+      border-radius: 12px; padding: 14px; font-size: 17px; font-weight: 900; cursor: pointer;
+    }
+    .btn-green:hover { filter: brightness(0.95); }
+
     .card {
       background: #fff; border: 1px solid var(--border); border-radius: 18px;
       padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(15,23,42,0.06);
@@ -143,7 +197,7 @@
     </div>
   </div>
 
-  <div class="strip"></div>
+  <div class="strip" id="topStrip"></div>
 
   <section class="page active" id="page-fleet">
     <div class="wrap">
@@ -171,15 +225,93 @@
     </div>
   </section>
 
+  <!-- BOOKING DETAIL PAGE (Sovoy-style) -->
   <section class="page" id="page-booking">
-    <div class="wrap">
-      <div class="card">
-        <div class="car-cat" id="bkCat"></div>
-        <h2 id="bkCar" style="margin:4px 0 12px;"></h2>
-        <label class="lbl" data-t="full_name"></label><input type="text" id="cName" />
-        <label class="lbl" data-t="phone"></label><input type="text" id="cPhone" placeholder="06..." />
-        <label class="lbl" data-t="days"></label><input type="number" id="cDays" min="1" value="3" />
-        <button class="btn-primary" onclick="confirmBooking()" data-t="book_now"></button>
+    <div class="hero-car">
+      <div class="hero-inner">
+        <button type="button" class="back-btn" onclick="goPage('fleet')" data-t="back"></button>
+        <div class="hero-cat" id="bkCat"></div>
+        <h2 class="hero-name" id="bkCar"></h2>
+        <div class="hero-sub" id="bkSub">or similar vehicle...</div>
+        <div class="hero-specs" id="bkSpecs"></div>
+        <div class="hero-img-box"><img id="bkImg" src="" alt="" /></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3 data-t="price_includes"></h3>
+      <ul class="check-list">
+        <li><span class="tick">✔</span><span data-t="inc_cdw"></span></li>
+        <li><span class="tick">✔</span><span data-t="inc_airport"></span></li>
+        <li><span class="tick">✔</span><span data-t="inc_km"></span></li>
+        <li><span class="tick">✔</span><span data-t="inc_pay"></span></li>
+      </ul>
+    </div>
+
+    <div class="detail-section">
+      <h3 data-t="we_recommend"></h3>
+      <ul class="dot-list">
+        <li><span class="dot"></span><span data-t="rec_1"></span></li>
+        <li><span class="dot"></span><span data-t="rec_2"></span></li>
+        <li><span class="dot"></span><span data-t="rec_3"></span></li>
+        <li><span class="dot"></span><span data-t="rec_4"></span></li>
+      </ul>
+    </div>
+
+    <div class="yellow-box">
+      <div class="yellow-inner">
+        <label class="lbl" data-t="pickup_loc"></label>
+        <select id="pickupLoc">
+          <option value="Casablanca Airport (CMN)">Casablanca Airport (CMN)</option>
+          <option value="Casablanca City Center">Casablanca City Center</option>
+          <option value="Nouaceur">Nouaceur</option>
+          <option value="Rabat Airport (RBA)">Rabat Airport (RBA)</option>
+          <option value="Marrakech Airport (RAK)">Marrakech Airport (RAK)</option>
+        </select>
+
+        <label class="check-row">
+          <input type="checkbox" id="diffDrop" onchange="toggleDropoff()" />
+          <span data-t="diff_dropoff"></span>
+        </label>
+        <div id="dropoffWrap" style="display:none;">
+          <label class="lbl" data-t="dropoff_loc"></label>
+          <select id="dropoffLoc">
+            <option value="Casablanca Airport (CMN)">Casablanca Airport (CMN)</option>
+            <option value="Casablanca City Center">Casablanca City Center</option>
+            <option value="Nouaceur">Nouaceur</option>
+            <option value="Rabat Airport (RBA)">Rabat Airport (RBA)</option>
+            <option value="Marrakech Airport (RAK)">Marrakech Airport (RAK)</option>
+          </select>
+        </div>
+
+        <label class="lbl" data-t="pickup_date"></label>
+        <div class="row-2">
+          <input type="date" id="pickupDate" onchange="updateTotal()" />
+          <select id="pickupTime">
+            <option>09:00</option><option>12:00</option><option>15:00</option><option>18:00</option><option selected>21:00</option>
+          </select>
+        </div>
+
+        <label class="lbl" data-t="return_date"></label>
+        <div class="row-2">
+          <input type="date" id="returnDate" onchange="updateTotal()" />
+          <select id="returnTime">
+            <option>09:00</option><option>12:00</option><option>15:00</option><option>18:00</option><option selected>21:00</option>
+          </select>
+        </div>
+
+        <label class="lbl" data-t="full_name"></label>
+        <input type="text" id="cName" placeholder="Mohammed Amine" />
+
+        <label class="lbl" data-t="phone"></label>
+        <input type="text" id="cPhone" placeholder="06..." />
+
+        <div class="summary-bar">
+          <span id="daysLabel">3d</span>
+          <span id="totalLabel" style="color:var(--navy);">810 MAD</span>
+        </div>
+
+        <button class="btn-green" onclick="confirmBooking()" data-t="book_now"></button>
       </div>
     </div>
   </section>
@@ -223,9 +355,42 @@
       { id:"audi-q8", cat:"Luxury", name:"Audi Q8", similar:"or similar vehicle...", img:"audi-q8.png", fuel:"Diesel", gear:"Automatic", doors:"5 door(s)", seats:"5 people", bags:"4+4 bag(s)", ac:"A/C", price:1800 }
     ];
     const DICT = {
-      en: { dir:"ltr", choose_vehicle:"Choose a vehicle", fleet:"Fleet", booking:"Booking", admin:"Admin", book_now:"Book now", full_name:"Full name", phone:"Phone / WhatsApp", days:"Days", send_wa:"Send on WhatsApp" },
-      fr: { dir:"ltr", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin", book_now:"Réserver", full_name:"Nom complet", phone:"Téléphone / WhatsApp", days:"Jours", send_wa:"Envoyer sur WhatsApp" },
-      ar: { dir:"rtl", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة", book_now:"احجز الآن", full_name:"الاسم الكامل", phone:"رقم الهاتف / واتساب", days:"عدد الأيام", send_wa:"إرسال عبر WhatsApp" }
+      en: {
+        dir:"ltr", choose_vehicle:"Choose a vehicle", fleet:"Fleet", booking:"Booking", admin:"Admin", book_now:"Book now", back:"← Back",
+        full_name:"Full name", phone:"Phone / WhatsApp", days:"Days", send_wa:"Send on WhatsApp",
+        price_includes:"Price includes:", inc_cdw:"CDW / TP", inc_airport:"Airport Surcharge", inc_km:"Unlimited Mileage", inc_pay:"Advance Payment",
+        we_recommend:"We recommend",
+        rec_1:"Bring your valid driver's license and ID / passport at pickup.",
+        rec_2:"Free cancellation up to 24 hours before pickup time.",
+        rec_3:"24/7 roadside assistance across Casablanca and Morocco.",
+        rec_4:"Clean and inspected vehicle ready at your chosen time.",
+        pickup_loc:"Pickup location", diff_dropoff:"Different Drop-off Location?", dropoff_loc:"Drop-off location",
+        pickup_date:"Date of pickup", return_date:"Date of return"
+      },
+      fr: {
+        dir:"ltr", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin", book_now:"Réserver", back:"← Retour",
+        full_name:"Nom complet", phone:"Téléphone / WhatsApp", days:"Jours", send_wa:"Envoyer sur WhatsApp",
+        price_includes:"Le prix comprend :", inc_cdw:"CDW / TP", inc_airport:"Supplément aéroport", inc_km:"Kilométrage illimité", inc_pay:"Paiement anticipé",
+        we_recommend:"Nous recommandons",
+        rec_1:"Apportez votre permis de conduire valide et passeport / CIN.",
+        rec_2:"Annulation gratuite jusqu'à 24h avant la prise en charge.",
+        rec_3:"Assistance routière 24h/24 et 7j/7 partout au Maroc.",
+        rec_4:"Véhicule propre et vérifié prêt à l'heure choisie.",
+        pickup_loc:"Lieu de prise en charge", diff_dropoff:"Lieu de retour différent ?", dropoff_loc:"Lieu de retour",
+        pickup_date:"Date de prise en charge", return_date:"Date de retour"
+      },
+      ar: {
+        dir:"rtl", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة", book_now:"احجز الآن", back:"→ رجوع",
+        full_name:"الاسم الكامل", phone:"رقم الهاتف / واتساب", days:"عدد الأيام", send_wa:"إرسال عبر WhatsApp",
+        price_includes:"السعر يشمل:", inc_cdw:"تأمين CDW / TP", inc_airport:"رسوم المطار", inc_km:"كيلومترات مفتوحة", inc_pay:"دفع مسبق",
+        we_recommend:"ننصحك بـ",
+        rec_1:"إحضار رخصة السياقة السارية وبطاقة التعريف أو جواز السفر عند الاستلام.",
+        rec_2:"إلغاء مجاني حتى 24 ساعة قبل موعد الاستلام.",
+        rec_3:"مساعدة على الطريق 24/24 في الدار البيضاء وجميع مدن المغرب.",
+        rec_4:"سيارة نظيفة ومفحوصة وجاهزة في الوقت المحدد.",
+        pickup_loc:"مكان الاستلام", diff_dropoff:"مكان إرجاع مختلف؟", dropoff_loc:"مكان الإرجاع",
+        pickup_date:"تاريخ الاستلام", return_date:"تاريخ الإرجاع"
+      }
     };
     let lang = "en", selectedCar = FLEET[0];
     let bookings = JSON.parse(localStorage.getItem("sovana_bookings") || "[]");
@@ -240,12 +405,14 @@
       document.querySelectorAll("[data-t]").forEach(el => { if (DICT[l][el.dataset.t]) el.textContent = DICT[l][el.dataset.t]; });
       document.getElementById("langMenu").classList.remove("open");
       renderFleet();
+      updateTotal();
     }
     function toggleDrawer(o) { document.getElementById("drawer").classList.toggle("open", o); }
     function nav(p) { toggleDrawer(false); goPage(p); }
     function toggleFilter() { document.getElementById("filterPanel").classList.toggle("open"); }
     function goPage(p) {
       document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === "page-" + p));
+      document.getElementById("topStrip").style.display = (p === "booking") ? "none" : "block";
       renderAdmin();
       window.scrollTo(0, 0);
     }
@@ -253,7 +420,39 @@
       selectedCar = FLEET.find(c => c.id === id) || FLEET[0];
       document.getElementById("bkCat").textContent = selectedCar.cat;
       document.getElementById("bkCar").textContent = selectedCar.name;
+      document.getElementById("bkSub").textContent = selectedCar.similar;
+      document.getElementById("bkImg").src = selectedCar.img;
+      document.getElementById("bkImg").onerror = function() { this.onerror = null; this.src = FALLBACK; };
+      document.getElementById("bkSpecs").innerHTML = `
+        <div class="spec"><i style="color:#facc15;">⛽</i><span>${selectedCar.fuel}</span></div>
+        <div class="spec"><i style="color:#facc15;">⚙</i><span>${selectedCar.gear}</span></div>
+        <div class="spec"><i style="color:#facc15;">🚪</i><span>${selectedCar.doors}</span></div>
+        <div class="spec"><i style="color:#facc15;">👥</i><span>${selectedCar.seats}</span></div>
+        <div class="spec"><i style="color:#facc15;">🧳</i><span>${selectedCar.bags}</span></div>
+        <div class="spec"><i style="color:#facc15;">❄</i><span>${selectedCar.ac}</span></div>
+      `;
+      const today = new Date();
+      const ret = new Date(today.getTime() + 3 * 86400000);
+      document.getElementById("pickupDate").value = today.toISOString().split("T")[0];
+      document.getElementById("returnDate").value = ret.toISOString().split("T")[0];
+      updateTotal();
       goPage("booking");
+    }
+    function toggleDropoff() {
+      document.getElementById("dropoffWrap").style.display = document.getElementById("diffDrop").checked ? "block" : "none";
+    }
+    function getDays() {
+      const d1 = new Date(document.getElementById("pickupDate").value);
+      const d2 = new Date(document.getElementById("returnDate").value);
+      if (isNaN(d1) || isNaN(d2)) return 1;
+      const diff = Math.ceil((d2 - d1) / 86400000);
+      return diff > 0 ? diff : 1;
+    }
+    function updateTotal() {
+      const days = getDays();
+      const total = days * selectedCar.price;
+      document.getElementById("daysLabel").textContent = `${days}d × ${selectedCar.price} MAD`;
+      document.getElementById("totalLabel").textContent = `${total} MAD`;
     }
     function renderFleet() {
       const cat = document.getElementById("catFilter").value;
@@ -280,15 +479,22 @@
     function confirmBooking() {
       const name = document.getElementById("cName").value.trim() || "Client";
       const phone = document.getElementById("cPhone").value.trim() || "-";
-      const days = Math.max(1, Number(document.getElementById("cDays").value || 1));
+      const pickup = document.getElementById("pickupLoc").value;
+      const dropoff = document.getElementById("diffDrop").checked ? document.getElementById("dropoffLoc").value : pickup;
+      const pDate = document.getElementById("pickupDate").value;
+      const pTime = document.getElementById("pickupTime").value;
+      const rDate = document.getElementById("returnDate").value;
+      const rTime = document.getElementById("returnTime").value;
+      const days = getDays();
       const total = days * selectedCar.price;
       const ref = "SVC-" + Math.floor(100000 + Math.random() * 900000);
-      bookings.unshift({ ref, name, phone, car: selectedCar.name, total });
+      bookings.unshift({ ref, name, phone, car: selectedCar.name, pickup, dropoff, pDate, pTime, rDate, rTime, days, total });
       localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
-      const msg = encodeURIComponent(`Sovana Car (${ref}): ${name} - ${selectedCar.name} - ${days}d - ${total} MAD`);
+      const msg = encodeURIComponent(`Sovana Car (${ref}): ${name} | ${phone} | ${selectedCar.name} | ${pickup} (${pDate} ${pTime}) -> ${dropoff} (${rDate} ${rTime}) | ${days}d | ${total} MAD`);
       document.getElementById("confirmBox").innerHTML = `
         <div class="car-cat">${ref}</div>
         <h2 style="margin:6px 0;">${name} — ${selectedCar.name}</h2>
+        <p style="margin:4px 0;color:var(--muted);">📍 ${pickup} (${pDate} ${pTime})<br>🏁 ${dropoff} (${rDate} ${rTime})</p>
         <p style="font-weight:800;">${days}d • ${total} MAD</p>
         <a class="book-btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}">${DICT[lang].send_wa}</a>
       `;
@@ -296,10 +502,12 @@
     }
     function renderAdmin() {
       document.getElementById("adminList").innerHTML = bookings.length
-        ? bookings.map(b => `<div class="car-card"><strong>${b.ref}</strong> — ${b.name} (${b.car}) — ${b.total} MAD</div>`).join("")
+        ? bookings.map(b => `<div class="car-card"><strong>${b.ref}</strong> — ${b.name} (${b.car}) — ${b.total} MAD<br><small style="color:var(--muted);">${b.pickup || ""} (${b.pDate || ""}) → ${b.dropoff || ""} (${b.rDate || ""})</small></div>`).join("")
         : "<p style='color:var(--muted);'>No bookings yet.</p>";
     }
     setLang("en");
   </script>
 </body>
 </html>
+
+    
