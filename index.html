@@ -223,7 +223,7 @@
       background: var(--navy); color: #fff; border-color: var(--navy);
     }
 
-    /* Driver Information Step (Sovoy Style) */
+    /* Driver Information Step */
     .info-field { margin-bottom: 18px; }
     .info-label { display: block; font-size: 16px; font-weight: 800; color: #111827; margin-bottom: 8px; }
     .info-input-wrap {
@@ -241,6 +241,30 @@
     }
     .info-input-wrap input:focus { outline: 2px solid var(--navy); border-radius: 12px; background: #fff; }
     .info-err { color: var(--price-red); font-size: 13px; font-weight: 800; margin-top: 8px; display: none; }
+
+    /* Review Cards (CMI-style cards) */
+    .rev-card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      margin-bottom: 18px; box-shadow: 0 8px 22px rgba(15,23,42,0.09); border: 1px solid var(--border);
+    }
+    .rev-head {
+      background: #f26522; color: #fff; padding: 13px 18px;
+      font-size: 14px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase;
+    }
+    .rev-body { padding: 14px 18px; }
+    .rev-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+      padding: 8px 0; border-bottom: 1px dashed #e5e7eb; font-size: 15px;
+    }
+    .rev-row:last-child { border-bottom: none; }
+    .rev-lbl { color: var(--muted); font-weight: 700; flex-shrink: 0; }
+    .rev-val { color: #111827; font-weight: 800; text-align: end; word-break: break-word; }
+    .btn-send-only {
+      width: 100%; background: #f26522; color: #fff; border: none;
+      border-radius: 14px; padding: 16px 20px; font-size: 18px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(242,101,34,0.28);
+    }
+    .btn-send-only:hover { filter: brightness(0.95); }
 
     /* Sticky Bottom Total Reservation Bar */
     .sticky-res {
@@ -472,7 +496,7 @@
     </div>
   </section>
 
-  <!-- EXTRAS STEP (Wi-Fi / Additional Driver / Child Seat) -->
+  <!-- EXTRAS STEP -->
   <section class="page" id="page-extras">
     <div class="wrap">
       <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('insurance')" data-t="back"></button>
@@ -535,70 +559,47 @@
       <div class="card">
         <div class="info-field">
           <label class="info-label" for="infoFirstName" data-t="lbl_first_name"></label>
-          <div class="info-input-wrap">
-            <span class="info-ico">👤</span>
-            <input type="text" id="infoFirstName" required />
-          </div>
+          <div class="info-input-wrap"><span class="info-ico">👤</span><input type="text" id="infoFirstName" required /></div>
         </div>
-
         <div class="info-field">
           <label class="info-label" for="infoLastName" data-t="lbl_last_name"></label>
-          <div class="info-input-wrap">
-            <span class="info-ico">👤</span>
-            <input type="text" id="infoLastName" required />
-          </div>
+          <div class="info-input-wrap"><span class="info-ico">👤</span><input type="text" id="infoLastName" required /></div>
         </div>
-
         <div class="info-field">
           <label class="info-label" for="infoEmail" data-t="lbl_email"></label>
-          <div class="info-input-wrap">
-            <span class="info-ico">✉</span>
-            <input type="email" id="infoEmail" required />
-          </div>
+          <div class="info-input-wrap"><span class="info-ico">✉</span><input type="email" id="infoEmail" required /></div>
         </div>
-
         <div class="info-field">
           <label class="info-label" for="infoPhone" data-t="lbl_phone"></label>
-          <div class="info-input-wrap">
-            <span class="info-ico">📞</span>
-            <input type="tel" id="infoPhone" required />
-          </div>
+          <div class="info-input-wrap"><span class="info-ico">📞</span><input type="tel" id="infoPhone" required /></div>
         </div>
-
         <div class="info-field">
           <label class="info-label" for="infoLicense" data-t="lbl_license"></label>
-          <div class="info-input-wrap">
-            <span class="info-ico">#</span>
-            <input type="text" id="infoLicense" required />
-          </div>
+          <div class="info-input-wrap"><span class="info-ico">#</span><input type="text" id="infoLicense" required /></div>
         </div>
-
         <div class="info-field">
           <label class="info-label" for="infoIssueDate" data-t="lbl_issue_date"></label>
-          <div class="info-input-wrap">
-            <span class="info-ico">📅</span>
-            <input type="date" id="infoIssueDate" required />
-          </div>
+          <div class="info-input-wrap"><span class="info-ico">📅</span><input type="date" id="infoIssueDate" required /></div>
         </div>
-
         <div class="info-field">
           <label class="info-label" for="infoValidUntil" data-t="lbl_valid_until"></label>
-          <div class="info-input-wrap">
-            <span class="info-ico">🕒</span>
-            <input type="date" id="infoValidUntil" required />
-          </div>
+          <div class="info-input-wrap"><span class="info-ico">🕒</span><input type="date" id="infoValidUntil" required /></div>
         </div>
-
         <div class="info-field" style="margin-bottom:0;">
           <label class="info-label" for="infoIdDoc" data-t="lbl_id_doc"></label>
-          <div class="info-input-wrap">
-            <span class="info-ico">#</span>
-            <input type="text" id="infoIdDoc" required />
-          </div>
+          <div class="info-input-wrap"><span class="info-ico">#</span><input type="text" id="infoIdDoc" required /></div>
         </div>
-
         <div class="info-err" id="infoErr" data-t="info_required_err"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- REVIEW STEP (CMI-style cards + Send button only) -->
+  <section class="page" id="page-review">
+    <div class="wrap">
+      <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('info')" data-t="back"></button>
+      <div id="reviewCards"></div>
+      <button type="button" class="btn-send-only" onclick="confirmBooking()" data-t="send_btn"></button>
     </div>
   </section>
 
@@ -667,7 +668,7 @@
     const DICT = {
       en: {
         dir:"ltr", choose_vehicle:"Choose a vehicle", fleet:"Fleet", booking:"Booking", admin:"Admin", book_now:"Book Now", back:"← Back",
-        send_wa:"Send on WhatsApp", from_lbl:"From", per_day:"/ per day", currency:"MAD",
+        send_wa:"Send on WhatsApp", send_btn:"Send", from_lbl:"From", per_day:"/ per day", currency:"MAD",
         all_cats:"All categories", all_gears:"All gearboxes",
         price_all:"All prices", price_300:"Up to 300 MAD / per day", price_600:"Up to 600 MAD / per day", price_1200:"Up to 1200 MAD / per day",
         sort_default:"Default order", sort_asc:"Price: Low to High", sort_desc:"Price: High to Low",
@@ -688,19 +689,19 @@
         seat_title:"Child Seat", seat_desc:"Safe and comfortable child seat installed for younger passengers.",
         select_lbl:"Select", selected_lbl:"Selected",
         driver_info_title:"Driver information",
-        lbl_first_name:"First name",
-        lbl_last_name:"Last name",
-        lbl_email:"E-mail",
-        lbl_phone:"Phone",
-        lbl_license:"Driver's license",
-        lbl_issue_date:"Date of issue",
-        lbl_valid_until:"Valid until",
-        lbl_id_doc:"ID / Passport",
+        lbl_first_name:"First name – الاسم الشخصي",
+        lbl_last_name:"Last name – النسب",
+        lbl_email:"E-mail – البريد الإلكتروني",
+        lbl_phone:"Phone – رقم الهاتف",
+        lbl_license:"Driver's license – رقم رخصة السياقة",
+        lbl_issue_date:"Date of issue – تاريخ إصدار الرخصة",
+        lbl_valid_until:"Valid until – تاريخ انتهاء الرخصة",
+        lbl_id_doc:"ID / Passport – رقم البطاقة الوطنية أو جواز السفر",
         info_required_err:"Please fill in all driver information fields."
       },
       fr: {
         dir:"ltr", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin", book_now:"Réserver", back:"← Retour",
-        send_wa:"Envoyer sur WhatsApp", from_lbl:"À partir de", per_day:"/ par jour", currency:"MAD",
+        send_wa:"Envoyer sur WhatsApp", send_btn:"Envoyer", from_lbl:"À partir de", per_day:"/ par jour", currency:"MAD",
         all_cats:"Toutes catégories", all_gears:"Toutes boîtes",
         price_all:"Tous les prix", price_300:"Jusqu'à 300 MAD / jour", price_600:"Jusqu'à 600 MAD / jour", price_1200:"Jusqu'à 1200 MAD / jour",
         sort_default:"Ordre par défaut", sort_asc:"Prix : croissant", sort_desc:"Prix : décroissant",
@@ -733,7 +734,7 @@
       },
       ar: {
         dir:"rtl", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة", book_now:"احجز الآن", back:"→ رجوع",
-        send_wa:"إرسال عبر WhatsApp", from_lbl:"ابتداءً من", per_day:"/ لليوم", currency:"درهم",
+        send_wa:"إرسال عبر WhatsApp", send_btn:"إرسال", from_lbl:"ابتداءً من", per_day:"/ لليوم", currency:"درهم",
         all_cats:"كل الفئات", all_gears:"كل نواقل الحركة",
         price_all:"كل الأسعار", price_300:"حتى 300 درهم / يوم", price_600:"حتى 600 درهم / يوم", price_1200:"حتى 1200 درهم / يوم",
         sort_default:"الترتيب الافتراضي", sort_asc:"السعر: من الأرخص للأغلى", sort_desc:"السعر: من الأغلى للأرخص",
@@ -783,6 +784,7 @@
       renderInsurance();
       renderExtras();
       updateStickyBar();
+      if (currentPage === "review") renderReview();
     }
     function toggleDrawer(o) { document.getElementById("drawer").classList.toggle("open", o); }
     function nav(p) { toggleDrawer(false); goPage(p); }
@@ -923,6 +925,59 @@
     function validateDriverInfo(info) {
       return Boolean(info.firstName && info.lastName && info.email && info.phone && info.license && info.issueDate && info.validUntil && info.idDoc);
     }
+    function getExtrasList() {
+      const list = [];
+      if (extrasState.wifi) list.push("Wi-Fi");
+      if (extrasState.driver) list.push(`Additional Driver ×${extrasState.driverQty}`);
+      if (extrasState.seat) list.push(`Child Seat ×${extrasState.seatQty}`);
+      return list.length ? list.join(", ") : "No extras";
+    }
+    function renderReview() {
+      const pickup = document.getElementById("pickupLoc").value;
+      const dropoff = document.getElementById("diffDrop").checked ? document.getElementById("dropoffLoc").value : pickup;
+      const pDate = document.getElementById("pickupDate").value;
+      const pTime = document.getElementById("pickupTime").value;
+      const rDate = document.getElementById("returnDate").value;
+      const rTime = document.getElementById("returnTime").value;
+      const plan = INSURANCE_PLANS[selectedIns] || INSURANCE_PLANS.basic;
+      const days = getDays();
+      const total = days * (selectedCar.price + plan.extraPerDay + getExtrasPerDay());
+      const d = getDriverInfo();
+
+      document.getElementById("reviewCards").innerHTML = `
+        <div class="rev-card">
+          <div class="rev-head">ORDER DETAILS</div>
+          <div class="rev-body">
+            <div class="rev-row"><span class="rev-lbl">Vehicle :</span><span class="rev-val">${selectedCar.name}</span></div>
+            <div class="rev-row"><span class="rev-lbl">Duration :</span><span class="rev-val">${days} day(s)</span></div>
+            <div class="rev-row"><span class="rev-lbl">Pickup :</span><span class="rev-val">${pickup} (${pDate} ${pTime})</span></div>
+            <div class="rev-row"><span class="rev-lbl">Return :</span><span class="rev-val">${dropoff} (${rDate} ${rTime})</span></div>
+            <div class="rev-row"><span class="rev-lbl">Amount :</span><span class="rev-val" style="color:var(--price-red);">${total} MAD</span></div>
+          </div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-head">INSURANCE & EXTRAS</div>
+          <div class="rev-body">
+            <div class="rev-row"><span class="rev-lbl">Insurance :</span><span class="rev-val">${plan.key}</span></div>
+            <div class="rev-row"><span class="rev-lbl">Deposit :</span><span class="rev-val">${plan.deposit.toLocaleString()} MAD</span></div>
+            <div class="rev-row"><span class="rev-lbl">Extras :</span><span class="rev-val">${getExtrasList()}</span></div>
+          </div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-head">CUSTOMER INFORMATION</div>
+          <div class="rev-body">
+            <div class="rev-row"><span class="rev-lbl">First name :</span><span class="rev-val">${d.firstName}</span></div>
+            <div class="rev-row"><span class="rev-lbl">Last name :</span><span class="rev-val">${d.lastName}</span></div>
+            <div class="rev-row"><span class="rev-lbl">E-mail :</span><span class="rev-val">${d.email}</span></div>
+            <div class="rev-row"><span class="rev-lbl">Phone :</span><span class="rev-val">${d.phone}</span></div>
+            <div class="rev-row"><span class="rev-lbl">Driver's license :</span><span class="rev-val">${d.license}</span></div>
+            <div class="rev-row"><span class="rev-lbl">Date of issue :</span><span class="rev-val">${d.issueDate}</span></div>
+            <div class="rev-row"><span class="rev-lbl">Valid until :</span><span class="rev-val">${d.validUntil}</span></div>
+            <div class="rev-row"><span class="rev-lbl">ID / Passport :</span><span class="rev-val">${d.idDoc}</span></div>
+          </div>
+        </div>
+      `;
+    }
     function onStickyContinue() {
       if (currentPage === "insurance") {
         renderExtras();
@@ -937,7 +992,8 @@
           return;
         }
         document.getElementById("infoErr").style.display = "none";
-        confirmBooking();
+        renderReview();
+        goPage("review");
       }
     }
     function showResSummary() {
@@ -946,11 +1002,7 @@
       const insTotal = days * plan.extraPerDay;
       const extrasTotal = days * getExtrasPerDay();
       const total = days * selectedCar.price + insTotal + extrasTotal;
-      const chosen = [];
-      if (extrasState.wifi) chosen.push("Wi-Fi");
-      if (extrasState.driver) chosen.push(`Driver ×${extrasState.driverQty}`);
-      if (extrasState.seat) chosen.push(`Child Seat ×${extrasState.seatQty}`);
-      alert(`${selectedCar.name}\n${plan.key} (Deposit: ${plan.deposit.toLocaleString()} MAD)\nExtras: ${chosen.length ? chosen.join(", ") : "None"}\nAdded: +${insTotal + extrasTotal} MAD\nTotal: ${total} MAD`);
+      alert(`${selectedCar.name}\n${plan.key} (Deposit: ${plan.deposit.toLocaleString()} MAD)\nExtras: ${getExtrasList()}\nAdded: +${insTotal + extrasTotal} MAD\nTotal: ${total} MAD`);
     }
     function renderFleet() {
       const cat = document.getElementById("catFilter").value;
@@ -1007,14 +1059,8 @@
       const rTime = document.getElementById("returnTime").value;
       const plan = INSURANCE_PLANS[selectedIns] || INSURANCE_PLANS.basic;
       const days = getDays();
-      const insTotal = days * plan.extraPerDay;
-      const extrasTotal = days * getExtrasPerDay();
-      const total = days * selectedCar.price + insTotal + extrasTotal;
-      const extrasList = [];
-      if (extrasState.wifi) extrasList.push("Wi-Fi");
-      if (extrasState.driver) extrasList.push(`Driver ×${extrasState.driverQty}`);
-      if (extrasState.seat) extrasList.push(`Child Seat ×${extrasState.seatQty}`);
-      const extrasText = extrasList.length ? extrasList.join(", ") : "No extras";
+      const total = days * (selectedCar.price + plan.extraPerDay + getExtrasPerDay());
+      const extrasText = getExtrasList();
       const driver = getDriverInfo();
       const ref = "SVC-" + Math.floor(100000 + Math.random() * 900000);
       bookings.unshift({ ref, car: selectedCar.name, insurance: plan.key, deposit: plan.deposit, extrasText, driver, pickup, dropoff, pDate, pTime, rDate, rTime, days, total });
@@ -1050,6 +1096,7 @@
   </script>
 </body>
 </html>
+
 
     
 
