@@ -7,6 +7,7 @@
   <style>
     :root {
       --red: #d93848;
+      --price-red: #c62839;
       --navy: #0b4da2;
       --navy-dark: #072f5f;
       --blue: #1e88e5;
@@ -72,7 +73,6 @@
       padding: 14px; margin-bottom: 16px; gap: 10px;
     }
     .filter-panel.open { display: grid; grid-template-columns: 1fr 1fr; }
-    .filter-panel .full-span { grid-column: 1 / -1; }
     select, input {
       width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid #d1d5db; background: #fff; font-size: 14px; color: #111827;
@@ -98,10 +98,12 @@
     .spec { display: flex; align-items: center; gap: 7px; }
     .spec i { color: var(--blue); font-style: normal; font-weight: 900; font-size: 16px; }
 
-    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .price-box { display: flex; align-items: baseline; gap: 4px; }
-    .price-val { font-size: 22px; font-weight: 900; color: var(--navy); }
-    .price-unit { font-size: 13px; font-weight: 700; color: var(--muted); }
+    .card-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .price-box { line-height: 1.15; }
+    .price-from { display: block; font-size: 13px; font-weight: 800; color: #111827; margin-bottom: 3px; }
+    .price-line { display: flex; align-items: baseline; gap: 5px; }
+    .price-val { font-size: 26px; font-weight: 900; color: var(--price-red); letter-spacing: -0.3px; }
+    .price-unit { font-size: 15px; font-weight: 600; color: #374151; }
 
     .book-btn {
       background: #fff; color: var(--navy); border: 2px solid var(--navy);
@@ -222,9 +224,9 @@
         </select>
         <select id="priceRangeFilter" onchange="renderFleet()">
           <option value="all" data-t="price_all">All prices</option>
-          <option value="300" data-t="price_300">Up to 300 MAD / day</option>
-          <option value="600" data-t="price_600">Up to 600 MAD / day</option>
-          <option value="1200" data-t="price_1200">Up to 1200 MAD / day</option>
+          <option value="300" data-t="price_300">Up to 300 MAD / per day</option>
+          <option value="600" data-t="price_600">Up to 600 MAD / per day</option>
+          <option value="1200" data-t="price_1200">Up to 1200 MAD / per day</option>
         </select>
         <select id="priceSort" onchange="renderFleet()">
           <option value="default" data-t="sort_default">Default order</option>
@@ -313,7 +315,7 @@
 
         <div class="summary-bar">
           <span id="daysLabel">3d</span>
-          <span id="totalLabel" style="color:var(--navy);">810 MAD</span>
+          <span id="totalLabel" style="color:var(--price-red);">810 MAD</span>
         </div>
 
         <button class="btn-green" onclick="confirmBooking()" data-t="book_now"></button>
@@ -361,10 +363,10 @@
     ];
     const DICT = {
       en: {
-        dir:"ltr", choose_vehicle:"Choose a vehicle", fleet:"Fleet", booking:"Booking", admin:"Admin", book_now:"Book now", back:"← Back",
-        send_wa:"Send on WhatsApp", per_day:"/ day", currency:"MAD",
+        dir:"ltr", choose_vehicle:"Choose a vehicle", fleet:"Fleet", booking:"Booking", admin:"Admin", book_now:"Book Now", back:"← Back",
+        send_wa:"Send on WhatsApp", from_lbl:"From", per_day:"/ per day", currency:"MAD",
         all_cats:"All categories", all_gears:"All gearboxes",
-        price_all:"All prices", price_300:"Up to 300 MAD / day", price_600:"Up to 600 MAD / day", price_1200:"Up to 1200 MAD / day",
+        price_all:"All prices", price_300:"Up to 300 MAD / per day", price_600:"Up to 600 MAD / per day", price_1200:"Up to 1200 MAD / per day",
         sort_default:"Default order", sort_asc:"Price: Low to High", sort_desc:"Price: High to Low",
         no_cars:"No vehicles match this price filter.",
         price_includes:"Price includes:", inc_cdw:"CDW / TP", inc_airport:"Airport Surcharge", inc_km:"Unlimited Mileage",
@@ -378,7 +380,7 @@
       },
       fr: {
         dir:"ltr", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin", book_now:"Réserver", back:"← Retour",
-        send_wa:"Envoyer sur WhatsApp", per_day:"/ jour", currency:"MAD",
+        send_wa:"Envoyer sur WhatsApp", from_lbl:"À partir de", per_day:"/ par jour", currency:"MAD",
         all_cats:"Toutes catégories", all_gears:"Toutes boîtes",
         price_all:"Tous les prix", price_300:"Jusqu'à 300 MAD / jour", price_600:"Jusqu'à 600 MAD / jour", price_1200:"Jusqu'à 1200 MAD / jour",
         sort_default:"Ordre par défaut", sort_asc:"Prix : croissant", sort_desc:"Prix : décroissant",
@@ -394,7 +396,7 @@
       },
       ar: {
         dir:"rtl", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة", book_now:"احجز الآن", back:"→ رجوع",
-        send_wa:"إرسال عبر WhatsApp", per_day:"/ يوم", currency:"درهم",
+        send_wa:"إرسال عبر WhatsApp", from_lbl:"ابتداءً من", per_day:"/ لليوم", currency:"درهم",
         all_cats:"كل الفئات", all_gears:"كل نواقل الحركة",
         price_all:"كل الأسعار", price_300:"حتى 300 درهم / يوم", price_600:"حتى 600 درهم / يوم", price_1200:"حتى 1200 درهم / يوم",
         sort_default:"الترتيب الافتراضي", sort_asc:"السعر: من الأرخص للأغلى", sort_desc:"السعر: من الأغلى للأرخص",
@@ -506,8 +508,11 @@
           </div>
           <div class="card-foot">
             <div class="price-box">
-              <span class="price-val">${c.price} ${DICT[lang].currency}</span>
-              <span class="price-unit">${DICT[lang].per_day}</span>
+              <span class="price-from">${DICT[lang].from_lbl}</span>
+              <div class="price-line">
+                <span class="price-val">${c.price} ${DICT[lang].currency}</span>
+                <span class="price-unit">${DICT[lang].per_day}</span>
+              </div>
             </div>
             <button type="button" class="book-btn" onclick="openBooking('${c.id}')">${DICT[lang].book_now}</button>
           </div>
@@ -545,6 +550,7 @@
   </script>
 </body>
 </html>
+
 
 
 
