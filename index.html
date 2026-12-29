@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -8,7 +7,7 @@
   <style>
     :root {
       --red: #d93848;
-      --price-red: #c62839;
+      --price-red: #e12b49;
       --navy: #0b4da2;
       --navy-dark: #072f5f;
       --blue: #1e88e5;
@@ -21,7 +20,7 @@
       --footer: #162232;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 48px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 140px; }
 
     header {
       position: sticky; top: 0; z-index: 40;
@@ -113,7 +112,7 @@
     }
     .book-btn:hover { background: var(--navy); color: #fff; }
 
-    /* Booking Detail Page (Sovoy Style) */
+    /* Booking Detail Page */
     .hero-car {
       background: linear-gradient(135deg, #1d5d9b 0%, #0b4da2 100%);
       color: #fff; padding: 24px 16px 28px;
@@ -167,27 +166,48 @@
     /* Insurance Step (Sovoy Style) */
     .ins-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
     .ins-tab {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px 10px; text-align: center; font-size: 18px; font-weight: 900;
-      color: var(--ink); cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 12px; text-align: center; font-size: 20px; font-weight: 900;
+      color: #111827; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      line-height: 1.2;
     }
     .ins-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .ins-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 700;
+      padding: 15px 18px; border-bottom: 1px solid var(--border); font-size: 16px; font-weight: 700;
     }
     .ins-row:last-child { border-bottom: none; }
-    .ins-badge-ok { color: var(--navy); font-weight: 900; font-size: 18px; }
-    .ins-badge-no { color: var(--red); font-weight: 900; font-size: 18px; }
-    .ins-price-box { text-align: center; padding: 18px 0 8px; }
-    .ins-total-bar {
-      background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px 16px; margin-top: 14px; display: flex; align-items: center;
-      justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    .ins-badge-ok { color: var(--navy); font-weight: 900; font-size: 20px; }
+    .ins-badge-no { color: var(--red); font-weight: 900; font-size: 20px; }
+    .ins-price-box { text-align: center; padding: 20px 0 12px; }
+
+    /* Sticky Bottom Total Reservation Bar */
+    .sticky-res {
+      display: none;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+      background: #fff; border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 26px rgba(15,23,42,0.14);
+      padding: 12px 16px;
     }
+    .sticky-res.open { display: block; }
+    .sticky-res-inner {
+      max-width: 680px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .sticky-left { display: flex; align-items: center; gap: 12px; }
+    .sticky-list-btn {
+      width: 54px; height: 54px; border-radius: 50%; border: none;
+      background: var(--price-red); color: #fff; font-size: 22px; font-weight: 900;
+      cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .sticky-title { font-size: 13px; font-weight: 900; color: #111827; letter-spacing: 0.4px; line-height: 1.1; }
+    .sticky-sub { font-size: 14px; font-weight: 600; color: #374151; margin-top: 2px; }
+    .sticky-total { font-size: 22px; font-weight: 900; color: var(--price-red); line-height: 1.15; }
+    .sticky-delta { display: inline-block; font-size: 12px; font-weight: 800; color: var(--navy); background: #eff6ff; padding: 2px 7px; border-radius: 999px; margin-inline-start: 6px; }
+    .sticky-vat { font-size: 12px; color: var(--muted); font-weight: 600; }
     .btn-red-continue {
-      background: var(--red); color: #fff; border: none; border-radius: 12px;
-      padding: 13px 22px; font-size: 16px; font-weight: 900; cursor: pointer;
+      background: var(--price-red); color: #fff; border: none; border-radius: 14px;
+      padding: 15px 24px; font-size: 18px; font-weight: 900; cursor: pointer; flex-shrink: 0;
     }
 
     .card {
@@ -197,7 +217,7 @@
 
     footer { background: var(--footer); color: #e5e7eb; padding: 26px 16px; text-align: center; margin-top: 32px; }
     .info-fab {
-      position: fixed; bottom: 18px; inset-inline-end: 18px; width: 46px; height: 46px;
+      position: fixed; bottom: 100px; inset-inline-end: 18px; width: 46px; height: 46px;
       border-radius: 50%; border: none; background: #fff; color: var(--blue);
       font-family: Georgia, serif; font-style: italic; font-size: 22px; font-weight: 700;
       box-shadow: 0 8px 22px rgba(0,0,0,0.22); cursor: pointer; z-index: 55;
@@ -266,7 +286,7 @@
     </div>
   </section>
 
-  <!-- BOOKING DETAIL PAGE (Sovoy-style) -->
+  <!-- BOOKING DETAIL PAGE -->
   <section class="page" id="page-booking">
     <div class="hero-car">
       <div class="hero-inner">
@@ -364,7 +384,7 @@
       <div class="card" style="padding:0;overflow:hidden;">
         <div class="ins-row">
           <span data-t="deposit_lbl"></span>
-          <span id="insDeposit" style="font-weight:900;color:var(--ink);">10,000 MAD</span>
+          <span id="insDeposit" style="font-weight:900;color:#111827;">10,000 MAD</span>
         </div>
         <div class="ins-row">
           <span>Super CDW</span>
@@ -388,15 +408,6 @@
         <span class="price-val" id="insExtraPrice">0 MAD</span>
         <span class="price-unit" data-t="per_day"></span>
       </div>
-
-      <div class="ins-total-bar">
-        <div>
-          <div style="font-size:12px;font-weight:800;color:var(--muted);" data-t="total_res"></div>
-          <div style="font-size:13px;font-weight:700;" id="insDaysText">3 day(s)</div>
-          <div style="font-size:22px;font-weight:900;color:var(--price-red);" id="insGrandTotal">810 MAD</div>
-        </div>
-        <button type="button" class="btn-red-continue" onclick="confirmBooking()" data-t="continue_btn"></button>
-      </div>
     </div>
   </section>
 
@@ -407,6 +418,25 @@
   <section class="page" id="page-admin">
     <div class="wrap"><div class="card"><h2 style="margin-top:0;" data-t="admin"></h2><div id="adminList"></div></div></div>
   </section>
+
+  <!-- STICKY BOTTOM TOTAL RESERVATION -->
+  <div class="sticky-res" id="stickyRes">
+    <div class="sticky-res-inner">
+      <div class="sticky-left">
+        <button type="button" class="sticky-list-btn" onclick="showResSummary()" aria-label="Summary">☰</button>
+        <div>
+          <div class="sticky-title" data-t="total_res"></div>
+          <div class="sticky-sub" id="stickyDays">Cost for 3 day(s)</div>
+          <div>
+            <span class="sticky-total" id="stickyTotal">810 MAD</span>
+            <span class="sticky-delta" id="stickyDelta">+0 MAD</span>
+          </div>
+          <div class="sticky-vat" data-t="vat_inc"></div>
+        </div>
+      </div>
+      <button type="button" class="btn-red-continue" onclick="confirmBooking()" data-t="continue_btn"></button>
+    </div>
+  </div>
 
   <footer>
     <div class="logo" style="color:#fff;">Sovana<span style="color:#e5e7eb;">Car</span><small style="color:#cbd5e1;">Drive more Pay less</small></div>
@@ -459,7 +489,7 @@
         pickup_loc:"Pickup location", diff_dropoff:"Different Drop-off Location?", dropoff_loc:"Drop-off location",
         pickup_date:"Date of pickup", return_date:"Date of return",
         choosing_insurance:"Choosing insurance", basic_ins:"Basic Insurance", premium_ins:"Premium Insurance",
-        deposit_lbl:"Deposit", total_res:"TOTAL RESERVATION", continue_btn:"Continue >"
+        deposit_lbl:"Deposit", total_res:"TOTAL RESERVATION", vat_inc:"VAT Included", continue_btn:"Continue >"
       },
       fr: {
         dir:"ltr", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin", book_now:"Réserver", back:"← Retour",
@@ -477,7 +507,7 @@
         pickup_loc:"Lieu de prise en charge", diff_dropoff:"Lieu de retour différent ?", dropoff_loc:"Lieu de retour",
         pickup_date:"Date de prise en charge", return_date:"Date de retour",
         choosing_insurance:"Choisir l'assurance", basic_ins:"Basic Insurance", premium_ins:"Premium Insurance",
-        deposit_lbl:"Caution", total_res:"TOTAL RÉSERVATION", continue_btn:"Continuer >"
+        deposit_lbl:"Caution", total_res:"TOTAL RÉSERVATION", vat_inc:"TVA incluse", continue_btn:"Continuer >"
       },
       ar: {
         dir:"rtl", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة", book_now:"احجز الآن", back:"→ رجوع",
@@ -495,7 +525,7 @@
         pickup_loc:"مكان الاستلام", diff_dropoff:"مكان إرجاع مختلف؟", dropoff_loc:"مكان الإرجاع",
         pickup_date:"تاريخ الاستلام", return_date:"تاريخ الإرجاع",
         choosing_insurance:"اختيار التأمين", basic_ins:"Basic Insurance", premium_ins:"Premium Insurance",
-        deposit_lbl:"الوديعة", total_res:"إجمالي الحجز", continue_btn:"متابعة >"
+        deposit_lbl:"الوديعة", total_res:"إجمالي الحجز", vat_inc:"شامل للضريبة", continue_btn:"متابعة >"
       }
     };
     let lang = "en", selectedCar = FLEET[0], selectedIns = "basic";
@@ -520,6 +550,7 @@
     function goPage(p) {
       document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === "page-" + p));
       document.getElementById("topStrip").style.display = (p === "booking") ? "none" : "block";
+      document.getElementById("stickyRes").classList.toggle("open", p === "insurance");
       renderAdmin();
       window.scrollTo(0, 0);
     }
@@ -573,7 +604,10 @@
     function renderInsurance() {
       const plan = INSURANCE_PLANS[selectedIns] || INSURANCE_PLANS.basic;
       const days = getDays();
-      const grandTotal = days * (selectedCar.price + plan.extraPerDay);
+      const baseTotal = days * selectedCar.price;
+      const extraTotal = days * plan.extraPerDay;
+      const grandTotal = baseTotal + extraTotal;
+
       document.getElementById("tabBasic").classList.toggle("active", selectedIns === "basic");
       document.getElementById("tabPremium").classList.toggle("active", selectedIns === "premium");
       document.getElementById("insDeposit").textContent = `${plan.deposit.toLocaleString()} ${DICT[lang].currency}`;
@@ -584,8 +618,17 @@
       document.getElementById("insScdw").textContent = plan.scdw ? "✔" : "✕";
       document.getElementById("insScdw").className = plan.scdw ? "ins-badge-ok" : "ins-badge-no";
       document.getElementById("insExtraPrice").textContent = `${plan.extraPerDay} ${DICT[lang].currency}`;
-      document.getElementById("insDaysText").textContent = `${days} day(s)`;
-      document.getElementById("insGrandTotal").textContent = `${grandTotal} ${DICT[lang].currency}`;
+
+      document.getElementById("stickyDays").textContent = `Cost for ${days} day(s)`;
+      document.getElementById("stickyTotal").textContent = `${grandTotal} ${DICT[lang].currency}`;
+      document.getElementById("stickyDelta").textContent = `+${extraTotal} ${DICT[lang].currency}`;
+    }
+    function showResSummary() {
+      const plan = INSURANCE_PLANS[selectedIns] || INSURANCE_PLANS.basic;
+      const days = getDays();
+      const extraTotal = days * plan.extraPerDay;
+      const total = days * (selectedCar.price + plan.extraPerDay);
+      alert(`${selectedCar.name}\n${plan.key}\nDeposit: ${plan.deposit.toLocaleString()} MAD\nInsurance added: +${extraTotal} MAD\nTotal: ${total} MAD`);
     }
     function renderFleet() {
       const cat = document.getElementById("catFilter").value;
@@ -642,15 +685,16 @@
       const rTime = document.getElementById("returnTime").value;
       const plan = INSURANCE_PLANS[selectedIns] || INSURANCE_PLANS.basic;
       const days = getDays();
+      const extraTotal = days * plan.extraPerDay;
       const total = days * (selectedCar.price + plan.extraPerDay);
       const ref = "SVC-" + Math.floor(100000 + Math.random() * 900000);
-      bookings.unshift({ ref, car: selectedCar.name, insurance: plan.key, deposit: plan.deposit, pickup, dropoff, pDate, pTime, rDate, rTime, days, total });
+      bookings.unshift({ ref, car: selectedCar.name, insurance: plan.key, deposit: plan.deposit, extraTotal, pickup, dropoff, pDate, pTime, rDate, rTime, days, total });
       localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
-      const msg = encodeURIComponent(`Sovana Car (${ref}): ${selectedCar.name} | ${plan.key} (Deposit: ${plan.deposit} MAD) | ${pickup} (${pDate} ${pTime}) -> ${dropoff} (${rDate} ${rTime}) | ${days}d | ${total} MAD`);
+      const msg = encodeURIComponent(`Sovana Car (${ref}): ${selectedCar.name} | ${plan.key} (Deposit: ${plan.deposit} MAD, +${extraTotal} MAD) | ${pickup} (${pDate} ${pTime}) -> ${dropoff} (${rDate} ${rTime}) | ${days}d | ${total} MAD`);
       document.getElementById("confirmBox").innerHTML = `
         <div class="car-cat">${ref}</div>
         <h2 style="margin:6px 0;">${selectedCar.name}</h2>
-        <p style="margin:4px 0;color:var(--navy);font-weight:800;">🛡️ ${plan.key} — Deposit: ${plan.deposit.toLocaleString()} MAD</p>
+        <p style="margin:4px 0;color:var(--navy);font-weight:800;">🛡️ ${plan.key} — Deposit: ${plan.deposit.toLocaleString()} MAD (+${extraTotal} MAD)</p>
         <p style="margin:4px 0;color:var(--muted);">📍 ${pickup} (${pDate} ${pTime})<br>🏁 ${dropoff} (${rDate} ${rTime})</p>
         <p style="font-weight:800;">${days}d • ${total} MAD</p>
         <a class="book-btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}">${DICT[lang].send_wa}</a>
@@ -666,6 +710,7 @@
   </script>
 </body>
 </html>
+
 
 
 
