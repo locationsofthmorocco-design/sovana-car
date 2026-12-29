@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -163,6 +164,32 @@
     }
     .btn-green:hover { filter: brightness(0.95); }
 
+    /* Insurance Step (Sovoy Style) */
+    .ins-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .ins-tab {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 10px; text-align: center; font-size: 18px; font-weight: 900;
+      color: var(--ink); cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .ins-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .ins-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 700;
+    }
+    .ins-row:last-child { border-bottom: none; }
+    .ins-badge-ok { color: var(--navy); font-weight: 900; font-size: 18px; }
+    .ins-badge-no { color: var(--red); font-weight: 900; font-size: 18px; }
+    .ins-price-box { text-align: center; padding: 18px 0 8px; }
+    .ins-total-bar {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; margin-top: 14px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .btn-red-continue {
+      background: var(--red); color: #fff; border: none; border-radius: 12px;
+      padding: 13px 22px; font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+
     .card {
       background: #fff; border: 1px solid var(--border); border-radius: 18px;
       padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(15,23,42,0.06);
@@ -318,7 +345,57 @@
           <span id="totalLabel" style="color:var(--price-red);">810 MAD</span>
         </div>
 
-        <button class="btn-green" onclick="confirmBooking()" data-t="book_now"></button>
+        <button class="btn-green" onclick="openInsurance()" data-t="book_now"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSURANCE STEP (Basic / Premium) -->
+  <section class="page" id="page-insurance">
+    <div class="wrap">
+      <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('booking')" data-t="back"></button>
+      <h2 class="fleet-title" style="margin:8px 0 16px;"><span data-t="choosing_insurance"></span></h2>
+
+      <div class="ins-tabs">
+        <button type="button" class="ins-tab active" id="tabBasic" onclick="selectInsurance('basic')" data-t="basic_ins"></button>
+        <button type="button" class="ins-tab" id="tabPremium" onclick="selectInsurance('premium')" data-t="premium_ins"></button>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="ins-row">
+          <span data-t="deposit_lbl"></span>
+          <span id="insDeposit" style="font-weight:900;color:var(--ink);">10,000 MAD</span>
+        </div>
+        <div class="ins-row">
+          <span>Super CDW</span>
+          <span id="insSuperCdw" class="ins-badge-no">✕</span>
+        </div>
+        <div class="ins-row">
+          <span>TP</span>
+          <span class="ins-badge-ok">✔</span>
+        </div>
+        <div class="ins-row">
+          <span>FDW</span>
+          <span id="insFdw" class="ins-badge-no">✕</span>
+        </div>
+        <div class="ins-row">
+          <span>SCDW PREMIUM</span>
+          <span id="insScdw" class="ins-badge-no">✕</span>
+        </div>
+      </div>
+
+      <div class="ins-price-box">
+        <span class="price-val" id="insExtraPrice">0 MAD</span>
+        <span class="price-unit" data-t="per_day"></span>
+      </div>
+
+      <div class="ins-total-bar">
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--muted);" data-t="total_res"></div>
+          <div style="font-size:13px;font-weight:700;" id="insDaysText">3 day(s)</div>
+          <div style="font-size:22px;font-weight:900;color:var(--price-red);" id="insGrandTotal">810 MAD</div>
+        </div>
+        <button type="button" class="btn-red-continue" onclick="confirmBooking()" data-t="continue_btn"></button>
       </div>
     </div>
   </section>
@@ -341,6 +418,10 @@
   <script>
     const FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="150"><rect width="320" height="150" rx="12" fill="#e5e7eb"/><text x="160" y="80" text-anchor="middle" font-family="Arial" font-size="16" fill="#374151">Sovana Car</text></svg>');
     const WHATSAPP_NUMBER = "212600000000";
+    const INSURANCE_PLANS = {
+      basic:   { key:"Basic Insurance",   deposit:10000, extraPerDay:0,   superCdw:false, fdw:false, scdw:false },
+      premium: { key:"Premium Insurance", deposit:5000,  extraPerDay:100, superCdw:true,  fdw:true,  scdw:false }
+    };
     const FLEET = [
       { id:"clio6", cat:"Economy", name:"Renault Clio 6", similar:"or similar vehicle...", img:"clio-6.png", fuel:"Petrol", gear:"Automatic", doors:"5 door(s)", seats:"5 people", bags:"2+1 bag(s)", ac:"A/C", price:270 },
       { id:"clio5", cat:"Economy", name:"Renault Clio 5", similar:"or similar vehicle...", img:"clio-5.png", fuel:"Diesel", gear:"Manual", doors:"5 door(s)", seats:"5 people", bags:"2+1 bag(s)", ac:"A/C", price:240 },
@@ -376,7 +457,9 @@
         rec_3:"24/7 roadside assistance across Casablanca and Morocco.",
         rec_4:"Clean and inspected vehicle ready at your chosen time.",
         pickup_loc:"Pickup location", diff_dropoff:"Different Drop-off Location?", dropoff_loc:"Drop-off location",
-        pickup_date:"Date of pickup", return_date:"Date of return"
+        pickup_date:"Date of pickup", return_date:"Date of return",
+        choosing_insurance:"Choosing insurance", basic_ins:"Basic Insurance", premium_ins:"Premium Insurance",
+        deposit_lbl:"Deposit", total_res:"TOTAL RESERVATION", continue_btn:"Continue >"
       },
       fr: {
         dir:"ltr", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin", book_now:"Réserver", back:"← Retour",
@@ -392,7 +475,9 @@
         rec_3:"Assistance routière 24h/24 et 7j/7 partout au Maroc.",
         rec_4:"Véhicule propre et vérifié prêt à l'heure choisie.",
         pickup_loc:"Lieu de prise en charge", diff_dropoff:"Lieu de retour différent ?", dropoff_loc:"Lieu de retour",
-        pickup_date:"Date de prise en charge", return_date:"Date de retour"
+        pickup_date:"Date de prise en charge", return_date:"Date de retour",
+        choosing_insurance:"Choisir l'assurance", basic_ins:"Basic Insurance", premium_ins:"Premium Insurance",
+        deposit_lbl:"Caution", total_res:"TOTAL RÉSERVATION", continue_btn:"Continuer >"
       },
       ar: {
         dir:"rtl", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة", book_now:"احجز الآن", back:"→ رجوع",
@@ -408,10 +493,12 @@
         rec_3:"مساعدة على الطريق 24/24 في الدار البيضاء وجميع مدن المغرب.",
         rec_4:"سيارة نظيفة ومفحوصة وجاهزة في الوقت المحدد.",
         pickup_loc:"مكان الاستلام", diff_dropoff:"مكان إرجاع مختلف؟", dropoff_loc:"مكان الإرجاع",
-        pickup_date:"تاريخ الاستلام", return_date:"تاريخ الإرجاع"
+        pickup_date:"تاريخ الاستلام", return_date:"تاريخ الإرجاع",
+        choosing_insurance:"اختيار التأمين", basic_ins:"Basic Insurance", premium_ins:"Premium Insurance",
+        deposit_lbl:"الوديعة", total_res:"إجمالي الحجز", continue_btn:"متابعة >"
       }
     };
-    let lang = "en", selectedCar = FLEET[0];
+    let lang = "en", selectedCar = FLEET[0], selectedIns = "basic";
     let bookings = JSON.parse(localStorage.getItem("sovana_bookings") || "[]");
 
     function toggleLang() { document.getElementById("langMenu").classList.toggle("open"); }
@@ -425,6 +512,7 @@
       document.getElementById("langMenu").classList.remove("open");
       renderFleet();
       updateTotal();
+      renderInsurance();
     }
     function toggleDrawer(o) { document.getElementById("drawer").classList.toggle("open", o); }
     function nav(p) { toggleDrawer(false); goPage(p); }
@@ -472,6 +560,32 @@
       const total = days * selectedCar.price;
       document.getElementById("daysLabel").textContent = `${days}d × ${selectedCar.price} ${DICT[lang].currency}`;
       document.getElementById("totalLabel").textContent = `${total} ${DICT[lang].currency}`;
+    }
+    function openInsurance() {
+      selectedIns = "basic";
+      renderInsurance();
+      goPage("insurance");
+    }
+    function selectInsurance(type) {
+      selectedIns = type;
+      renderInsurance();
+    }
+    function renderInsurance() {
+      const plan = INSURANCE_PLANS[selectedIns] || INSURANCE_PLANS.basic;
+      const days = getDays();
+      const grandTotal = days * (selectedCar.price + plan.extraPerDay);
+      document.getElementById("tabBasic").classList.toggle("active", selectedIns === "basic");
+      document.getElementById("tabPremium").classList.toggle("active", selectedIns === "premium");
+      document.getElementById("insDeposit").textContent = `${plan.deposit.toLocaleString()} ${DICT[lang].currency}`;
+      document.getElementById("insSuperCdw").textContent = plan.superCdw ? "✔" : "✕";
+      document.getElementById("insSuperCdw").className = plan.superCdw ? "ins-badge-ok" : "ins-badge-no";
+      document.getElementById("insFdw").textContent = plan.fdw ? "✔" : "✕";
+      document.getElementById("insFdw").className = plan.fdw ? "ins-badge-ok" : "ins-badge-no";
+      document.getElementById("insScdw").textContent = plan.scdw ? "✔" : "✕";
+      document.getElementById("insScdw").className = plan.scdw ? "ins-badge-ok" : "ins-badge-no";
+      document.getElementById("insExtraPrice").textContent = `${plan.extraPerDay} ${DICT[lang].currency}`;
+      document.getElementById("insDaysText").textContent = `${days} day(s)`;
+      document.getElementById("insGrandTotal").textContent = `${grandTotal} ${DICT[lang].currency}`;
     }
     function renderFleet() {
       const cat = document.getElementById("catFilter").value;
@@ -526,15 +640,17 @@
       const pTime = document.getElementById("pickupTime").value;
       const rDate = document.getElementById("returnDate").value;
       const rTime = document.getElementById("returnTime").value;
+      const plan = INSURANCE_PLANS[selectedIns] || INSURANCE_PLANS.basic;
       const days = getDays();
-      const total = days * selectedCar.price;
+      const total = days * (selectedCar.price + plan.extraPerDay);
       const ref = "SVC-" + Math.floor(100000 + Math.random() * 900000);
-      bookings.unshift({ ref, car: selectedCar.name, pickup, dropoff, pDate, pTime, rDate, rTime, days, total });
+      bookings.unshift({ ref, car: selectedCar.name, insurance: plan.key, deposit: plan.deposit, pickup, dropoff, pDate, pTime, rDate, rTime, days, total });
       localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
-      const msg = encodeURIComponent(`Sovana Car (${ref}): ${selectedCar.name} | ${pickup} (${pDate} ${pTime}) -> ${dropoff} (${rDate} ${rTime}) | ${days}d | ${total} MAD`);
+      const msg = encodeURIComponent(`Sovana Car (${ref}): ${selectedCar.name} | ${plan.key} (Deposit: ${plan.deposit} MAD) | ${pickup} (${pDate} ${pTime}) -> ${dropoff} (${rDate} ${rTime}) | ${days}d | ${total} MAD`);
       document.getElementById("confirmBox").innerHTML = `
         <div class="car-cat">${ref}</div>
         <h2 style="margin:6px 0;">${selectedCar.name}</h2>
+        <p style="margin:4px 0;color:var(--navy);font-weight:800;">🛡️ ${plan.key} — Deposit: ${plan.deposit.toLocaleString()} MAD</p>
         <p style="margin:4px 0;color:var(--muted);">📍 ${pickup} (${pDate} ${pTime})<br>🏁 ${dropoff} (${rDate} ${rTime})</p>
         <p style="font-weight:800;">${days}d • ${total} MAD</p>
         <a class="book-btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}">${DICT[lang].send_wa}</a>
@@ -543,13 +659,14 @@
     }
     function renderAdmin() {
       document.getElementById("adminList").innerHTML = bookings.length
-        ? bookings.map(b => `<div class="car-card"><strong>${b.ref}</strong> — ${b.car} — ${b.total} MAD<br><small style="color:var(--muted);">${b.pickup || ""} (${b.pDate || ""}) → ${b.dropoff || ""} (${b.rDate || ""})</small></div>`).join("")
+        ? bookings.map(b => `<div class="car-card"><strong>${b.ref}</strong> — ${b.car} (${b.insurance || "Basic Insurance"}, Deposit: ${b.deposit || 10000} MAD) — ${b.total} MAD<br><small style="color:var(--muted);">${b.pickup || ""} (${b.pDate || ""}) → ${b.dropoff || ""} (${b.rDate || ""})</small></div>`).join("")
         : "<p style='color:var(--muted);'>No bookings yet.</p>";
     }
     setLang("en");
   </script>
 </body>
 </html>
+
 
 
 
