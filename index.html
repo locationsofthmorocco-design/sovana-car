@@ -242,7 +242,7 @@
     .info-input-wrap input:focus { outline: 2px solid var(--navy); border-radius: 12px; background: #fff; }
     .info-err { color: var(--price-red); font-size: 13px; font-weight: 800; margin-top: 8px; display: none; }
 
-    /* Review Cards (CMI-style cards) */
+    /* Review Cards */
     .rev-card {
       background: #fff; border-radius: 16px; overflow: hidden;
       margin-bottom: 18px; box-shadow: 0 8px 22px rgba(15,23,42,0.09); border: 1px solid var(--border);
@@ -300,7 +300,55 @@
       padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(15,23,42,0.06);
     }
 
-    footer { background: var(--footer); color: #e5e7eb; padding: 26px 16px; text-align: center; margin-top: 32px; }
+    /* Footer (Sovoy-style dark footer) */
+    footer {
+      background: var(--footer); color: #e5e7eb;
+      padding: 36px 18px 28px; text-align: center; margin-top: 32px;
+    }
+    .ft-inner { max-width: 680px; margin: 0 auto; }
+    .ft-logo { font-size: 32px; font-weight: 900; color: #fff; line-height: 1.05; }
+    .ft-logo span { color: #e5e7eb; font-weight: 800; }
+    .ft-logo small { display: block; font-size: 13px; color: #cbd5e1; font-weight: 600; margin-top: 4px; }
+    .ft-about {
+      max-width: 520px; margin: 18px auto 26px;
+      font-size: 15px; line-height: 1.65; color: #d1d5db;
+    }
+    .ft-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px;
+      text-align: center; margin-bottom: 24px;
+    }
+    .ft-col-title { font-size: 17px; font-weight: 900; color: #fff; margin-bottom: 12px; }
+    .ft-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .ft-links a, .ft-links button {
+      background: none; border: none; color: #d1d5db; font-size: 15px; font-weight: 500;
+      text-decoration: none; cursor: pointer; padding: 0;
+    }
+    .ft-links a:hover, .ft-links button:hover { color: #fff; }
+    .ft-legal-box {
+      background: rgba(255,255,255,0.05); border-radius: 16px;
+      padding: 18px 16px; margin: 18px auto 22px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px;
+    }
+    .ft-legal-box button {
+      background: none; border: none; color: #e5e7eb; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .ft-payments {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px;
+    }
+    .pay-badge {
+      background: #fff; color: #111827; border-radius: 6px;
+      padding: 6px 10px; font-size: 11px; font-weight: 900; letter-spacing: 0.4px;
+    }
+    .ft-socials {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .soc-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; text-decoration: none; font-size: 15px; font-weight: 900;
+    }
+    .ft-copy { font-size: 13px; color: #9ca3af; line-height: 1.6; }
+
     .info-fab {
       position: fixed; bottom: 104px; inset-inline-end: 18px; width: 46px; height: 46px;
       border-radius: 50%; border: none; background: #fff; color: var(--blue);
@@ -594,7 +642,7 @@
     </div>
   </section>
 
-  <!-- REVIEW STEP (CMI-style cards + Send button only) -->
+  <!-- REVIEW STEP -->
   <section class="page" id="page-review">
     <div class="wrap">
       <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('info')" data-t="back"></button>
@@ -630,9 +678,73 @@
     </div>
   </div>
 
+  <!-- FOOTER -->
   <footer>
-    <div class="logo" style="color:#fff;">Sovana<span style="color:#e5e7eb;">Car</span><small style="color:#cbd5e1;">Drive more Pay less</small></div>
-    <div style="font-size:12px;color:#9ca3af;margin-top:10px;">© 2026 Sovana Car</div>
+    <div class="ft-inner">
+      <div class="ft-logo">Sovana<span>Car</span><small>Drive more Pay less</small></div>
+      <p class="ft-about" data-t="ft_about"></p>
+
+      <div class="ft-grid">
+        <div>
+          <div class="ft-col-title" data-t="ft_help"></div>
+          <ul class="ft-links">
+            <li><button type="button" onclick="alert('Sovana Car FAQ')">FAQ</button></li>
+            <li><button type="button" onclick="alert('Help / Support: +212 600 000 000')">Help/Support</button></li>
+            <li><button type="button" onclick="goPage('fleet')">About us</button></li>
+            <li><button type="button" onclick="openBooking('clio6')">Locations</button></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ft-col-title" data-t="ft_dest"></div>
+          <ul class="ft-links">
+            <li><button type="button" onclick="selectLocAndBook('Casablanca Airport (CMN)')">Casablanca Airport</button></li>
+            <li><button type="button" onclick="selectLocAndBook('Marrakech Airport (RAK)')">Marrakech Airport</button></li>
+            <li><button type="button" onclick="selectLocAndBook('Rabat Airport (RBA)')">Rabat Airport</button></li>
+            <li><button type="button" onclick="selectLocAndBook('Casablanca City Center')">Casablanca City</button></li>
+            <li><button type="button" onclick="selectLocAndBook('Nouaceur')">Nouaceur</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-bottom:22px;">
+        <div class="ft-col-title" data-t="ft_company"></div>
+        <ul class="ft-links">
+          <li><button type="button" onclick="goPage('fleet')">Car Fleet</button></li>
+          <li><button type="button" onclick="goPage('fleet')">Deals &amp; Promotions</button></li>
+          <li><button type="button" onclick="openBooking('clio6')">Rental Conditions</button></li>
+          <li><a href="https://wa.me/212600000000" target="_blank" rel="noopener">Contact Us</a></li>
+          <li><button type="button" onclick="goPage('admin')">Admin</button></li>
+        </ul>
+      </div>
+
+      <div class="ft-legal-box">
+        <button type="button" onclick="alert('Terms and conditions')">Terms and conditions</button>
+        <button type="button" onclick="alert('Privacy policy')">Privacy policy</button>
+        <button type="button" onclick="alert('Cookies')">Cookies</button>
+        <button type="button" onclick="alert('Payment methods: Cash, Card, WhatsApp Booking')">Payment methods</button>
+      </div>
+
+      <div class="ft-payments">
+        <span class="pay-badge">AMEX</span>
+        <span class="pay-badge">VISA</span>
+        <span class="pay-badge">DISCOVER</span>
+        <span class="pay-badge">MasterCard</span>
+        <span class="pay-badge">JCB</span>
+        <span class="pay-badge">PayPal</span>
+      </div>
+
+      <div class="ft-socials">
+        <a class="soc-btn" style="background:#1877f2;" href="#" onclick="event.preventDefault()">f</a>
+        <a class="soc-btn" style="background:#c13584;" href="#" onclick="event.preventDefault()">◎</a>
+        <a class="soc-btn" style="background:#0a66c2;" href="#" onclick="event.preventDefault()">in</a>
+        <a class="soc-btn" style="background:#ff0000;" href="#" onclick="event.preventDefault()">▶</a>
+        <a class="soc-btn" style="background:#1da1f2;" href="#" onclick="event.preventDefault()">𝕏</a>
+        <a class="soc-btn" style="background:#e60023;" href="#" onclick="event.preventDefault()">P</a>
+        <a class="soc-btn" style="background:#25d366;" href="https://wa.me/212600000000" target="_blank" rel="noopener">✆</a>
+      </div>
+
+      <div class="ft-copy">© 2008 – 2026 Sovana Car. All Rights Reserved.</div>
+    </div>
   </footer>
 
   <button class="info-fab" onclick="alert('Sovana Car')">i</button>
@@ -697,7 +809,9 @@
         lbl_issue_date:"Date of issue – تاريخ إصدار الرخصة",
         lbl_valid_until:"Valid until – تاريخ انتهاء الرخصة",
         lbl_id_doc:"ID / Passport – رقم البطاقة الوطنية أو جواز السفر",
-        info_required_err:"Please fill in all driver information fields."
+        info_required_err:"Please fill in all driver information fields.",
+        ft_about:"Our goal is to provide the best service and the most competitive rental prices without sacrificing quality or service levels. So if you want to be sure that you'll get the best deal for your vacation, book your car with us today.",
+        ft_help:"Help & Information", ft_dest:"TOP DESTINATIONS", ft_company:"COMPANY & BOOKING"
       },
       fr: {
         dir:"ltr", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin", book_now:"Réserver", back:"← Retour",
@@ -730,7 +844,9 @@
         lbl_issue_date:"Date of issue – تاريخ إصدار الرخصة",
         lbl_valid_until:"Valid until – تاريخ انتهاء الرخصة",
         lbl_id_doc:"ID / Passport – رقم البطاقة الوطنية أو جواز السفر",
-        info_required_err:"Veuillez remplir tous les champs."
+        info_required_err:"Veuillez remplir tous les champs.",
+        ft_about:"Notre objectif est d'offrir le meilleur service et les tarifs de location les plus compétitifs au Maroc.",
+        ft_help:"Aide & Informations", ft_dest:"TOP DESTINATIONS", ft_company:"SOCIÉTÉ & RÉSERVATION"
       },
       ar: {
         dir:"rtl", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة", book_now:"احجز الآن", back:"→ رجوع",
@@ -763,7 +879,9 @@
         lbl_issue_date:"Date of issue – تاريخ إصدار الرخصة",
         lbl_valid_until:"Valid until – تاريخ انتهاء الرخصة",
         lbl_id_doc:"ID / Passport – رقم البطاقة الوطنية أو جواز السفر",
-        info_required_err:"يرجى تعبئة جميع حقول معلومات السائق."
+        info_required_err:"يرجى تعبئة جميع حقول معلومات السائق.",
+        ft_about:"هدفنا هو تقديم أفضل خدمة وأفضل أسعار الكراء في المغرب دون التنازل عن الجودة.",
+        ft_help:"المساعدة والمعلومات", ft_dest:"أهم الوجهات", ft_company:"الشركة والحجز"
       }
     };
     let lang = "en", selectedCar = FLEET[0], selectedIns = "basic", currentPage = "fleet";
@@ -798,6 +916,10 @@
       updateStickyBar();
       renderAdmin();
       window.scrollTo(0, 0);
+    }
+    function selectLocAndBook(loc) {
+      openBooking("clio6");
+      document.getElementById("pickupLoc").value = loc;
     }
     function openBooking(id) {
       selectedCar = FLEET.find(c => c.id === id) || FLEET[0];
@@ -1096,6 +1218,7 @@
   </script>
 </body>
 </html>
+
 
 
     
