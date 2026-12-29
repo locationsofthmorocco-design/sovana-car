@@ -72,6 +72,7 @@
       padding: 14px; margin-bottom: 16px; gap: 10px;
     }
     .filter-panel.open { display: grid; grid-template-columns: 1fr 1fr; }
+    .filter-panel .full-span { grid-column: 1 / -1; }
     select, input {
       width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid #d1d5db; background: #fff; font-size: 14px; color: #111827;
@@ -96,6 +97,11 @@
     }
     .spec { display: flex; align-items: center; gap: 7px; }
     .spec i { color: var(--blue); font-style: normal; font-weight: 900; font-size: 16px; }
+
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .price-box { display: flex; align-items: baseline; gap: 4px; }
+    .price-val { font-size: 22px; font-weight: 900; color: var(--navy); }
+    .price-unit { font-size: 13px; font-weight: 700; color: var(--muted); }
 
     .book-btn {
       background: #fff; color: var(--navy); border: 2px solid var(--navy);
@@ -203,16 +209,27 @@
 
       <div class="filter-panel" id="filterPanel">
         <select id="catFilter" onchange="renderFleet()">
-          <option value="all">All categories</option>
+          <option value="all" data-t="all_cats">All categories</option>
           <option value="Economy">Economy</option>
           <option value="Compact">Compact</option>
           <option value="SUV">SUV</option>
           <option value="Luxury">Luxury</option>
         </select>
         <select id="gearFilter" onchange="renderFleet()">
-          <option value="all">All gearboxes</option>
+          <option value="all" data-t="all_gears">All gearboxes</option>
           <option value="Manual">Manual</option>
           <option value="Automatic">Automatic</option>
+        </select>
+        <select id="priceRangeFilter" onchange="renderFleet()">
+          <option value="all" data-t="price_all">All prices</option>
+          <option value="300" data-t="price_300">Up to 300 MAD / day</option>
+          <option value="600" data-t="price_600">Up to 600 MAD / day</option>
+          <option value="1200" data-t="price_1200">Up to 1200 MAD / day</option>
+        </select>
+        <select id="priceSort" onchange="renderFleet()">
+          <option value="default" data-t="sort_default">Default order</option>
+          <option value="asc" data-t="sort_asc">Price: Low to High</option>
+          <option value="desc" data-t="sort_desc">Price: High to Low</option>
         </select>
       </div>
 
@@ -345,7 +362,11 @@
     const DICT = {
       en: {
         dir:"ltr", choose_vehicle:"Choose a vehicle", fleet:"Fleet", booking:"Booking", admin:"Admin", book_now:"Book now", back:"← Back",
-        send_wa:"Send on WhatsApp",
+        send_wa:"Send on WhatsApp", per_day:"/ day", currency:"MAD",
+        all_cats:"All categories", all_gears:"All gearboxes",
+        price_all:"All prices", price_300:"Up to 300 MAD / day", price_600:"Up to 600 MAD / day", price_1200:"Up to 1200 MAD / day",
+        sort_default:"Default order", sort_asc:"Price: Low to High", sort_desc:"Price: High to Low",
+        no_cars:"No vehicles match this price filter.",
         price_includes:"Price includes:", inc_cdw:"CDW / TP", inc_airport:"Airport Surcharge", inc_km:"Unlimited Mileage",
         we_recommend:"We recommend",
         rec_1:"Bring your valid driver's license and ID / passport at pickup.",
@@ -357,7 +378,11 @@
       },
       fr: {
         dir:"ltr", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin", book_now:"Réserver", back:"← Retour",
-        send_wa:"Envoyer sur WhatsApp",
+        send_wa:"Envoyer sur WhatsApp", per_day:"/ jour", currency:"MAD",
+        all_cats:"Toutes catégories", all_gears:"Toutes boîtes",
+        price_all:"Tous les prix", price_300:"Jusqu'à 300 MAD / jour", price_600:"Jusqu'à 600 MAD / jour", price_1200:"Jusqu'à 1200 MAD / jour",
+        sort_default:"Ordre par défaut", sort_asc:"Prix : croissant", sort_desc:"Prix : décroissant",
+        no_cars:"Aucun véhicule pour ce filtre de prix.",
         price_includes:"Le prix comprend :", inc_cdw:"CDW / TP", inc_airport:"Supplément aéroport", inc_km:"Kilométrage illimité",
         we_recommend:"Nous recommandons",
         rec_1:"Apportez votre permis de conduire valide et passeport / CIN.",
@@ -369,7 +394,11 @@
       },
       ar: {
         dir:"rtl", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة", book_now:"احجز الآن", back:"→ رجوع",
-        send_wa:"إرسال عبر WhatsApp",
+        send_wa:"إرسال عبر WhatsApp", per_day:"/ يوم", currency:"درهم",
+        all_cats:"كل الفئات", all_gears:"كل نواقل الحركة",
+        price_all:"كل الأسعار", price_300:"حتى 300 درهم / يوم", price_600:"حتى 600 درهم / يوم", price_1200:"حتى 1200 درهم / يوم",
+        sort_default:"الترتيب الافتراضي", sort_asc:"السعر: من الأرخص للأغلى", sort_desc:"السعر: من الأغلى للأرخص",
+        no_cars:"لا توجد سيارات مطابقة لفلتر السعر.",
         price_includes:"السعر يشمل:", inc_cdw:"تأمين CDW / TP", inc_airport:"رسوم المطار", inc_km:"كيلومترات مفتوحة",
         we_recommend:"ننصحك بـ",
         rec_1:"إحضار رخصة السياقة السارية وبطاقة التعريف أو جواز السفر عند الاستلام.",
@@ -439,13 +468,28 @@
     function updateTotal() {
       const days = getDays();
       const total = days * selectedCar.price;
-      document.getElementById("daysLabel").textContent = `${days}d × ${selectedCar.price} MAD`;
-      document.getElementById("totalLabel").textContent = `${total} MAD`;
+      document.getElementById("daysLabel").textContent = `${days}d × ${selectedCar.price} ${DICT[lang].currency}`;
+      document.getElementById("totalLabel").textContent = `${total} ${DICT[lang].currency}`;
     }
     function renderFleet() {
       const cat = document.getElementById("catFilter").value;
       const gear = document.getElementById("gearFilter").value;
-      const list = FLEET.filter(c => (cat === "all" || c.cat === cat) && (gear === "all" || c.gear === gear));
+      const maxPrice = document.getElementById("priceRangeFilter").value;
+      const sort = document.getElementById("priceSort").value;
+
+      let list = FLEET.filter(c =>
+        (cat === "all" || c.cat === cat) &&
+        (gear === "all" || c.gear === gear) &&
+        (maxPrice === "all" || c.price <= Number(maxPrice))
+      );
+      if (sort === "asc") list = [...list].sort((a, b) => a.price - b.price);
+      if (sort === "desc") list = [...list].sort((a, b) => b.price - a.price);
+
+      if (!list.length) {
+        document.getElementById("fleetList").innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">${DICT[lang].no_cars}</div>`;
+        return;
+      }
+
       document.getElementById("fleetList").innerHTML = list.map(c => `
         <article class="car-card">
           <div class="car-cat">${c.cat}</div>
@@ -460,7 +504,13 @@
             <div class="spec"><i>🧳</i><span>${c.bags}</span></div>
             <div class="spec"><i>❄</i><span>${c.ac}</span></div>
           </div>
-          <button type="button" class="book-btn" onclick="openBooking('${c.id}')">${DICT[lang].book_now}</button>
+          <div class="card-foot">
+            <div class="price-box">
+              <span class="price-val">${c.price} ${DICT[lang].currency}</span>
+              <span class="price-unit">${DICT[lang].per_day}</span>
+            </div>
+            <button type="button" class="book-btn" onclick="openBooking('${c.id}')">${DICT[lang].book_now}</button>
+          </div>
         </article>
       `).join("");
     }
@@ -495,6 +545,7 @@
   </script>
 </body>
 </html>
+
 
 
     
