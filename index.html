@@ -332,6 +332,10 @@
       margin: 14px 0 0; padding: 12px 14px; border-inline-start: 4px solid var(--red);
       background: #fef2f2; border-radius: 10px; font-weight: 700; color: #111827;
     }
+    #termsContainer h3 { margin: 20px 0 8px; font-size: 19px; color: #111827; }
+    #termsContainer h4 { margin: 14px 0 6px; font-size: 16px; color: var(--navy); }
+    #termsContainer ul { margin: 6px 0 14px; padding-inline-start: 20px; }
+    #termsContainer li { margin-bottom: 6px; color: #374151; }
 
     footer {
       background: var(--footer); color: #e5e7eb;
@@ -412,6 +416,7 @@
       <button class="drawer-link" onclick="nav('locations')" data-t="ft_locations"></button>
       <button class="drawer-link" onclick="nav('about')" data-t="ft_about_us"></button>
       <button class="drawer-link" onclick="nav('faq')" data-t="ft_faq"></button>
+      <button class="drawer-link" onclick="nav('terms')" data-t="ft_terms"></button>
       <button class="drawer-link" onclick="nav('support')" data-t="ft_support"></button>
       <button class="drawer-link" onclick="nav('admin')" data-t="admin"></button>
     </div>
@@ -675,6 +680,14 @@
     </div>
   </section>
 
+  <section class="page" id="page-terms">
+    <div class="wrap">
+      <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button>
+      <h2 class="fleet-title" style="margin:8px 0 18px;"><span data-t="ft_terms"></span></h2>
+      <div class="card" id="termsContainer"></div>
+    </div>
+  </section>
+
   <section class="page" id="page-admin">
     <div class="wrap"><div class="card"><h2 style="margin-top:0;" data-t="admin"></h2><div id="adminList"></div></div></div>
   </section>
@@ -729,14 +742,14 @@
         <ul class="ft-links">
           <li><button type="button" onclick="goPage('fleet')" data-t="ft_fleet"></button></li>
           <li><button type="button" onclick="goPage('fleet')" data-t="ft_deals"></button></li>
-          <li><button type="button" onclick="goPage('faq')" data-t="ft_conditions"></button></li>
+          <li><button type="button" onclick="goPage('terms')" data-t="ft_conditions"></button></li>
           <li><a href="https://wa.me/212601974395" target="_blank" rel="noopener" data-t="ft_contact"></a></li>
           <li><button type="button" onclick="goPage('admin')" data-t="admin"></button></li>
         </ul>
       </div>
 
       <div class="ft-legal-box">
-        <button type="button" onclick="alert(DICT[lang].ft_terms)" data-t="ft_terms"></button>
+        <button type="button" onclick="goPage('terms')" data-t="ft_terms"></button>
         <button type="button" onclick="alert(DICT[lang].ft_privacy)" data-t="ft_privacy"></button>
         <button type="button" onclick="alert(DICT[lang].ft_cookies)" data-t="ft_cookies"></button>
         <button type="button" onclick="alert(DICT[lang].ft_payments)" data-t="ft_payments"></button>
@@ -961,7 +974,7 @@
         locations_list:[
           { type:"✈", name:"مطار الدار البيضاء محمد الخامس (CMN)", desc:"استلام مباشر مع سوفانا كارز، إلغاء مرن، بدون رسوم خفية ودعم 24/7." },
           { type:"⌖", name:"مدينة الدار البيضاء", desc:"تسليم في وسط الدار البيضاء بدون رسوم إضافية ودعم متواصل." },
-          { type:"✈", name:"مطار مراكش المنارة (RAK)", desc:"استلام سريع بالقرب من المدينة والمدينـة القديمة ودعم 24/7." },
+          { type:"✈", name:"مطار مراكش المنارة (RAK)", desc:"استلام سريع بالقرب من المدينة والمدينة القديمة ودعم 24/7." },
           { type:"✈", name:"مطار الرباط سلا الدولي (RBA)", desc:"خدمة مريحة عند الوصول إلى الرباط ودعم 24/7." },
           { type:"✈", name:"مطار طنجة ابن بطوطة الدولي (TNG)", desc:"سيارات حديثة واستلام مباشر مع دعم 24/7." },
           { type:"✈", name:"مطار أكادير المسيرة الدولي (AGA)", desc:"استلام في مطار أكادير بأسعار واضحة ودعم 24/7." }
@@ -1116,6 +1129,7 @@
       renderAboutPage();
       renderFaqPage();
       renderSupportPage();
+      renderTermsPage();
       if (currentPage === "booking") openBooking(selectedCar.id, true);
       updateTotal(); renderInsurance(); renderExtras(); updateStickyBar(); renderAdmin();
       if (currentPage === "review") renderReview();
@@ -1142,9 +1156,9 @@
       document.getElementById("bkSpecs").innerHTML = `
         <div class="spec"><i style="color:#facc15;">⛽</i><span>${trFuel(selectedCar.fuel)}</span></div>
         <div class="spec"><i style="color:#facc15;">⚙</i><span>${trGear(selectedCar.gear)}</span></div>
-        <div class="spec"><i style="color:#facc15;">🚪</i><span>${selectedCar.doors} ${DICT[lang].doors_lbl}</span></div>
-        <div class="spec"><i style="color:#facc15;">👥</i><span>${selectedCar.seats} ${DICT[lang].seats_lbl}</span></div>
-        <div class="spec"><i style="color:#facc15;">🧳</i><span>${selectedCar.bags} ${DICT[lang].bags_lbl}</span></div>
+        <div class="spec"><i style="color:#facc15;">🚪</i><span>${selectedCar.doors}${DICT[lang].doors_lbl}</span></div>
+        <div class="spec"><i style="color:#facc15;">👥</i><span>${selectedCar.seats}${DICT[lang].seats_lbl}</span></div>
+        <div class="spec"><i style="color:#facc15;">🧳</i><span>${selectedCar.bags}${DICT[lang].bags_lbl}</span></div>
         <div class="spec"><i style="color:#facc15;">❄</i><span>${DICT[lang].ac_lbl}</span></div>
       `;
       if (!keepDates) {
@@ -1224,7 +1238,7 @@
     }
     function showResSummary() {
       const { days, base, ins, ext, total } = getGrandTotal();
-      alert(`${selectedCar.name} (${days}d)\nBase: ${base} MAD\n${trInsName(selectedIns)}: +${ins} MAD\nExtras: +${ext} MAD\nTotal: ${total} MAD`);
+      alert(`${selectedCar.name} (${days}d)\nBase:${base} MAD\n${trInsName(selectedIns)}: +${ins} MAD\nExtras: +${ext} MAD\nTotal:${total} MAD`);
     }
     function onStickyContinue() {
       if (currentPage === "insurance") { renderExtras(); goPage("extras"); }
@@ -1257,8 +1271,8 @@
         <div class="rev-card"><div class="rev-head">${DICT[lang].rev_order}</div><div class="rev-body">
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_vehicle}</span><span class="rev-val">${selectedCar.name}</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_duration}</span><span class="rev-val">${days}d</span></div>
-          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_pickup}</span><span class="rev-val">${pickup} (${pDate} ${pTime})</span></div>
-          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_return}</span><span class="rev-val">${dropoff} (${rDate} ${rTime})</span></div>
+          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_pickup}</span><span class="rev-val">${pickup} (${pDate}${pTime})</span></div>
+          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_return}</span><span class="rev-val">${dropoff} (${rDate}${rTime})</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_amount}</span><span class="rev-val" style="color:var(--price-red);">${total.toLocaleString()} MAD</span></div>
         </div></div>
         <div class="rev-card"><div class="rev-head">${DICT[lang].rev_ins_extras}</div><div class="rev-body">
@@ -1266,7 +1280,7 @@
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_extras}</span><span class="rev-val">${getExtrasSummaryText()}</span></div>
         </div></div>
         <div class="rev-card"><div class="rev-head">${DICT[lang].rev_customer}</div><div class="rev-body">
-          <div class="rev-row"><span class="rev-lbl">${DICT[lang].lbl_first_name}</span><span class="rev-val">${fn} ${ln}</span></div>
+          <div class="rev-row"><span class="rev-lbl">${DICT[lang].lbl_first_name}</span><span class="rev-val">${fn}${ln}</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].lbl_email}</span><span class="rev-val">${em}</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].lbl_phone}</span><span class="rev-val">${ph}</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].lbl_license}</span><span class="rev-val">${lic}</span></div>
@@ -1284,11 +1298,11 @@
       const ph = document.getElementById("infoPhone").value.trim(), em = document.getElementById("infoEmail").value.trim();
       const lic = document.getElementById("infoLicense").value.trim(), idDoc = document.getElementById("infoIdDoc").value.trim();
       const ref = "SC-" + Date.now().toString().slice(-6);
-      bookings.unshift({ ref, car: selectedCar.name, pickup, dropoff, pDate, rDate, days, total, ins: trInsName(selectedIns), extras: getExtrasSummaryText(), driver: `${fn} ${ln}`, phone: ph });
+      bookings.unshift({ ref, car: selectedCar.name, pickup, dropoff, pDate, rDate, days, total, ins: trInsName(selectedIns), extras: getExtrasSummaryText(), driver: `${fn}${ln}`, phone: ph });
       localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
-      const msg = `Sovana Car Booking (${ref})\nVehicle: ${selectedCar.name}\nPickup: ${pickup} (${pDate} ${pTime})\nReturn: ${dropoff} (${rDate} ${rTime})\nDuration: ${days}d\nInsurance: ${trInsName(selectedIns)}\nExtras: ${getExtrasSummaryText()}\nTotal: ${total} MAD\nDriver: ${fn} ${ln} | ${ph} | ${em}\nLicense: ${lic} | ID: ${idDoc}`;
+      const msg = `Sovana Car Booking (${ref})\nVehicle:${selectedCar.name}\nPickup: ${pickup} (${pDate} ${pTime})\nReturn:${dropoff} (${rDate}${rTime})\nDuration: ${days}d\nInsurance:${trInsName(selectedIns)}\nExtras: ${getExtrasSummaryText()}\nTotal:${total} MAD\nDriver: ${fn}${ln} | ${ph} \vert{}${em}\nLicense: ${lic} \vert{} ID:${idDoc}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-      document.getElementById("confirmBox").innerHTML = `<h2 style="margin-top:0;color:var(--green);">✔ ${ref}</h2><p><strong>${selectedCar.name}</strong> — ${total.toLocaleString()} MAD</p><button class="book-btn" onclick="goPage('fleet')">${DICT[lang].fleet}</button>`;
+      document.getElementById("confirmBox").innerHTML = `<h2 style="margin-top:0;color:var(--green);">✔ ${ref}</h2><p><strong>${selectedCar.name}</strong> —${total.toLocaleString()} MAD</p><button class="book-btn" onclick="goPage('fleet')">${DICT[lang].fleet}</button>`;
       goPage("confirmation");
     }
 
@@ -1309,13 +1323,13 @@
           <div class="specs-grid">
             <div class="spec"><i>⛽</i><span>${trFuel(c.fuel)}</span></div>
             <div class="spec"><i>⚙</i><span>${trGear(c.gear)}</span></div>
-            <div class="spec"><i>🚪</i><span>${c.doors} ${DICT[lang].doors_lbl}</span></div>
-            <div class="spec"><i>👥</i><span>${c.seats} ${DICT[lang].seats_lbl}</span></div>
-            <div class="spec"><i>🧳</i><span>${c.bags} ${DICT[lang].bags_lbl}</span></div>
+            <div class="spec"><i>🚪</i><span>${c.doors}${DICT[lang].doors_lbl}</span></div>
+            <div class="spec"><i>👥</i><span>${c.seats}${DICT[lang].seats_lbl}</span></div>
+            <div class="spec"><i>🧳</i><span>${c.bags}${DICT[lang].bags_lbl}</span></div>
             <div class="spec"><i>❄</i><span>${DICT[lang].ac_lbl}</span></div>
           </div>
           <div class="card-foot">
-            <div class="price-box"><span class="price-from">${DICT[lang].from_lbl}</span><div class="price-line"><span class="price-val">${c.price}</span><span class="price-unit">${DICT[lang].currency} ${DICT[lang].per_day}</span></div></div>
+            <div class="price-box"><span class="price-from">${DICT[lang].from_lbl}</span><div class="price-line"><span class="price-val">${c.price}</span><span class="price-unit">${DICT[lang].currency}${DICT[lang].per_day}</span></div></div>
             <button type="button" class="book-btn" onclick="openBooking('${c.id}')">${DICT[lang].book_now}</button>
           </div>
         </article>
@@ -1363,13 +1377,35 @@
         <p style="margin-bottom:0;"><strong>Email:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></p>
       `;
     }
-    function renderAdmin() {
-      const box = document.getElementById("adminList");
-      if (!bookings.length) { box.innerHTML = "<p style='color:var(--muted);'>No bookings yet.</p>"; return; }
-      box.innerHTML = bookings.map(b => `<div style="border-bottom:1px solid var(--border);padding:10px 0;"><strong>${b.ref}</strong> — ${b.car} (${b.days}d, ${b.total} MAD)<br><small>${b.pickup} → ${b.dropoff} | ${b.driver} (${b.phone})</small></div>`).join("");
-    }
-
-    initFlags(); setLang("en");
-  </script>
-</body>
-</html>
+    function renderTermsPage() {
+      const box = document.getElementById("termsContainer");
+      if (!box) return;
+      box.innerHTML = `
+        <p style="color:var(--muted);margin-top:0;"><em>آخر تحديث: 09.12.2025 — Sovana Car</em></p>
+        <h3>المادة 1 – التعريفات والمفاهيم العامة</h3>
+        <ul>
+          <li><strong>«المستأجر»:</strong> كل سائق وكل دافع مدرج في عقد الإيجار ووقّع عليه بصفته مستأجراً.</li>
+          <li><strong>«السيارة»:</strong> السيارة أو المركبة المؤجرة للقيادة وفق البنود المتفق عليها في عقد الإيجار.</li>
+          <li><strong>«الأضرار»:</strong> أي تلف أو عيب يلحق بالسيارة، بما في ذلك كسر الزجاج والمصابيح والمرايا والأضواء الأمامية.</li>
+          <li><strong>«سرقة السيارة»:</strong> تشمل سرقة التخريب للإكسسوارات ومحاولة السرقة.</li>
+          <li><strong>«MAD»:</strong> الدرهم المغربي.</li>
+        </ul>
+        <h3>المادة 2 – شروط الأهلية لاستئجار سيارة</h3>
+        <p>يجب تقديم جميع الوثائق والمعلومات اللازمة لإعداد عقد الإيجار، بما في ذلك: الاسم الكامل، العنوان (البريد الإلكتروني)، رقم الهاتف الثابت، رقم الهاتف المحمول، وتاريخ إصدار وصلاحية رخصة القيادة، إضافة إلى وسيلة دفع إيجارية.</p>
+        <ul>
+          <li>يجب أن يكون أي سائق حاصلاً على رخصة سياقة سارية المفعول منذ <strong>12 شهراً على الأقل</strong> تتناسب مع فئة السيارة المستأجرة.</li>
+          <li>الحد الأدنى للعمر <strong>21 سنة</strong> (قد يُطبّق رسم «السائق الشاب» على من تتراوح أعمارهم بين 18 و20 سنة، ويبلغ متوسط التكلفة حوالي 200.00 درهم يومياً).</li>
+          <li>يُطلب عند بداية الإيجار دفع مقدم بمبلغ متوقع لفاتورة الإيجار بالإضافة إلى الوديعة (الضمان).</li>
+        </ul>
+        <h3>المادة 3 – السيارة</h3>
+        <h4>3.1 حالة السيارة</h4>
+        <p>تُرفق بالمركبة وثيقة تصف حالتها، وتوافقون على كتابة أي ملاحظة قبل مغادرة المحطة إذا ظهرت أضرار غير مذكورة. في حال عدم القيام بذلك، تُعتبر السيارة مستلمة متوافقة مع الوصف. يجب إعادة السيارة بالحالة التي استلمتموها بها، وسيتم تحميل المستأجر تكلفة أي إعادة تهيئة زائدة.</p>
+        <h4>3.2 استخدام السيارة</h4>
+        <ul>
+          <li>لا يجوز قيادة السيارة خارج المغرب (عبور الحدود) بدون إذن كتابي من <strong>Sovana Car</strong>.</li>
+          <li>أنتم مسؤولون عن المخالفات المرتكبة خلال الإيجار، ونخطركم بأننا قد نبلّغ السلطات المختصة عند الطلب.</li>
+          <li>يُمنع منعاً باتاً القيادة تحت تأثير الكحول أو المخدرات أو أي مادة تضر بالقدرة على القيادة.</li>
+          <li>يُمنع: إعادة الإيجار من الباطن، النقل مقابل أجر، تجاوز عدد الركاب المسموح به، المشاركة في راليات أو سباقات، إعطاء دروس قيادة، سحب سيارة أخرى، السير خارج الطرق المعبدة، أو ارتكاب مخالفة وطنية أو دولية.</li>
+        </ul>
+        <h4>3.3 الصيانة والمشاكل الميكانيكية</h4>
+        <p>خلال الإيجار وبحسب الكيلومترات المقطوعة،
