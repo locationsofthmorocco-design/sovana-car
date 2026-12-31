@@ -269,6 +269,11 @@
     .rev-row:last-child { border-bottom: none; }
     .rev-lbl { color: var(--muted); font-weight: 700; flex-shrink: 0; }
     .rev-val { color: #111827; font-weight: 800; text-align: end; word-break: break-word; }
+    .breakdown-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .breakdown-chip {
+      background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px;
+      padding: 4px 8px; font-size: 12px; font-weight: 700; color: #1f2937;
+    }
     .btn-send-only {
       width: 100%; background: #f26522; color: #fff; border: none;
       border-radius: 14px; padding: 16px 20px; font-size: 18px; font-weight: 900; cursor: pointer;
@@ -778,7 +783,6 @@
   <script>
     const FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="150"><rect width="320" height="150" rx="12" fill="#e5e7eb"/><text x="160" y="80" text-anchor="middle" font-family="Arial" font-size="16" fill="#374151">Sovana Car</text></svg>');
     const WHATSAPP_NUMBER = "212601974395";
-    const TARGET_GMAIL = "info@sovanacars.com";
     const FLAGS = {
       en: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="11"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="6"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="17"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="10"/></svg>',
       fr: '<svg viewBox="0 0 60 60"><rect width="20" height="60" x="0" fill="#0055A4"/><rect width="20" height="60" x="20" fill="#fff"/><rect width="20" height="60" x="40" fill="#EF4135"/></svg>',
@@ -791,6 +795,29 @@
       premium: { key:"Premium Insurance", deposit:5000,  extraPerDay:100, superCdw:true,  fdw:true,  scdw:false }
     };
     const EXTRA_RATES = { wifi: 50, driver: 60, seat: 40 };
+
+    const PRICING_RULES = {
+      // 0 = الأحد ... 6 = السبت
+      dayFactors: { 0: 1.05, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.1, 6: 1.1 },
+      seasonFactor(month) {
+        if (month >= 6 && month <= 8) return 1.3;   // الصيف
+        if (month === 12 || month <= 2) return 0.9; // الشتاء
+        return 1.0;
+      },
+      durationFactor(days) {
+        if (days >= 30) return 0.80; // -20% لـ 30 يوم+
+        if (days >= 14) return 0.88; // -12% لـ 14 يوم+
+        if (days >= 7)  return 0.95; // -5% لـ 7 أيام+
+        return 1.0;
+      },
+      holidays: [
+        { name: "New Year", start: "2026-12-28", end: "2027-01-05", factor: 1.35 },
+        { name: "Eid Peak", start: "2027-03-08", end: "2027-03-16", factor: 1.45 }
+      ],
+      minFactor: 0.8,
+      maxFactor: 1.75
+    };
+
     const FLEET = [
       { id:"clio6", cat:"Economy", name:"Renault Clio 6", img:"clio-6.png", fuel:"Petrol", gear:"Automatic", doors:"5", seats:"5", bags:"2+1", ac:true, price:270 },
       { id:"clio5", cat:"Economy", name:"Renault Clio 5", img:"clio-5.png", fuel:"Diesel", gear:"Manual", doors:"5", seats:"5", bags:"2+1", ac:true, price:240 },
@@ -864,10 +891,10 @@
           { type:"✈", name:"Agadir Al Massira Airport (AGA)", desc:"Delivery by agreement at the airport or city (no airport desk) with 24/7 support." }
         ],
         faq_list:[
-          { q:"What documents do I need to rent a car?", a:"A valid driver's license held for at least 1 year, passport or ID card, and a payment card in the main driver's name." },
+          { q:"What documents do I need to rent a car?", a:"A valid driver's license held for at least 1 year, passport or ID card, and a driver's credentials at pickup." },
           { q:"What is the minimum age?", a:"21 years old for most categories. Young driver fees may apply between 21 and 24." },
           { q:"Is a security deposit required?", a:"Yes, a refundable deposit is held according to the selected insurance plan and clarified before pickup." },
-          { q:"How do I cancel or modify my booking?", a:"Contact us via WhatsApp (+212 601 974 395) or email (info@sovanacars.com) before pickup." }
+          { q:"How do I cancel or modify my booking?", a:"Contact us via WhatsApp (+212 601 974 395) before pickup." }
         ],
         support_intro:"24/7 customer assistance for bookings, flight delays, and roadside support in Morocco."
       },
@@ -922,10 +949,10 @@
           { type:"✈", name:"Aéroport Agadir Al Massira (AGA)", desc:"Livraison selon accord (aéroport ou ville), sans bureau à l'aéroport." }
         ],
         faq_list:[
-          { q:"Quels documents faut-il pour louer ?", a:"Permis valide depuis au moins 1 an, passeport ou CIN, et carte au nom du conducteur principal." },
-          { q:"Quel est l'âge minimum ?", a:"21 ans pour la plupart des catégories (frais jeune conducteur possibles entre 21 et 24 ans)." },
-          { q:"Une caution est-elle exigée ?", a:"Oui, selon l'assurance choisie (Basique ou Premium) et précisée avant la remise." },
-          { q:"Comment modifier ma réservation ?", a:"Contactez-nous sur WhatsApp (+212 601 974 395) ou par email (info@sovanacars.com)." }
+          { q:"Quels documents faut-il pour louer ?", a:"Permis valide depuis au moins 1 an, passeport ou CIN." },
+          { q:"Quel est l'âge minimum ?", a:"21 ans pour la plupart des catégories." },
+          { q:"Une caution est-elle exigée ?", a:"Oui, selon l'assurance choisie (Basique ou Premium)." },
+          { q:"Comment modifier ma réservation ?", a:"Contactez-nous sur WhatsApp (+212 601 974 395)." }
         ],
         support_intro:"Assistance 24/7 pour vos réservations, retards de vol et dépannage au Maroc."
       },
@@ -980,10 +1007,10 @@
           { type:"✈", name:"مطار أكادير المسيرة الدولي (AGA)", desc:"بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة." }
         ],
         faq_list:[
-          { q:"ما الوثائق المطلوبة لكراء سيارة؟", a:"رخصة سياقة سارية منذ سنة على الأقل، جواز سفر أو بطاقة وطنية، وبطاقة باسم السائق الرئيسي." },
+          { q:"ما الوثائق المطلوبة لكراء سيارة؟", a:"رخصة سياقة سارية منذ سنة على الأقل، جواز سفر أو بطاقة وطنية." },
           { q:"ما الحد الأدنى للسن؟", a:"21 سنة لمعظم الفئات، وقد تُطبّق رسوم سائق شاب بين 21 و24 سنة." },
           { q:"هل توجد وديعة (تأمين)؟", a:"نعم، تختلف حسب نوع التأمين المختار (أساسي أو شامل) وتُوضّح قبل الاستلام." },
-          { q:"كيف أعدّل أو ألغي حجزي؟", a:"تواصل معنا عبر واتساب (+212 601 974 395) أو البريد (info@sovanacars.com)." }
+          { q:"كيف أعدّل أو ألغي حجزي؟", a:"تواصل معنا عبر واتساب (+212 601 974 395)." }
         ],
         support_intro:"دعم متواصل 24/7 للحجوزات، تأخر الرحلات، والمساعدة على الطريق في المغرب."
       },
@@ -1038,10 +1065,10 @@
           { type:"✈", name:"Aeropuerto Agadir (AGA)", desc:"Entrega según acuerdo en aeropuerto o ciudad." }
         ],
         faq_list:[
-          { q:"¿Qué documentos necesito?", a:"Permiso válido de al menos 1 año, pasaporte o DNI y tarjeta a nombre del conductor." },
+          { q:"¿Qué documentos necesito?", a:"Permiso válido de al menos 1 año, pasaporte o DNI." },
           { q:"¿Edad mínima?", a:"21 años para la mayoría de categorías." },
           { q:"¿Hay fianza?", a:"Sí, según el seguro elegido." },
-          { q:"¿Cómo cancelar?", a:"Escríbenos por WhatsApp (+212 601 974 395) o email (info@sovanacars.com)." }
+          { q:"¿Cómo cancelar?", a:"Escríbenos por WhatsApp (+212 601 974 395)." }
         ],
         support_intro:"Asistencia 24/7 para reservas, retrasos de vuelo y carretera en Marruecos."
       },
@@ -1096,10 +1123,10 @@
           { type:"✈", name:"阿加迪尔机场 (AGA)", desc:"机场内无门店，按约定在机场或市区交车。" }
         ],
         faq_list:[
-          { q:"需要哪些证件？", a:"有效期满 1 年的驾照、护照或身份证，以及主驾驶人名下支付卡。" },
+          { q:"需要哪些证件？", a:"有效期满 1 年的驾照、护照或身份证。" },
           { q:"最低年龄要求？", a:"多数车型为 21 岁。" },
           { q:"需要押金吗？", a:"需要，按所选保险方案冻结。" },
-          { q:"如何修改或取消？", a:"可通过 WhatsApp (+212 601 974 395) 或邮箱 (info@sovanacars.com) 联系。" }
+          { q:"如何修改或取消？", a:"可通过 WhatsApp (+212 601 974 395) 联系。" }
         ],
         support_intro:"摩洛哥全境 24/7 预订、航班延误与道路救援支持。"
       }
@@ -1114,6 +1141,45 @@
     function trFuel(f) { return f === "Petrol" ? DICT[lang].fuel_petrol : DICT[lang].fuel_diesel; }
     function trGear(g) { return g === "Automatic" ? DICT[lang].gear_auto : DICT[lang].gear_manual; }
     function trInsName(type) { return type === "premium" ? DICT[lang].premium_ins : DICT[lang].basic_ins; }
+
+    function getDayRate(carPrice, isoDate) {
+      const d = new Date(isoDate + "T00:00:00");
+      if (Number.isNaN(d.getTime())) return { rate: carPrice, tag: "Base" };
+      const holiday = PRICING_RULES.holidays.find(h => isoDate >= h.start && isoDate <= h.end);
+      let factor, tag;
+      if (holiday) {
+        factor = holiday.factor;
+        tag = holiday.name;
+      } else {
+        const month = d.getMonth() + 1;
+        factor = PRICING_RULES.seasonFactor(month) * (PRICING_RULES.dayFactors[d.getDay()] ?? 1);
+        tag = (month >= 6 && month <= 8) ? "Summer" : (month === 12 || month <= 2) ? "Winter" : "Standard";
+      }
+      factor = Math.max(PRICING_RULES.minFactor, Math.min(PRICING_RULES.maxFactor, factor));
+      return { rate: Math.round((carPrice * factor) / 10) * 10, tag };
+    }
+
+    function calculateDynamicBase(carPrice, pickupIso, returnIso) {
+      const p = new Date(pickupIso + "T00:00:00");
+      const r = new Date(returnIso + "T00:00:00");
+      const days = Math.round((r - p) / 86400000);
+      if (!Number.isFinite(days) || days <= 0) {
+        return { days: 3, base: carPrice * 3, discountPct: 0, breakdown: [] };
+      }
+      let subtotal = 0;
+      const breakdown = [];
+      for (let i = 0; i < days; i++) {
+        const cur = new Date(p.getTime() + i * 86400000);
+        const iso = cur.toISOString().split("T")[0];
+        const { rate, tag } = getDayRate(carPrice, iso);
+        subtotal += rate;
+        breakdown.push({ iso, rate, tag });
+      }
+      const durFactor = PRICING_RULES.durationFactor(days);
+      const discountPct = Math.round((1 - durFactor) * 100);
+      const base = Math.round((subtotal * durFactor) / 10) * 10;
+      return { days, base, discountPct, breakdown };
+    }
 
     function toggleLang() { document.getElementById("langMenu").classList.toggle("open"); }
     function setLang(l) {
@@ -1170,27 +1236,24 @@
     }
 
     function toggleDropoff() { document.getElementById("dropoffWrap").style.display = document.getElementById("diffDrop").checked ? "block" : "none"; }
-    function getDays() {
-      const p = new Date(document.getElementById("pickupDate").value), r = new Date(document.getElementById("returnDate").value);
-      const d = Math.round((r - p) / 86400000);
-      return Number.isFinite(d) && d > 0 ? d : 3;
-    }
     function getExtrasPerDay() {
       return (extrasState.wifi ? EXTRA_RATES.wifi : 0) +
         (extrasState.driver ? EXTRA_RATES.driver * extrasState.driverQty : 0) +
         (extrasState.seat ? EXTRA_RATES.seat * extrasState.seatQty : 0);
     }
     function getGrandTotal() {
-      const days = getDays();
-      const base = selectedCar.price * days;
+      const pDate = document.getElementById("pickupDate")?.value || "";
+      const rDate = document.getElementById("returnDate")?.value || "";
+      const { days, base, discountPct, breakdown } = calculateDynamicBase(selectedCar.price, pDate, rDate);
       const ins = INSURANCE_PLANS[selectedIns].extraPerDay * days;
       const ext = getExtrasPerDay() * days;
-      return { days, base, ins, ext, total: base + ins + ext };
+      return { days, base, ins, ext, total: base + ins + ext, discountPct, breakdown };
     }
     function updateTotal() {
-      const { days, base } = getGrandTotal();
-      document.getElementById("daysLabel").textContent = days + "d";
-      document.getElementById("totalLabel").textContent = base + " " + DICT[lang].currency;
+      const { days, base, discountPct } = getGrandTotal();
+      const discText = discountPct ? ` (-${discountPct}%)` : "";
+      document.getElementById("daysLabel").textContent = days + "d" + discText;
+      document.getElementById("totalLabel").textContent = base.toLocaleString() + " " + DICT[lang].currency;
       updateStickyBar();
     }
     function openInsurance() { selectInsurance(selectedIns); goPage("insurance"); }
@@ -1231,14 +1294,15 @@
       setBtn("btnSeat", "btnSeatText", extrasState.seat);
     }
     function updateStickyBar() {
-      const { days, ins, ext, total } = getGrandTotal(), delta = ins + ext;
-      document.getElementById("stickyDays").textContent = DICT[lang].cost_for_days.replace("{n}", days);
+      const { days, ins, ext, total, discountPct } = getGrandTotal(), delta = ins + ext;
+      const discText = discountPct ? ` (-${discountPct}%)` : "";
+      document.getElementById("stickyDays").textContent = DICT[lang].cost_for_days.replace("{n}", days) + discText;
       document.getElementById("stickyTotal").textContent = total.toLocaleString() + " " + DICT[lang].currency;
       document.getElementById("stickyDelta").textContent = "+" + delta.toLocaleString() + " " + DICT[lang].currency;
     }
     function showResSummary() {
-      const { days, base, ins, ext, total } = getGrandTotal();
-      alert(`${selectedCar.name} (${days}d)\nBase: ${base} MAD\n${trInsName(selectedIns)}: +${ins} MAD\nExtras: +${ext} MAD\nTotal: ${total} MAD`);
+      const { days, base, ins, ext, total, discountPct } = getGrandTotal();
+      alert(`${selectedCar.name} (${days}d)\nBase: ${base} MAD${discountPct ? ` (-${discountPct}%)` : ""}\n${trInsName(selectedIns)}: +${ins} MAD\nExtras: +${ext} MAD\nTotal: ${total} MAD`);
     }
     function onStickyContinue() {
       if (currentPage === "insurance") { renderExtras(); goPage("extras"); }
@@ -1259,7 +1323,7 @@
       return parts.length ? parts.join(", ") : DICT[lang].no_extras;
     }
     function renderReview() {
-      const { days, total } = getGrandTotal();
+      const { days, base, total, discountPct, breakdown } = getGrandTotal();
       const pickup = document.getElementById("pickupLoc").value;
       const dropoff = document.getElementById("diffDrop").checked ? document.getElementById("dropoffLoc").value : pickup;
       const pDate = document.getElementById("pickupDate").value, pTime = document.getElementById("pickupTime").value;
@@ -1267,13 +1331,16 @@
       const fn = document.getElementById("infoFirstName").value.trim(), ln = document.getElementById("infoLastName").value.trim();
       const em = document.getElementById("infoEmail").value.trim(), ph = document.getElementById("infoPhone").value.trim();
       const lic = document.getElementById("infoLicense").value.trim(), idDoc = document.getElementById("infoIdDoc").value.trim();
+      const chips = breakdown.map(b => `<span class="breakdown-chip">${b.iso} · ${b.tag}: ${b.rate} MAD</span>`).join("");
       document.getElementById("reviewCards").innerHTML = `
         <div class="rev-card"><div class="rev-head">${DICT[lang].rev_order}</div><div class="rev-body">
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_vehicle}</span><span class="rev-val">${selectedCar.name}</span></div>
-          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_duration}</span><span class="rev-val">${days}d</span></div>
+          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_duration}</span><span class="rev-val">${days}d${discountPct ? ` (-${discountPct}%)` : ""}</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_pickup}</span><span class="rev-val">${pickup} (${pDate} ${pTime})</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_return}</span><span class="rev-val">${dropoff} (${rDate} ${rTime})</span></div>
+          <div class="rev-row"><span class="rev-lbl">Base (${days}d)</span><span class="rev-val">${base.toLocaleString()} MAD</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_amount}</span><span class="rev-val" style="color:var(--price-red);">${total.toLocaleString()} MAD</span></div>
+          ${chips ? `<div class="breakdown-list">${chips}</div>` : ""}
         </div></div>
         <div class="rev-card"><div class="rev-head">${DICT[lang].rev_ins_extras}</div><div class="rev-body">
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_ins}</span><span class="rev-val">${trInsName(selectedIns)}</span></div>
@@ -1288,37 +1355,8 @@
         </div></div>
       `;
     }
-
-    async function sendBookingToGmail(payload) {
-      try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(TARGET_GMAIL)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            _subject: `Sovana Car Booking — ${payload.ref} (${payload.car})`,
-            reference: payload.ref,
-            vehicle: payload.car,
-            pickup: `${payload.pickup} (${payload.pDate} ${payload.pTime})`,
-            dropoff: `${payload.dropoff} (${payload.rDate} ${payload.rTime})`,
-            duration_days: `${payload.days}d`,
-            insurance: payload.ins,
-            extras: payload.extras,
-            total_mad: `${payload.total} MAD`,
-            driver_name: `${payload.fn} ${payload.ln}`,
-            phone: payload.ph,
-            email: payload.em,
-            license: payload.lic,
-            id_doc: payload.idDoc
-          })
-        });
-        return res.ok;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    async function confirmBooking() {
-      const { days, total } = getGrandTotal();
+    function confirmBooking() {
+      const { days, total, discountPct, breakdown } = getGrandTotal();
       const pickup = document.getElementById("pickupLoc").value;
       const dropoff = document.getElementById("diffDrop").checked ? document.getElementById("dropoffLoc").value : pickup;
       const pDate = document.getElementById("pickupDate").value, pTime = document.getElementById("pickupTime").value;
@@ -1329,24 +1367,12 @@
       const ref = "SC-" + Date.now().toString().slice(-6);
       const insText = trInsName(selectedIns);
       const extrasText = getExtrasSummaryText();
-
-      bookings.unshift({ ref, car: selectedCar.name, pickup, dropoff, pDate, rDate, days, total, ins: insText, extras: extrasText, driver: `${fn} ${ln}`, phone: ph });
+      bookings.unshift({ ref, car: selectedCar.name, pickup, dropoff, pDate, rDate, days, total, discountPct, ins: insText, extras: extrasText, driver: `${fn} ${ln}`, phone: ph });
       localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
-
-      const mailSent = await sendBookingToGmail({
-        ref, car: selectedCar.name, pickup, dropoff, pDate, pTime, rDate, rTime,
-        days, total, ins: insText, extras: extrasText, fn, ln, ph, em, lic, idDoc
-      });
-
-      const msg = `Sovana Car Booking (${ref})\nVehicle: ${selectedCar.name}\nPickup: ${pickup} (${pDate} ${pTime})\nReturn: ${dropoff} (${rDate} ${rTime})\nDuration: ${days}d\nInsurance: ${insText}\nExtras: ${extrasText}\nTotal: ${total} MAD\nDriver: ${fn} ${ln} | ${ph} | ${em}\nLicense: ${lic} | ID: ${idDoc}`;
+      const ratesLine = breakdown.map(b => `${b.iso}(${b.tag}):${b.rate}`).join(" | ");
+      const msg = `Sovana Car Booking (${ref})\nVehicle: ${selectedCar.name}\nPickup: ${pickup} (${pDate} ${pTime})\nReturn: ${dropoff} (${rDate} ${rTime})\nDuration: ${days}d${discountPct ? ` (-${discountPct}%)` : ""}\nDaily rates: ${ratesLine}\nInsurance: ${insText}\nExtras: ${extrasText}\nTotal: ${total} MAD\nDriver: ${fn} ${ln} | ${ph} | ${em}\nLicense: ${lic} | ID: ${idDoc}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-
-      document.getElementById("confirmBox").innerHTML = `
-        <h2 style="margin-top:0;color:var(--green);">✔ ${ref}</h2>
-        <p><strong>${selectedCar.name}</strong> — ${total.toLocaleString()} MAD</p>
-        <p style="color:var(--muted);font-size:14px;">${mailSent ? "تم إرسال نسخة إلى Gmail بنجاح." : "تم فتح واتساب؛ تحقق من تفعيل FormSubmit للإرسال التلقائي إلى Gmail."}</p>
-        <button class="book-btn" onclick="goPage('fleet')">${DICT[lang].fleet}</button>
-      `;
+      document.getElementById("confirmBox").innerHTML = `<h2 style="margin-top:0;color:var(--green);">✔ ${ref}</h2><p><strong>${selectedCar.name}</strong> — ${total.toLocaleString()} MAD</p><p style="color:var(--muted);font-size:14px;">تم إرسال طلب الحجز عبر واتساب وحفظه في لوحة الإدارة.</p><button class="book-btn" onclick="goPage('fleet')">${DICT[lang].fleet}</button>`;
       goPage("confirmation");
     }
 
@@ -1394,225 +1420,66 @@
     function openLocationDetail(name) {
       const box = document.getElementById("locDetailContainer");
       if (!box) return;
-
       if ((name.includes("الدار البيضاء") && (name.includes("مطار") || name.includes("محمد الخامس"))) || name.includes("CMN")) {
-        box.innerHTML = `
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-            <span style="background:var(--red);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:800;">Airport</span>
-            <span style="font-size:20px;">✈️</span>
-          </div>
-          <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار الدار البيضاء محمد الخامس</h2>
-          <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار الدار البيضاء محمد الخامس (CMN)</h3>
-          <p><strong>Sovana Car</strong> شركة مغربية لتأجير السيارات بأسطول خاص ومكتب قريب من <strong>مطار محمد الخامس الدولي (CMN)</strong>، البوابة الجوية الأولى للمملكة. استلم سيارتك بسهولة بعد الهبوط وابدأ رحلتك في المغرب دون وسطاء.</p>
-          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل صالة الوصول بالمطار؛ مكتبنا يوجد <strong>بالقرب من المطار (منطقة النواصر)</strong>. يستقبلك فريقنا عند بوابة الوصول أو يوجّهك مباشرة إلى نقطة الاستلام القريبة جداً من المطار، وخدمتنا متوفرة على مدار الساعة طوال أيام الأسبوع.</p>
-          <h3>معلومات نقطة الاستلام</h3>
-          <ul>
-            <li><strong>الفرع:</strong> Sovana Car - قرب مطار محمد الخامس (CMN)</li>
-            <li><strong>العنوان:</strong> النواصر، بالقرب من مطار محمد الخامس، الدار البيضاء، المغرب</li>
-            <li><strong>الهاتف:</strong> <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a></li>
-            <li><strong>البريد الإلكتروني:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></li>
-          </ul>
-          <button type="button" class="btn-green" onclick="selectLocAndBook('Casablanca Airport (CMN)')">ابدأ الحجز!</button>
-        `;
-        goPage("location-detail");
+        box.innerHTML = `<h2 style="margin:0 0 8px;">مطار الدار البيضاء محمد الخامس (CMN)</h2><p>مكتبنا يوجد <strong>بالقرب من المطار (منطقة النواصر)</strong>، بدون مكتب داخل صالة الوصول، مع دعم 24/7.</p><button type="button" class="btn-green" onclick="selectLocAndBook('Casablanca Airport (CMN)')">ابدأ الحجز!</button>`;
+      } else if (name.includes("مراكش") || name.includes("Marrakech") || name.includes("RAK")) {
+        box.innerHTML = `<h2 style="margin:0 0 8px;">مطار مراكش المنارة (RAK)</h2><p>بدون مكتب داخل المطار — التسليم حسب المكان الذي يريده الزبون مع تنسيق مسبق عبر واتساب.</p><button type="button" class="btn-green" onclick="selectLocAndBook('Marrakech Airport (RAK)')">ابدأ الحجز!</button>`;
+      } else if (name.includes("الرباط") || name.includes("Rabat") || name.includes("RBA")) {
+        box.innerHTML = `<h2 style="margin:0 0 8px;">مطار الرباط سلا الدولي (RBA)</h2><p>بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة.</p><button type="button" class="btn-green" onclick="selectLocAndBook('Rabat Airport (RBA)')">ابدأ الحجز!</button>`;
+      } else if (name.includes("طنجة") || name.includes("Tangier") || name.includes("TNG")) {
+        box.innerHTML = `<h2 style="margin:0 0 8px;">مطار طنجة ابن بطوطة الدولي (TNG)</h2><p>بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة.</p><button type="button" class="btn-green" onclick="selectLocAndBook('Tangier Airport (TNG)')">ابدأ الحجز!</button>`;
+      } else if (name.includes("أكادير") || name.includes("Agadir") || name.includes("AGA")) {
+        box.innerHTML = `<h2 style="margin:0 0 8px;">مطار أكادير المسيرة الدولي (AGA)</h2><p>بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة.</p><button type="button" class="btn-green" onclick="selectLocAndBook('Agadir Airport (AGA)')">ابدأ الحجز!</button>`;
+      } else {
+        selectLocAndBook("Casablanca City Center");
         return;
       }
-
-      if (name.includes("مراكش") || name.includes("Marrakech") || name.includes("RAK")) {
-        box.innerHTML = `
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-            <span style="background:var(--red);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:800;">Airport</span>
-            <span style="font-size:20px;">✈️</span>
-          </div>
-          <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار مراكش المنارة</h2>
-          <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار مراكش المنارة (RAK)</h3>
-          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار مراكش المنارة؛ يتم التسليم والاستلام <strong>حسب المكان الذي يريده الزبون</strong> (عند بوابة الوصول المتفق عليها، أو الفندق، أو الرياض/نقطة قريبة يمكن الوصول إليها بالسيارة) مع تنسيق مسبق عبر واتساب على مدار الساعة.</p>
-          <h3>معلومات الخدمة</h3>
-          <ul>
-            <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الطلب في مطار مراكش المنارة (RAK) أو المدينة (بدون مكتب داخل المطار)</li>
-            <li><strong>الهاتف:</strong> <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a></li>
-            <li><strong>البريد الإلكتروني:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></li>
-          </ul>
-          <button type="button" class="btn-green" onclick="selectLocAndBook('Marrakech Airport (RAK)')">ابدأ الحجز!</button>
-        `;
-        goPage("location-detail");
-        return;
-      }
-
-      if (name.includes("الرباط") || name.includes("Rabat") || name.includes("RBA")) {
-        box.innerHTML = `
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-            <span style="background:var(--red);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:800;">Airport</span>
-            <span style="font-size:20px;">✈️</span>
-          </div>
-          <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار الرباط سلا الدولي</h2>
-          <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار الرباط سلا (RBA)</h3>
-          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار الرباط سلا؛ يتم التسليم والاستلام <strong>حسب الاتفاق سواء في المطار أو في وسط مدينة الرباط أو سلا</strong> مع تنسيق مسبق عبر واتساب على مدار الساعة.</p>
-          <h3>معلومات الخدمة</h3>
-          <ul>
-            <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الاتفاق في مطار الرباط سلا (RBA) أو المدينة (بدون مكتب داخل المطار)</li>
-            <li><strong>الهاتف:</strong> <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a></li>
-            <li><strong>البريد الإلكتروني:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></li>
-          </ul>
-          <button type="button" class="btn-green" onclick="selectLocAndBook('Rabat Airport (RBA)')">ابدأ الحجز!</button>
-        `;
-        goPage("location-detail");
-        return;
-      }
-
-      if (name.includes("طنجة") || name.includes("Tangier") || name.includes("TNG")) {
-        box.innerHTML = `
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-            <span style="background:var(--red);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:800;">Airport</span>
-            <span style="font-size:20px;">✈️</span>
-          </div>
-          <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار طنجة - ابن بطوطة الدولي - TNG</h2>
-          <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير سيارات في مطار طنجة ابن بطوطة مع Sovana Car</h3>
-          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار طنجة ابن بطوطة؛ يتم التسليم والاستلام <strong>حسب الاتفاق سواء في المطار أو داخل مدينة طنجة</strong> مع تنسيق مسبق عبر واتساب على مدار الساعة.</p>
-          <h3>معلومات الخدمة</h3>
-          <ul>
-            <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الاتفاق في مطار طنجة ابن بطوطة (TNG) أو مدينة طنجة (بدون مكتب داخل المطار)</li>
-            <li><strong>الهاتف:</strong> <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a></li>
-            <li><strong>البريد الإلكتروني:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></li>
-          </ul>
-          <button type="button" class="btn-green" onclick="selectLocAndBook('Tangier Airport (TNG)')">ابدأ الحجز!</button>
-        `;
-        goPage("location-detail");
-        return;
-      }
-
-      if (name.includes("أكادير") || name.includes("Agadir") || name.includes("AGA")) {
-        box.innerHTML = `
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-            <span style="background:var(--red);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:800;">Airport</span>
-            <span style="font-size:20px;">✈️</span>
-          </div>
-          <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار أكادير المسيرة الدولي</h2>
-          <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار أكادير المسيرة (AGA)</h3>
-          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار أكادير المسيرة؛ يتم التسليم والاستلام <strong>حسب الاتفاق سواء في المطار أو داخل مدينة أكادير</strong> مع تنسيق مسبق عبر واتساب على مدار الساعة.</p>
-          <h3>معلومات الخدمة</h3>
-          <ul>
-            <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الاتفاق في مطار أكادير المسيرة (AGA) أو مدينة أكادير (بدون مكتب داخل المطار)</li>
-            <li><strong>الهاتف:</strong> <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a></li>
-            <li><strong>البريد الإلكتروني:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></li>
-          </ul>
-          <button type="button" class="btn-green" onclick="selectLocAndBook('Agadir Airport (AGA)')">ابدأ الحجز!</button>
-        `;
-        goPage("location-detail");
-        return;
-      }
-
-      selectLocAndBook("Casablanca City Center");
+      goPage("location-detail");
     }
 
     function renderAboutPage() {
-      document.getElementById("aboutContainer").innerHTML = `
-        <h3 style="margin-top:0;">Sovana Car</h3>
-        <p style="color:#374151;line-height:1.65;">${DICT[lang].about_body}</p>
-        <blockquote class="about-quote">${DICT[lang].about_quote}</blockquote>
-      `;
+      document.getElementById("aboutContainer").innerHTML = `<h3 style="margin-top:0;">Sovana Car</h3><p style="color:#374151;line-height:1.65;">${DICT[lang].about_body}</p><blockquote class="about-quote">${DICT[lang].about_quote}</blockquote>`;
     }
     function renderFaqPage() {
       const list = DICT[lang].faq_list || [];
       const box = document.getElementById("faqContainer");
-      box.innerHTML = list.map((item, i) => `
-        <div class="faq-item ${i===0?"open":""}">
-          <button type="button" class="faq-q"><span>${item.q}</span><span>${i===0?"−":"+"}</span></button>
-          <div class="faq-a">${item.a}</div>
-        </div>
-      `).join("");
-      box.querySelectorAll(".faq-q").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const item = btn.closest(".faq-item");
-          const open = item.classList.toggle("open");
-          btn.lastElementChild.textContent = open ? "−" : "+";
-        });
-      });
+      box.innerHTML = list.map((item, i) => `<div class="faq-item ${i===0?"open":""}"><button type="button" class="faq-q"><span>${item.q}</span><span>${i===0?"−":"+"}</span></button><div class="faq-a">${item.a}</div></div>`).join("");
+      box.querySelectorAll(".faq-q").forEach(btn => btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const open = item.classList.toggle("open");
+        btn.lastElementChild.textContent = open ? "−" : "+";
+      }));
     }
     function renderSupportPage() {
-      document.getElementById("supportContainer").innerHTML = `
-        <p style="margin-top:0;color:#374151;">${DICT[lang].support_intro}</p>
-        <p><strong>WhatsApp 24/7:</strong> <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">+212 601 974 395</a></p>
-        <p style="margin-bottom:0;"><strong>Email:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></p>
-      `;
+      document.getElementById("supportContainer").innerHTML = `<p style="margin-top:0;color:#374151;">${DICT[lang].support_intro}</p><p style="margin-bottom:0;"><strong>WhatsApp 24/7:</strong> <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">+212 601 974 395</a></p>`;
     }
     function renderTermsPage() {
       const t = document.getElementById("termsPageTitle");
       if (t) t.textContent = DICT[lang].ft_terms;
       const box = document.getElementById("termsContainer");
       if (!box) return;
-      box.innerHTML = `
-        <p style="color:var(--muted);margin-top:0;"><em>آخر تحديث: 09.12.2025 — Sovana Car</em></p>
-        <h3>المادة 1 – التعريفات والمفاهيم العامة</h3>
-        <ul>
-          <li><strong>«المستأجر»:</strong> كل سائق وكل دافع مدرج في عقد الإيجار ووقّع عليه بصفته مستأجراً.</li>
-          <li><strong>«السيارة»:</strong> السيارة أو المركبة المؤجرة للقيادة وفق البنود المتفق عليها في عقد الإيجار.</li>
-          <li><strong>«الأضرار»:</strong> أي تلف أو عيب يلحق بالسيارة، بما في ذلك كسر الزجاج والمصابيح والمرايا والأضواء الأمامية.</li>
-          <li><strong>«MAD»:</strong> الدرهم المغربي.</li>
-        </ul>
-        <h3>المادة 2 – شروط الأهلية لاستئجار سيارة</h3>
-        <ul>
-          <li>يجب أن يكون أي سائق حاصلاً على رخصة سياقة سارية المفعول منذ <strong>12 شهراً على الأقل</strong>.</li>
-          <li>الحد الأدنى للعمر <strong>21 سنة</strong>.</li>
-        </ul>
-        <h3>المادة 3 – استخدام السيارة والمدة</h3>
-        <p>لا يجوز قيادة السيارة خارج المغرب بدون إذن كتابي من <strong>Sovana Car</strong>، والمستأجر مسؤول عن المخالفات المرتكبة خلال الإيجار.</p>
-        <h3>المادة 4 – التأمين والمساعدة</h3>
-        <p>جميع سياراتنا مغطاة بتأمين مسؤولية قانونية تجاه الغير وفقاً للقوانين السائدة في المغرب، مع خدمة المساعدة عبر <strong>Sovana Car</strong>.</p>
-      `;
+      box.innerHTML = `<p style="color:var(--muted);margin-top:0;"><em>آخر تحديث: 09.12.2025 — Sovana Car</em></p><h3>المادة 1 – الشروط العامة</h3><ul><li>رخصة سياقة سارية منذ 12 شهراً على الأقل والحد الأدنى للسن 21 سنة.</li><li>لا يجوز قيادة السيارة خارج المغرب بدون إذن كتابي من Sovana Car.</li></ul>`;
     }
-
     function openPrivacyPage() {
       const t = document.getElementById("termsPageTitle");
       if (t) t.textContent = DICT[lang].ft_privacy;
       const box = document.getElementById("termsContainer");
       if (!box) return;
-      box.innerHTML = `
-        <h2 style="margin-top:0;">سياسة الخصوصية — Sovana Car</h2>
-        <p style="color:var(--muted);"><em>آخر تحديث: دجنبر 2026</em></p>
-        <h3>1. البيانات التي نجمعها</h3>
-        <ul>
-          <li>بيانات التواصل: الاسم، رقم الهاتف (واتساب)، والبريد الإلكتروني.</li>
-          <li>تفاصيل الحجز: نقطة التسليم والإرجاع، التواريخ، فئة السيارة، ورقم الرحلة إن وُجد.</li>
-          <li>بيانات السائق عند الكراء: رخصة السياقة وبطاقة التعريف أو جواز السفر.</li>
-          <li>بيانات تقنية أساسية (مثل نوع المتصفح) لأمان الموقع وتشغيله.</li>
-        </ul>
-        <h3>2. أغراض الاستخدام والأساس القانوني</h3>
-        <p>نستخدم البيانات لتأكيد الحجز، التنسيق للتسليم، الدعم 24/7، والامتثال للقوانين المعمول بها في المغرب (بما فيها مقتضيات القانون <strong>09-08</strong> المتعلق بحماية المعطيات ذات الطابع الشخصي).</p>
-        <h3>3. المشاركة والاحتفاظ وحقوقك</h3>
-        <p>لا نبيع بياناتك. نحتفظ بها للمدة اللازمة لإتمام الحجز والالتزامات القانونية، ويحق لك طلب الاطلاع أو التصحيح أو الحذف عبر واتساب <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a> أو البريد <a href="mailto:info@sovanacars.com">info@sovanacars.com</a>.</p>
-      `;
+      box.innerHTML = `<h2 style="margin-top:0;">سياسة الخصوصية — Sovana Car</h2><p>نجمع بيانات التواصل والحجز والسائق لتأكيد الكراء والتنسيق عبر واتساب وفق القانون 09-08، ولا نستخدم بوابات دفع أو بطائق بنكية على الموقع.</p>`;
       goPage("terms");
     }
-
     function openCookiesPage() {
       const t = document.getElementById("termsPageTitle");
       if (t) t.textContent = DICT[lang].ft_cookies;
       const box = document.getElementById("termsContainer");
       if (!box) return;
-      box.innerHTML = `
-        <h2 style="margin-top:0;">سياسة ملفات تعريف الارتباط | Sovana Car</h2>
-        <p>يُخزّن موقع <strong>Sovana Car</strong> ملفات تعريف ارتباط صغيرة على جهازك لتحسين التصفح وحفظ إعدادات مثل اللغة. يمكنك متابعة التصفح مع حظرها، لكن بعض الميزات قد لا تعمل كما ينبغي.</p>
-        <h3>ما هو ملف تعريف الارتباط؟</h3>
-        <p>ملف نصي صغير يحفظ تفضيلاتك ولا يمنح المواقع صلاحية الوصول إلى بقية ملفات جهازك أو إلى بيانات لم تقدّمها.</p>
-        <h3>كيفية تعطيل ملفات تعريف الارتباط</h3>
-        <p>يمكنك إدارة أو حذف ملفات تعريف الارتباط مباشرة من إعدادات المتصفح.</p>
-        <h3>أنواع الملفات</h3>
-        <ul>
-          <li><strong>الملفات المؤقتة (الجلسة):</strong> تُحذف تلقائياً عند إغلاق المتصفح.</li>
-          <li><strong>الملفات الدائمة:</strong> تبقى لتذكّر إعداداتك في الزيارات اللاحقة.</li>
-          <li><strong>ملفات الطرف الأول:</strong> يضبطها الموقع مباشرة.</li>
-          <li><strong>ملفات الطرف الثالث:</strong> تأتي من محتوى مدمج أو أدوات قياس خارجية.</li>
-        </ul>
-        <p>لمزيد من التفاصيل: <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener">allaboutcookies.org</a> — <a href="https://www.youronlinechoices.eu" target="_blank" rel="noopener">youronlinechoices.eu</a>.</p>
-      `;
+      box.innerHTML = `<h2 style="margin-top:0;">سياسة ملفات تعريف الارتباط | Sovana Car</h2><p>يُخزّن الموقع ملفات تعريف ارتباط صغيرة لحفظ اللغة وتفضيلات التصفح، ويمكنك إدارتها من إعدادات المتصفح.</p>`;
       goPage("terms");
     }
-
     function renderAdmin() {
       const box = document.getElementById("adminList");
       if (!bookings.length) { box.innerHTML = "<p style='color:var(--muted);'>No bookings yet.</p>"; return; }
-      box.innerHTML = bookings.map(b => `<div style="border-bottom:1px solid var(--border);padding:10px 0;"><strong>${b.ref}</strong> — ${b.car} (${b.days}d, ${b.total} MAD)<br><small>${b.pickup} → ${b.dropoff} | ${b.driver} (${b.phone})</small></div>`).join("");
+      box.innerHTML = bookings.map(b => `<div style="border-bottom:1px solid var(--border);padding:10px 0;"><strong>${b.ref}</strong> — ${b.car} (${b.days}d${b.discountPct ? ` -${b.discountPct}%` : ""}, ${b.total} MAD)<br><small>${b.pickup} → ${b.dropoff} | ${b.driver} (${b.phone})</small></div>`).join("");
     }
 
     try { initFlags(); setLang("en"); } catch (e) { console.error(e); }
