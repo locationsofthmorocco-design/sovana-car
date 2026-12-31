@@ -70,6 +70,42 @@
     }
 
     .strip { height: 68px; background: linear-gradient(180deg, #567698 0%, #374f6b 100%); }
+
+    /* Stepper */
+    .stepper-wrap {
+      max-width: 680px; margin: 14px auto 0; padding: 0 16px; display: none;
+    }
+    .stepper-wrap.open { display: block; }
+    .stepper {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      position: relative; gap: 4px;
+    }
+    .step-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      position: relative; cursor: pointer; z-index: 1;
+    }
+    .step-item:not(:last-child)::after {
+      content: ""; position: absolute; top: 21px; inset-inline-start: 50%;
+      width: 100%; height: 3px; background: #e5e7eb; z-index: -1;
+    }
+    .step-item.done:not(:last-child)::after { background: var(--price-red); }
+    .step-circle {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #eceef2; color: #111827; font-size: 16px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .step-item.done .step-circle,
+    .step-item.active .step-circle {
+      background: var(--price-red); color: #fff;
+      box-shadow: 0 6px 14px rgba(225, 43, 73, 0.28);
+    }
+    .step-item.active .step-circle { transform: scale(1.06); }
+    .step-label {
+      margin-top: 6px; font-size: 12px; font-weight: 800; color: var(--price-red);
+      text-align: center; min-height: 16px;
+    }
+
     .wrap { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
     .page { display: none; }
     .page.active { display: block; }
@@ -426,6 +462,10 @@
   </div>
 
   <div class="strip" id="topStrip"></div>
+
+  <div class="stepper-wrap" id="stepperWrap">
+    <div class="stepper" id="stepperBar"></div>
+  </div>
 
   <section class="page active" id="page-fleet">
     <div class="wrap">
@@ -797,17 +837,16 @@
     const EXTRA_RATES = { wifi: 50, driver: 60, seat: 40 };
 
     const PRICING_RULES = {
-      // 0 = الأحد ... 6 = السبت
       dayFactors: { 0: 1.05, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.1, 6: 1.1 },
       seasonFactor(month) {
-        if (month >= 6 && month <= 8) return 1.3;   // الصيف
-        if (month === 12 || month <= 2) return 0.9; // الشتاء
+        if (month >= 6 && month <= 8) return 1.3;
+        if (month === 12 || month <= 2) return 0.9;
         return 1.0;
       },
       durationFactor(days) {
-        if (days >= 30) return 0.80; // -20% لـ 30 يوم+
-        if (days >= 14) return 0.88; // -12% لـ 14 يوم+
-        if (days >= 7)  return 0.95; // -5% لـ 7 أيام+
+        if (days >= 30) return 0.80;
+        if (days >= 14) return 0.88;
+        if (days >= 7)  return 0.95;
         return 1.0;
       },
       holidays: [
@@ -817,6 +856,14 @@
       minFactor: 0.8,
       maxFactor: 1.75
     };
+
+    const STEPS_META = [
+      { id: "booking",   num: "1", key: "step_dates" },
+      { id: "insurance", num: "2", key: "step_insurance" },
+      { id: "extras",    num: "3", key: "step_addition" },
+      { id: "info",      num: "4", key: "step_driver" },
+      { id: "review",    num: "5", key: "step_review" }
+    ];
 
     const FLEET = [
       { id:"clio6", cat:"Economy", name:"Renault Clio 6", img:"clio-6.png", fuel:"Petrol", gear:"Automatic", doors:"5", seats:"5", bags:"2+1", ac:true, price:270 },
@@ -842,6 +889,7 @@
     const DICT = {
       en: {
         dir:"ltr", tagline:"Drive more Pay less", choose_vehicle:"Choose a vehicle", fleet:"Fleet", booking:"Booking", admin:"Admin",
+        step_dates:"Dates", step_insurance:"Insurance", step_addition:"Addition", step_driver:"Driver", step_review:"Review",
         book_now:"Book Now", back:"← Back", send_btn:"Send", from_lbl:"From", per_day:"/ per day", currency:"MAD",
         similar_car:"or similar vehicle...", fuel_petrol:"Petrol", fuel_diesel:"Diesel", gear_manual:"Manual", gear_auto:"Automatic",
         doors_lbl:"door(s)", seats_lbl:"people", bags_lbl:"bag(s)", ac_lbl:"A/C",
@@ -900,6 +948,7 @@
       },
       fr: {
         dir:"ltr", tagline:"Roulez plus, payez moins", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin",
+        step_dates:"Dates", step_insurance:"Assurance", step_addition:"Options", step_driver:"Conducteur", step_review:"Récapitulatif",
         book_now:"Réserver", back:"← Retour", send_btn:"Envoyer", from_lbl:"À partir de", per_day:"/ par jour", currency:"MAD",
         similar_car:"ou véhicule similaire...", fuel_petrol:"Essence", fuel_diesel:"Diesel", gear_manual:"Manuelle", gear_auto:"Automatique",
         doors_lbl:"porte(s)", seats_lbl:"personnes", bags_lbl:"bagage(s)", ac_lbl:"Clim",
@@ -958,6 +1007,7 @@
       },
       ar: {
         dir:"rtl", tagline:"قد أكثر وادفع أقل", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة",
+        step_dates:"التواريخ", step_insurance:"التأمين", step_addition:"الإضافات", step_driver:"السائق", step_review:"المراجعة",
         book_now:"احجز الآن", back:"← رجوع", send_btn:"إرسال", from_lbl:"ابتداءً من", per_day:"/ لليوم", currency:"درهم",
         similar_car:"أو سيارة مشابهة...", fuel_petrol:"بنزين", fuel_diesel:"ديزل", gear_manual:"يدوي", gear_auto:"أوتوماتيك",
         doors_lbl:"أبواب", seats_lbl:"أشخاص", bags_lbl:"حقائب", ac_lbl:"تكييف",
@@ -1016,6 +1066,7 @@
       },
       es: {
         dir:"ltr", tagline:"Conduce más, paga menos", choose_vehicle:"Elige un vehículo", fleet:"Flota", booking:"Reserva", admin:"Admin",
+        step_dates:"Fechas", step_insurance:"Seguro", step_addition:"Extras", step_driver:"Conductor", step_review:"Resumen",
         book_now:"Reservar", back:"← Volver", send_btn:"Enviar", from_lbl:"Desde", per_day:"/ por día", currency:"MAD",
         similar_car:"o vehículo similar...", fuel_petrol:"Gasolina", fuel_diesel:"Diésel", gear_manual:"Manual", gear_auto:"Automático",
         doors_lbl:"puerta(s)", seats_lbl:"personas", bags_lbl:"maleta(s)", ac_lbl:"A/A",
@@ -1074,6 +1125,7 @@
       },
       zh: {
         dir:"ltr", tagline:"畅行更省心", choose_vehicle:"选择车辆", fleet:"车队", booking:"预订", admin:"管理",
+        step_dates:"日期", step_insurance:"保险", step_addition:"附加", step_driver:"驾驶", step_review:"核对",
         book_now:"立即预订", back:"← 返回", send_btn:"发送", from_lbl:"起价", per_day:"/ 天", currency:"MAD",
         similar_car:"或同级车型...", fuel_petrol:"汽油", fuel_diesel:"柴油", gear_manual:"手动挡", gear_auto:"自动挡",
         doors_lbl:"门", seats_lbl:"座", bags_lbl:"行李", ac_lbl:"空调",
@@ -1142,6 +1194,20 @@
     function trGear(g) { return g === "Automatic" ? DICT[lang].gear_auto : DICT[lang].gear_manual; }
     function trInsName(type) { return type === "premium" ? DICT[lang].premium_ins : DICT[lang].basic_ins; }
 
+    function renderStepper(page) {
+      const wrap = document.getElementById("stepperWrap");
+      const bar  = document.getElementById("stepperBar");
+      const idx  = STEPS_META.findIndex(s => s.id === page);
+      if (idx === -1) { wrap.classList.remove("open"); return; }
+      wrap.classList.add("open");
+      bar.innerHTML = STEPS_META.map((s, i) => {
+        const cls = i < idx ? "done" : (i === idx ? "active" : "");
+        const content = i < idx ? "✔" : s.num;
+        const label = (i === idx && DICT[lang][s.key]) ? DICT[lang][s.key] : "";
+        return `<div class="step-item ${cls}" onclick="goPage('${s.id}')"><div class="step-circle">${content}</div><div class="step-label">${label}</div></div>`;
+      }).join("");
+    }
+
     function getDayRate(carPrice, isoDate) {
       const d = new Date(isoDate + "T00:00:00");
       if (Number.isNaN(d.getTime())) return { rate: carPrice, tag: "Base" };
@@ -1198,6 +1264,7 @@
       renderTermsPage();
       if (currentPage === "booking") openBooking(selectedCar.id, true);
       updateTotal(); renderInsurance(); renderExtras(); updateStickyBar(); renderAdmin();
+      renderStepper(currentPage);
       if (currentPage === "review") renderReview();
     }
     function toggleDrawer(o) { document.getElementById("drawer").classList.toggle("open", o); }
@@ -1208,6 +1275,7 @@
       document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === "page-" + p));
       document.getElementById("topStrip").style.display = (p === "booking") ? "none" : "block";
       document.getElementById("stickyRes").classList.toggle("open", p === "insurance" || p === "extras" || p === "info");
+      renderStepper(p);
       updateStickyBar(); renderAdmin(); window.scrollTo(0, 0);
     }
     function selectLocAndBook(loc) { openBooking("clio6"); document.getElementById("pickupLoc").value = loc; }
