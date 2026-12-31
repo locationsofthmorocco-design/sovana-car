@@ -332,6 +332,7 @@
       margin: 14px 0 0; padding: 12px 14px; border-inline-start: 4px solid var(--red);
       background: #fef2f2; border-radius: 10px; font-weight: 700; color: #111827;
     }
+    #termsContainer { line-height: 1.75; }
     #termsContainer h3 { margin: 20px 0 8px; font-size: 19px; color: #111827; }
     #termsContainer h4 { margin: 14px 0 6px; font-size: 16px; color: var(--navy); }
     #termsContainer ul { margin: 6px 0 14px; padding-inline-start: 20px; }
@@ -1156,9 +1157,9 @@
       document.getElementById("bkSpecs").innerHTML = `
         <div class="spec"><i style="color:#facc15;">⛽</i><span>${trFuel(selectedCar.fuel)}</span></div>
         <div class="spec"><i style="color:#facc15;">⚙</i><span>${trGear(selectedCar.gear)}</span></div>
-        <div class="spec"><i style="color:#facc15;">🚪</i><span>${selectedCar.doors}${DICT[lang].doors_lbl}</span></div>
-        <div class="spec"><i style="color:#facc15;">👥</i><span>${selectedCar.seats}${DICT[lang].seats_lbl}</span></div>
-        <div class="spec"><i style="color:#facc15;">🧳</i><span>${selectedCar.bags}${DICT[lang].bags_lbl}</span></div>
+        <div class="spec"><i style="color:#facc15;">🚪</i><span>${selectedCar.doors} ${DICT[lang].doors_lbl}</span></div>
+        <div class="spec"><i style="color:#facc15;">👥</i><span>${selectedCar.seats} ${DICT[lang].seats_lbl}</span></div>
+        <div class="spec"><i style="color:#facc15;">🧳</i><span>${selectedCar.bags} ${DICT[lang].bags_lbl}</span></div>
         <div class="spec"><i style="color:#facc15;">❄</i><span>${DICT[lang].ac_lbl}</span></div>
       `;
       if (!keepDates) {
@@ -1238,7 +1239,7 @@
     }
     function showResSummary() {
       const { days, base, ins, ext, total } = getGrandTotal();
-      alert(`${selectedCar.name} (${days}d)\nBase:${base} MAD\n${trInsName(selectedIns)}: +${ins} MAD\nExtras: +${ext} MAD\nTotal:${total} MAD`);
+      alert(`${selectedCar.name} (${days}d)\nBase: ${base} MAD\n${trInsName(selectedIns)}: +${ins} MAD\nExtras: +${ext} MAD\nTotal: ${total} MAD`);
     }
     function onStickyContinue() {
       if (currentPage === "insurance") { renderExtras(); goPage("extras"); }
@@ -1271,8 +1272,8 @@
         <div class="rev-card"><div class="rev-head">${DICT[lang].rev_order}</div><div class="rev-body">
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_vehicle}</span><span class="rev-val">${selectedCar.name}</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_duration}</span><span class="rev-val">${days}d</span></div>
-          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_pickup}</span><span class="rev-val">${pickup} (${pDate}${pTime})</span></div>
-          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_return}</span><span class="rev-val">${dropoff} (${rDate}${rTime})</span></div>
+          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_pickup}</span><span class="rev-val">${pickup} (${pDate} ${pTime})</span></div>
+          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_return}</span><span class="rev-val">${dropoff} (${rDate} ${rTime})</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_amount}</span><span class="rev-val" style="color:var(--price-red);">${total.toLocaleString()} MAD</span></div>
         </div></div>
         <div class="rev-card"><div class="rev-head">${DICT[lang].rev_ins_extras}</div><div class="rev-body">
@@ -1280,7 +1281,7 @@
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_extras}</span><span class="rev-val">${getExtrasSummaryText()}</span></div>
         </div></div>
         <div class="rev-card"><div class="rev-head">${DICT[lang].rev_customer}</div><div class="rev-body">
-          <div class="rev-row"><span class="rev-lbl">${DICT[lang].lbl_first_name}</span><span class="rev-val">${fn}${ln}</span></div>
+          <div class="rev-row"><span class="rev-lbl">${DICT[lang].lbl_first_name}</span><span class="rev-val">${fn} ${ln}</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].lbl_email}</span><span class="rev-val">${em}</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].lbl_phone}</span><span class="rev-val">${ph}</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].lbl_license}</span><span class="rev-val">${lic}</span></div>
@@ -1298,11 +1299,11 @@
       const ph = document.getElementById("infoPhone").value.trim(), em = document.getElementById("infoEmail").value.trim();
       const lic = document.getElementById("infoLicense").value.trim(), idDoc = document.getElementById("infoIdDoc").value.trim();
       const ref = "SC-" + Date.now().toString().slice(-6);
-      bookings.unshift({ ref, car: selectedCar.name, pickup, dropoff, pDate, rDate, days, total, ins: trInsName(selectedIns), extras: getExtrasSummaryText(), driver: `${fn}${ln}`, phone: ph });
+      bookings.unshift({ ref, car: selectedCar.name, pickup, dropoff, pDate, rDate, days, total, ins: trInsName(selectedIns), extras: getExtrasSummaryText(), driver: `${fn} ${ln}`, phone: ph });
       localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
-      const msg = `Sovana Car Booking (${ref})\nVehicle:${selectedCar.name}\nPickup: ${pickup} (${pDate} ${pTime})\nReturn:${dropoff} (${rDate}${rTime})\nDuration: ${days}d\nInsurance:${trInsName(selectedIns)}\nExtras: ${getExtrasSummaryText()}\nTotal:${total} MAD\nDriver: ${fn}${ln} | ${ph} \vert{}${em}\nLicense: ${lic} \vert{} ID:${idDoc}`;
+      const msg = `Sovana Car Booking (${ref})\nVehicle: ${selectedCar.name}\nPickup: ${pickup} (${pDate} ${pTime})\nReturn: ${dropoff} (${rDate} ${rTime})\nDuration: ${days}d\nInsurance: ${trInsName(selectedIns)}\nExtras: ${getExtrasSummaryText()}\nTotal: ${total} MAD\nDriver: ${fn} ${ln} | ${ph} | ${em}\nLicense: ${lic} | ID: ${idDoc}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-      document.getElementById("confirmBox").innerHTML = `<h2 style="margin-top:0;color:var(--green);">✔ ${ref}</h2><p><strong>${selectedCar.name}</strong> —${total.toLocaleString()} MAD</p><button class="book-btn" onclick="goPage('fleet')">${DICT[lang].fleet}</button>`;
+      document.getElementById("confirmBox").innerHTML = `<h2 style="margin-top:0;color:var(--green);">✔ ${ref}</h2><p><strong>${selectedCar.name}</strong> — ${total.toLocaleString()} MAD</p><button class="book-btn" onclick="goPage('fleet')">${DICT[lang].fleet}</button>`;
       goPage("confirmation");
     }
 
@@ -1323,13 +1324,13 @@
           <div class="specs-grid">
             <div class="spec"><i>⛽</i><span>${trFuel(c.fuel)}</span></div>
             <div class="spec"><i>⚙</i><span>${trGear(c.gear)}</span></div>
-            <div class="spec"><i>🚪</i><span>${c.doors}${DICT[lang].doors_lbl}</span></div>
-            <div class="spec"><i>👥</i><span>${c.seats}${DICT[lang].seats_lbl}</span></div>
-            <div class="spec"><i>🧳</i><span>${c.bags}${DICT[lang].bags_lbl}</span></div>
+            <div class="spec"><i>🚪</i><span>${c.doors} ${DICT[lang].doors_lbl}</span></div>
+            <div class="spec"><i>👥</i><span>${c.seats} ${DICT[lang].seats_lbl}</span></div>
+            <div class="spec"><i>🧳</i><span>${c.bags} ${DICT[lang].bags_lbl}</span></div>
             <div class="spec"><i>❄</i><span>${DICT[lang].ac_lbl}</span></div>
           </div>
           <div class="card-foot">
-            <div class="price-box"><span class="price-from">${DICT[lang].from_lbl}</span><div class="price-line"><span class="price-val">${c.price}</span><span class="price-unit">${DICT[lang].currency}${DICT[lang].per_day}</span></div></div>
+            <div class="price-box"><span class="price-from">${DICT[lang].from_lbl}</span><div class="price-line"><span class="price-val">${c.price}</span><span class="price-unit">${DICT[lang].currency} ${DICT[lang].per_day}</span></div></div>
             <button type="button" class="book-btn" onclick="openBooking('${c.id}')">${DICT[lang].book_now}</button>
           </div>
         </article>
@@ -1399,13 +1400,70 @@
         </ul>
         <h3>المادة 3 – السيارة</h3>
         <h4>3.1 حالة السيارة</h4>
-        <p>تُرفق بالمركبة وثيقة تصف حالتها، وتوافقون على كتابة أي ملاحظة قبل مغادرة المحطة إذا ظهرت أضرار غير مذكورة. في حال عدم القيام بذلك، تُعتبر السيارة مستلمة متوافقة مع الوصف. يجب إعادة السيارة بالحالة التي استلمتموها بها، وسيتم تحميل المستأجر تكلفة أي إعادة تهيئة زائدة.</p>
+        <p>تُرفق بالمركبة وثيقة تصف حالتها، وتوافقون على كتابة أي ملاحظة قبل مغادرة المحطة إذا ظهرت أضرار غير مذكورة. في حال عدم القيام بذلك، تُعتبر السيارة مستلمة متوافقة مع الوصف. لا تختلف قراءة عداد الكيلومترات عن القراءة الظاهرة عند المغادرة. يجب إعادة السيارة بالحالة التي استلمتموها بها، وسيتم تحميل المستأجر تكلفة أي إعادة تهيئة زائدة.</p>
         <h4>3.2 استخدام السيارة</h4>
         <ul>
           <li>لا يجوز قيادة السيارة خارج المغرب (عبور الحدود) بدون إذن كتابي من <strong>Sovana Car</strong>.</li>
-          <li>أنتم مسؤولون عن المخالفات المرتكبة خلال الإيجار، ونخطركم بأننا قد نبلّغ السلطات المختصة عند الطلب.</li>
-          <li>يُمنع منعاً باتاً القيادة تحت تأثير الكحول أو المخدرات أو أي مادة تضر بالقدرة على القيادة.</li>
-          <li>يُمنع: إعادة الإيجار من الباطن، النقل مقابل أجر، تجاوز عدد الركاب المسموح به، المشاركة في راليات أو سباقات، إعطاء دروس قيادة، سحب سيارة أخرى، السير خارج الطرق المعبدة، أو ارتكاب مخالفة وطنية أو دولية.</li>
+          <li>وفقاً لمبدأ العقوبات الشخصية، أنتم مسؤولون عن المخالفات المرتكبة خلال الإيجار، ونخطركم بأننا قد نبلّغ السلطات المختصة عند الطلب.</li>
+          <li>تلتزمون باستخدام السيارة بحذر ومعقولية، ويُمنع منعاً باتاً القيادة تحت تأثير الكحول أو المخدرات أو أي مادة تضر بالقدرة على القيادة، كما هو منصوص عليه في القانون، ويُمنع استخدامها لغير الغرض المخصص لكراء الركاب بشكل أساسي (نقل الأشخاص مجاناً).</li>
+          <li>يُمنع: إعادة الإيجار من الباطن، النقل مقابل أجر أو مكافأة، تجاوز عدد الركاب المذكور في شهادة تسجيل السيارة، المشاركة في راليات أو سباقات، إعطاء دروس قيادة، دفع أو سحب سيارة أخرى، السير على طريق غير صالح، أو ارتكاب مخالفة وطنية أو دولية.</li>
         </ul>
         <h4>3.3 الصيانة والمشاكل الميكانيكية</h4>
-        <p>خلال الإيجار وبحسب الكيلومترات المقطوعة،
+        <p>خلال الإيجار وبحسب الكيلومترات المقطوعة، سيُطلب منكم إجراء فحص عادي (مستوى الزيت كل 1000 كم، ضغط الإطارات، إلخ)، ويجب إبلاغنا فوراً بأي إشارة تحذير على لوحة القيادة. لا تلتزم <strong>Sovana Car</strong> بتوفير سيارة من نموذج محدد أو لون معين، وتحتفظ بحق التبديل إذا لزم الأمر لضمان نفس الفئة أو فئة أعلى.</p>
+        <h3>المادة 4 – مدة الإقامة</h3>
+        <h4>4.1 تعريف الحساب</h4>
+        <p>ينعقد المستأجر بإعادة السيارة إلى الشركة في التاريخ المحدد بعقد الإيجار، تحت طائلة الإجراءات المدنية والجنائية. تُحدَّد هذه الإيجارات بالفترات غير القابلة للتقسيم لمدة 24 ساعة. إذا أردتم تمديد المدة، يجب إبلاغ مكتب <strong>Sovana Car</strong> هاتفياً لدفع فترة الإيجار الممتدة.</p>
+        <h4>4.2 نهاية الإيجار</h4>
+        <p>ينتهي الإيجار عند إعادة السيارة ومفاتيحها ووثائقها إلى مكتب الشركة أو وكيل <strong>Sovana Car</strong>. في حال إعادة السيارة بدون نظافتها، سيتم فرض تكلفة تنظيف. فقدان أو إتلاف جهاز السيارة والوثائق والمفاتيح يُحمّل المستأجر مسؤوليتها.</p>
+        <h3>المادة 5 – الدفع</h3>
+        <h4>5.1 السعر</h4>
+        <p>التكلفة المقدّرة للإيجار والخدمات مدفوعة مسبقاً، وتشمل رسوم الإيجار والخيارات المختارة والتأمين التكميلي.</p>
+        <h4>5.2 الأسعار المعمول بها</h4>
+        <p>البنزين غير مشمول في سعر الإيجار الأساسي، ويجب إرجاع السيارة بنفس مستوى الوقود (الوقود الناقص يُحسب بسعر 10 دراهم/لتر + 200 درهم رسوم خدمة التزود بالوقود).</p>
+        <ul>
+          <li>أعطال التزود بالوقود غير المناسب: حد أدنى 2500 درهم من الضمان.</li>
+          <li>غسيل السيارات القذرة جداً (داخلي أو خارجي): 600 درهم (شاملة ضريبة القيمة المضافة).</li>
+          <li>مقعد أمان الطفل الإضافي: 60 درهم يومياً (حد أقصى 500 درهم)، والمقعد المدمر: 1200 درهم، وتنظيف مقعد قذر جداً: 120 درهم.</li>
+          <li>الإطار المدمر/المتضرر: 2500 درهم لكل قطعة.</li>
+          <li>فقدان المفتاح أو الوثائق: 1500 درهم لكل قطعة، ولوحة التسجيل المفقودة: 250 درهم.</li>
+          <li>الإرجاع غير المصرح به خارج الحدود المغربية: عقوبة One Way دولية بمبلغ 30000 درهم.</li>
+        </ul>
+        <h4>5.3 الضمان</h4>
+        <p>عند استلام السيارة، ستقوم <strong>Sovana Car</strong> بحجز مبلغ ضمان يُسترد كاملاً في نهاية الإيجار شريطة عدم وجود أضرار أو رسوم أخرى (قد يستغرق الاسترداد حتى 14 يوماً حسب البنك):</p>
+        <ul>
+          <li><strong>15000 درهم:</strong> Hyundai i10, Dacia Logan, Dacia Sandero</li>
+          <li><strong>16000 درهم:</strong> Dacia Logan Diesel, Hyundai i20</li>
+          <li><strong>17000 درهم:</strong> Dacia Stepway, Hyundai i10</li>
+          <li><strong>18000 درهم:</strong> Renault Clio 4, Hyundai Accent</li>
+          <li><strong>22000 درهم:</strong> Hyundai Elantra</li>
+          <li><strong>25000 درهم:</strong> Hyundai Creta, Dacia Duster</li>
+          <li><strong>30000 درهم:</strong> Hyundai Tucson, Mercedes Vito</li>
+          <li><strong>35000 درهم:</strong> Hyundai Santa Fe</li>
+          <li><strong>40000 درهم:</strong> Jeep Grand Cherokee, Range Rover Evoque</li>
+          <li><strong>45000 درهم:</strong> VW Touareg</li>
+          <li><strong>80000 درهم:</strong> Range Rover Sport, Range Rover Vogue, Maserati Levante</li>
+        </ul>
+        <h4>5.4 الإرجاع المبكر / أيام الإيجار غير المستخدمة</h4>
+        <p>لا تُسترد أيام الإيجار غير المستخدمة في حال الإرجاع المبكر أو عدم الحضور.</p>
+        <h4>5.5 المنتج غير قابل للاسترداد</h4>
+        <p>في حال عدم الإلغاء قبل الاستلام، أو عدم الحضور، أو عدم تقديم الوثائق المطلوبة أو بطاقة صالحة باسم السائق الرئيسي، لا تُسترد المبالغ المدفوعة.</p>
+        <h4>5.6 سياسة الإلغاء</h4>
+        <ul>
+          <li>أي إلغاء بإشعار أقل من 48 ساعة سيُفرض عنه رسوم 800 درهم.</li>
+          <li>لا استردادات إذا تم الإلغاء بعد وقت وتاريخ الاستلام المحجوز.</li>
+        </ul>
+        <h3>المادة 6 – شروط التأمين والمساعدة</h3>
+        <h4>6.1 تأمين المسؤولية</h4>
+        <p>جميع سياراتنا مغطاة بتأمين مسؤولية قانونية تجاه الغير وفقاً للقوانين واللوائح السائدة في المغرب، كما هو وارد في عقد مساعدة فنية مع <strong>Sovana Car</strong> والشركاء التعاقديين.</p>
+      `;
+    }
+    function renderAdmin() {
+      const box = document.getElementById("adminList");
+      if (!bookings.length) { box.innerHTML = "<p style='color:var(--muted);'>No bookings yet.</p>"; return; }
+      box.innerHTML = bookings.map(b => `<div style="border-bottom:1px solid var(--border);padding:10px 0;"><strong>${b.ref}</strong> — ${b.car} (${b.days}d, ${b.total} MAD)<br><small>${b.pickup} → ${b.dropoff} | ${b.driver} (${b.phone})</small></div>`).join("");
+    }
+
+    try { initFlags(); setLang("en"); } catch (e) { console.error(e); }
+  </script>
+</body>
+</html>
