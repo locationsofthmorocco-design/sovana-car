@@ -332,11 +332,11 @@
       margin: 14px 0 0; padding: 12px 14px; border-inline-start: 4px solid var(--red);
       background: #fef2f2; border-radius: 10px; font-weight: 700; color: #111827;
     }
-    #termsContainer { line-height: 1.75; }
-    #termsContainer h3 { margin: 20px 0 8px; font-size: 19px; color: #111827; }
+    #termsContainer, #locDetailContainer { line-height: 1.75; }
+    #termsContainer h3, #locDetailContainer h3 { margin: 20px 0 8px; font-size: 19px; color: #111827; }
     #termsContainer h4 { margin: 14px 0 6px; font-size: 16px; color: var(--navy); }
-    #termsContainer ul { margin: 6px 0 14px; padding-inline-start: 20px; }
-    #termsContainer li { margin-bottom: 6px; color: #374151; }
+    #termsContainer ul, #locDetailContainer ul, #locDetailContainer ol { margin: 6px 0 14px; padding-inline-start: 20px; }
+    #termsContainer li, #locDetailContainer li { margin-bottom: 6px; color: #374151; }
 
     footer {
       background: var(--footer); color: #e5e7eb;
@@ -657,6 +657,13 @@
     </div>
   </section>
 
+  <section class="page" id="page-location-detail">
+    <div class="wrap">
+      <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('locations')" data-t="back"></button>
+      <div class="card" id="locDetailContainer"></div>
+    </div>
+  </section>
+
   <section class="page" id="page-about">
     <div class="wrap">
       <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button>
@@ -729,11 +736,11 @@
         <div>
           <div class="ft-col-title" data-t="ft_dest"></div>
           <ul class="ft-links">
-            <li><button type="button" onclick="selectLocAndBook('Casablanca Airport (CMN)')" data-t="loc_cmn"></button></li>
-            <li><button type="button" onclick="selectLocAndBook('Marrakech Airport (RAK)')" data-t="loc_rak"></button></li>
-            <li><button type="button" onclick="selectLocAndBook('Rabat Airport (RBA)')" data-t="loc_rba"></button></li>
-            <li><button type="button" onclick="selectLocAndBook('Casablanca City Center')" data-t="loc_casa_city"></button></li>
-            <li><button type="button" onclick="selectLocAndBook('Nouaceur')" data-t="loc_nouaceur"></button></li>
+            <li><button type="button" onclick="openLocationDetail('Casablanca Airport (CMN)')" data-t="loc_cmn"></button></li>
+            <li><button type="button" onclick="openLocationDetail('Marrakech Airport (RAK)')" data-t="loc_rak"></button></li>
+            <li><button type="button" onclick="openLocationDetail('Rabat Airport (RBA)')" data-t="loc_rba"></button></li>
+            <li><button type="button" onclick="openLocationDetail('Tangier Airport (TNG)')" data-t="loc_tng"></button></li>
+            <li><button type="button" onclick="openLocationDetail('Agadir Airport (AGA)')" data-t="loc_aga"></button></li>
           </ul>
         </div>
       </div>
@@ -857,12 +864,12 @@
         about_body:"Sovana Car is a Moroccan car rental brand built around transparent MAD pricing, clean vehicles, and 24/7 assistance across Casablanca, CMN Airport, Rabat, Marrakech, Tangier, and Agadir.",
         about_quote:"“Drive more, Pay less — reliable mobility with instant WhatsApp confirmation.”",
         locations_list:[
-          { type:"✈", name:"Casablanca Mohammed V Airport (CMN)", desc:"Terminal pickup with Sovana Car, flexible cancellation, no hidden fees, and 24/7 support." },
+          { type:"✈", name:"Casablanca Mohammed V Airport (CMN)", desc:"Office near the airport (Nouaceur) with fast handover, flexible cancellation, and 24/7 support." },
           { type:"⌖", name:"Casablanca City Center", desc:"Downtown Casablanca delivery with transparent rates and 24/7 support." },
-          { type:"✈", name:"Marrakech Menara Airport (RAK)", desc:"Fast pickup near the city center and medina with 24/7 support." },
-          { type:"✈", name:"Rabat-Salé Airport (RBA)", desc:"Convenient arrival handover with clear pricing and 24/7 support." },
-          { type:"✈", name:"Tangier Ibn Battouta Airport (TNG)", desc:"Modern fleet and direct handover with 24/7 support." },
-          { type:"✈", name:"Agadir Al Massira Airport (AGA)", desc:"Easy rental at Agadir airport with no hidden fees and 24/7 support." }
+          { type:"✈", name:"Marrakech Menara Airport (RAK)", desc:"Delivery by agreement at your chosen location (no airport desk) with 24/7 support." },
+          { type:"✈", name:"Rabat-Salé Airport (RBA)", desc:"Delivery by agreement at the airport or city (no airport desk) with 24/7 support." },
+          { type:"✈", name:"Tangier Ibn Battouta Airport (TNG)", desc:"Delivery by agreement at the airport or city (no airport desk) with 24/7 support." },
+          { type:"✈", name:"Agadir Al Massira Airport (AGA)", desc:"Delivery by agreement at the airport or city (no airport desk) with 24/7 support." }
         ],
         faq_list:[
           { q:"What documents do I need to rent a car?", a:"A valid driver's license held for at least 1 year, passport or ID card, and a payment card in the main driver's name." },
@@ -915,12 +922,12 @@
         about_body:"Sovana Car propose la location de voitures à Casablanca, CMN, Rabat, Marrakech, Tanger et Agadir avec tarifs transparents en MAD et assistance 24/7.",
         about_quote:"« Drive more, Pay less — mobilité fiable avec confirmation WhatsApp. »",
         locations_list:[
-          { type:"✈", name:"Aéroport Mohammed V (CMN)", desc:"Prise en charge au terminal avec Sovana Car, annulation flexible et support 24/7." },
+          { type:"✈", name:"Aéroport Mohammed V (CMN)", desc:"Bureau près de l'aéroport (Nouaceur), remise rapide et support 24/7." },
           { type:"⌖", name:"Casablanca Centre-Ville", desc:"Livraison en centre-ville de Casablanca sans frais cachés." },
-          { type:"✈", name:"Aéroport Marrakech Ménara (RAK)", desc:"Récupération rapide près du centre et de la médina." },
-          { type:"✈", name:"Aéroport Rabat-Salé (RBA)", desc:"Service pratique à l'arrivée à Rabat avec support 24/7." },
-          { type:"✈", name:"Aéroport Tanger Ibn Battouta (TNG)", desc:"Véhicules récents et remise directe avec support 24/7." },
-          { type:"✈", name:"Aéroport Agadir Al Massira (AGA)", desc:"Location simple à Agadir avec tarifs clairs." }
+          { type:"✈", name:"Aéroport Marrakech Ménara (RAK)", desc:"Livraison selon votre lieu (sans bureau à l'aéroport), support 24/7." },
+          { type:"✈", name:"Aéroport Rabat-Salé (RBA)", desc:"Livraison selon accord (aéroport ou ville), sans bureau à l'aéroport." },
+          { type:"✈", name:"Aéroport Tanger Ibn Battouta (TNG)", desc:"Livraison selon accord (aéroport ou ville), sans bureau à l'aéroport." },
+          { type:"✈", name:"Aéroport Agadir Al Massira (AGA)", desc:"Livraison selon accord (aéroport ou ville), sans bureau à l'aéroport." }
         ],
         faq_list:[
           { q:"Quels documents faut-il pour louer ?", a:"Permis valide depuis au moins 1 an, passeport ou CIN, et carte au nom du conducteur principal." },
@@ -973,12 +980,12 @@
         about_body:"سوفانا كارز خدمة لكراء السيارات في الدار البيضاء ومطار محمد الخامس والرباط ومراكش وطنجة وأكادير بأسعار واضحة ودعم متواصل 24/7.",
         about_quote:"«Drive more, Pay less — تجربة كراء موثوقة وتأكيد سريع عبر واتساب.»",
         locations_list:[
-          { type:"✈", name:"مطار الدار البيضاء محمد الخامس (CMN)", desc:"استلام مباشر مع سوفانا كارز، إلغاء مرن، بدون رسوم خفية ودعم 24/7." },
+          { type:"✈", name:"مطار الدار البيضاء محمد الخامس (CMN)", desc:"مكتبنا بالقرب من المطار (النواصر)، استقبال وتسليم سريع ودعم 24/7." },
           { type:"⌖", name:"مدينة الدار البيضاء", desc:"تسليم في وسط الدار البيضاء بدون رسوم إضافية ودعم متواصل." },
-          { type:"✈", name:"مطار مراكش المنارة (RAK)", desc:"استلام سريع بالقرب من المدينة والمدينة القديمة ودعم 24/7." },
-          { type:"✈", name:"مطار الرباط سلا الدولي (RBA)", desc:"خدمة مريحة عند الوصول إلى الرباط ودعم 24/7." },
-          { type:"✈", name:"مطار طنجة ابن بطوطة الدولي (TNG)", desc:"سيارات حديثة واستلام مباشر مع دعم 24/7." },
-          { type:"✈", name:"مطار أكادير المسيرة الدولي (AGA)", desc:"استلام في مطار أكادير بأسعار واضحة ودعم 24/7." }
+          { type:"✈", name:"مطار مراكش المنارة (RAK)", desc:"بدون مكتب داخل المطار — التسليم حسب المكان الذي يريده الزبون." },
+          { type:"✈", name:"مطار الرباط سلا الدولي (RBA)", desc:"بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة." },
+          { type:"✈", name:"مطار طنجة ابن بطوطة الدولي (TNG)", desc:"بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة." },
+          { type:"✈", name:"مطار أكادير المسيرة الدولي (AGA)", desc:"بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة." }
         ],
         faq_list:[
           { q:"ما الوثائق المطلوبة لكراء سيارة؟", a:"رخصة سياقة سارية منذ سنة على الأقل، جواز سفر أو بطاقة وطنية، وبطاقة باسم السائق الرئيسي." },
@@ -1031,12 +1038,12 @@
         about_body:"Sovana Car ofrece alquiler de coches en Casablanca, CMN, Rabat, Marrakech, Tánger y Agadir con soporte 24/7.",
         about_quote:"“Drive more, Pay less — reserva rápida por WhatsApp.”",
         locations_list:[
-          { type:"✈", name:"Aeropuerto Mohammed V (CMN)", desc:"Entrega en terminal con Sovana Car y soporte 24/7." },
+          { type:"✈", name:"Aeropuerto Mohammed V (CMN)", desc:"Oficina cerca del aeropuerto (Nouaceur) y soporte 24/7." },
           { type:"⌖", name:"Casablanca Centro", desc:"Entrega en el centro sin cargos ocultos." },
-          { type:"✈", name:"Aeropuerto Marrakech (RAK)", desc:"Recogida rápida cerca del centro." },
-          { type:"✈", name:"Aeropuerto Rabat-Salé (RBA)", desc:"Servicio cómodo a tu llegada." },
-          { type:"✈", name:"Aeropuerto Tánger (TNG)", desc:"Flota moderna y soporte 24/7." },
-          { type:"✈", name:"Aeropuerto Agadir (AGA)", desc:"Alquiler sencillo con tarifas claras." }
+          { type:"✈", name:"Aeropuerto Marrakech (RAK)", desc:"Entrega según lugar acordado (sin oficina en el aeropuerto)." },
+          { type:"✈", name:"Aeropuerto Rabat-Salé (RBA)", desc:"Entrega según acuerdo en aeropuerto o ciudad." },
+          { type:"✈", name:"Aeropuerto Tánger (TNG)", desc:"Entrega según acuerdo en aeropuerto o ciudad." },
+          { type:"✈", name:"Aeropuerto Agadir (AGA)", desc:"Entrega según acuerdo en aeropuerto o ciudad." }
         ],
         faq_list:[
           { q:"¿Qué documentos necesito?", a:"Permiso válido de al menos 1 año, pasaporte o DNI y tarjeta a nombre del conductor." },
@@ -1089,12 +1096,12 @@
         about_body:"Sovana Car 在卡萨布兰卡、CMN 机场、拉巴特、马拉喀什、丹吉尔和阿加迪尔提供 24/7 租车服务。",
         about_quote:"“Drive more, Pay less — 支持 WhatsApp 快速确认。”",
         locations_list:[
-          { type:"✈", name:"卡萨布兰卡穆罕默德五世机场 (CMN)", desc:"航站楼取车，支持 24/7 服务。" },
+          { type:"✈", name:"卡萨布兰卡穆罕默德五世机场 (CMN)", desc:"机场附近设有门店（努瓦瑟尔），24/7 服务。" },
           { type:"⌖", name:"卡萨布兰卡市中心", desc:"市中心送车，价格透明。" },
-          { type:"✈", name:"马拉喀什机场 (RAK)", desc:"靠近市中心与老城。" },
-          { type:"✈", name:"拉巴特机场 (RBA)", desc:"抵达即取，24/7 支持。" },
-          { type:"✈", name:"丹吉尔机场 (TNG)", desc:"车况新，24/7 支持。" },
-          { type:"✈", name:"阿加迪尔机场 (AGA)", desc:"无隐藏费用，24/7 支持。" }
+          { type:"✈", name:"马拉喀什机场 (RAK)", desc:"机场内无门店，按客户指定地点交车。" },
+          { type:"✈", name:"拉巴特机场 (RBA)", desc:"机场内无门店，按约定在机场或市区交车。" },
+          { type:"✈", name:"丹吉尔机场 (TNG)", desc:"机场内无门店，按约定在机场或市区交车。" },
+          { type:"✈", name:"阿加迪尔机场 (AGA)", desc:"机场内无门店，按约定在机场或市区交车。" }
         ],
         faq_list:[
           { q:"需要哪些证件？", a:"有效期满 1 年的驾照、护照或身份证，以及主驾驶人名下支付卡。" },
@@ -1343,10 +1350,238 @@
         <div class="loc-card">
           <div class="loc-head"><span class="loc-ico">${l.type}</span><h3 class="loc-title">${l.name}</h3></div>
           <p class="loc-desc">${l.desc}</p>
-          <button type="button" class="book-btn" onclick="selectLocAndBook('${l.name.replace(/'/g,"\\'")}')">${DICT[lang].book_now}</button>
+          <button type="button" class="book-btn" onclick="openLocationDetail('${l.name.replace(/'/g,"\\'")}')">${DICT[lang].book_now}</button>
         </div>
       `).join("");
     }
+
+    function openLocationDetail(name) {
+      const box = document.getElementById("locDetailContainer");
+      if (!box) return;
+
+      if (name.includes("الدار البيضاء") && (name.includes("مطار") || name.includes("محمد الخامس")) || name.includes("CMN")) {
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span style="background:var(--red);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:800;">Airport</span>
+            <span style="font-size:20px;">✈️</span>
+          </div>
+          <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار الدار البيضاء محمد الخامس</h2>
+          <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار الدار البيضاء محمد الخامس (CMN)</h3>
+          <p><strong>Sovana Car</strong> شركة مغربية لتأجير السيارات بأسطول خاص ومكتب قريب من <strong>مطار محمد الخامس الدولي (CMN)</strong>، البوابة الجوية الأولى للمملكة. استلم سيارتك بسهولة بعد الهبوط وابدأ رحلتك في المغرب دون وسطاء.</p>
+          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل صالة الوصول بالمطار؛ مكتبنا يوجد <strong>بالقرب من المطار (منطقة النواصر)</strong>. يستقبلك فريقنا عند بوابة الوصول أو يوجّهك مباشرة إلى نقطة الاستلام القريبة جداً من المطار، وخدمتنا متوفرة على مدار الساعة طوال أيام الأسبوع مهما كان وقت هبوط رحلتك.</p>
+          <h3>لماذا تختار Sovana Car في مطار الدار البيضاء؟</h3>
+          <ul>
+            <li><strong>نحن الشركة نفسها، ولسنا موقع مقارنة أسعار</strong> – نملك أسطولنا ومكتبنا القريب من المطار.</li>
+            <li><strong>استقبال وتسليم سريع قرب المطار</strong> – بدون تعقيد أو انتظار طويل.</li>
+            <li><strong>إلغاء مجاني وتأكيد فوري عند الحجز.</strong></li>
+            <li><strong>بدون رسوم خفية</strong> – نشرح لك الشروط قبل التوقيع.</li>
+            <li><strong>فريق محلي</strong> يتحدث العربية والفرنسية والإنجليزية والإسبانية.</li>
+            <li><strong>مساعدة على مدار الساعة</strong> طوال مدة الاستئجار.</li>
+          </ul>
+          <h3>أين تستلم سيارتك في مطار محمد الخامس؟</h3>
+          <p>يوجد مكتبنا <strong>بالقرب من مطار محمد الخامس الدولي (النواصر)</strong>، ويتم التنسيق معك عبر واتساب فور وصولك لاستلام السيارة عند أقرب نقطة متفق عليها. يبعد مطار محمد الخامس حوالي <strong>30 كيلومتراً</strong> عن وسط الدار البيضاء، أي ما بين 30 و45 دقيقة بالسيارة عبر الطريق السيار.</p>
+          <p>أرسل لنا رقم رحلتك عند الحجز إذا تأخرت الطائرة؛ نعدّل موعد التسليم دون رسوم إضافية.</p>
+          <h3>أسطولنا في الدار البيضاء</h3>
+          <ul>
+            <li><strong>سيارات اقتصادية</strong> – مناسبة للتنقل داخل المدينة وللمسافرين بمفردهم أو كثنائي.</li>
+            <li><strong>سيارات صغيرة</strong> – توازن بين المساحة وسهولة الركن.</li>
+            <li><strong>سيارات متوسطة</strong> – مريحة للمسافات الطويلة على الطريق السيار.</li>
+            <li><strong>سيارات دفع رباعي (SUV)</strong> – موصى بها لجبال الأطلس والطرق الجبلية.</li>
+            <li><strong>سيارات فاخرة</strong> – لرحلات العمل والمناسبات الخاصة.</li>
+          </ul>
+          <h3>كيف تحجز؟</h3>
+          <ol>
+            <li>اختر مطار الدار البيضاء محمد الخامس (CMN) كمكان للاستلام.</li>
+            <li>حدد التواريخ والأوقات وفئة السيارة.</li>
+            <li>أضف رقم رحلتك ليتمكن فريقنا من متابعة وصولك.</li>
+            <li>تصلك رسالة تأكيد فورية عبر واتساب أو البريد الإلكتروني.</li>
+            <li>يلتقيك فريقنا لاستلام السيارة من مكتبنا القريب من المطار أو نقطة اللقاء المتفق عليها.</li>
+            <li>نفحص السيارة معك قبل تسليمك المفاتيح.</li>
+          </ol>
+          <h3>الوثائق المطلوبة</h3>
+          <ul>
+            <li>رخصة قيادة سارية المفعول، مضى على استخراجها <strong>سنة على الأقل</strong>.</li>
+            <li>جواز سفر أو بطاقة تعريف وطنية.</li>
+            <li>بطاقة بنكية باسم السائق الرئيسي.</li>
+            <li>السن الأدنى: <strong>21 سنة</strong> (تُطبّق رسوم إضافية للسائقين بين 21 و24 سنة).</li>
+          </ul>
+          <h3>وجهات تستحق الزيارة بسيارتك</h3>
+          <p><strong>داخل الدار البيضاء (30 إلى 45 دقيقة من المطار):</strong></p>
+          <ul>
+            <li><strong>مسجد الحسن الثاني</strong> – من أكبر المساجد في العالم، على ضفاف المحيط الأطلسي.</li>
+            <li><strong>المدينة القديمة</strong> – أسواق تقليدية وأجواء محلية أصيلة.</li>
+            <li><strong>الكورنيش</strong> – ممشى بحري رائع عند الغروب.</li>
+            <li><strong>حي الأحباس</strong> – عمارة كولونيالية ومحلات للصناعة التقليدية.</li>
+          </ul>
+          <p><strong>رحلات ليوم واحد:</strong></p>
+          <ul>
+            <li><strong>الرباط</strong> – ساعة واحدة، العاصمة بقصورها وقصبتها.</li>
+            <li><strong>الجديدة</strong> – ساعة ونصف، أسوار برتغالية مصنّفة تراثاً عالمياً.</li>
+            <li><strong>الصويرة</strong> – ثلاث ساعات، ميناء أطلسي محاط بالأسوار.</li>
+            <li><strong>مراكش</strong> – ثلاث ساعات، بوابة الأطلس الكبير.</li>
+          </ul>
+          <h3>أسئلة شائعة</h3>
+          <p><strong>أين أستلم السيارة بالضبط؟</strong><br>مكتبنا يوجد بالقرب من مطار محمد الخامس (النواصر)؛ نلتقي بك عند بوابة الوصول أو نوجّهك مباشرة لاستلام السيارة بسهولة.</p>
+          <p><strong>هل يمكنني التنقل إلى مدن مغربية أخرى؟</strong><br>نعم، كثير من عملائنا يستلمون السيارة من الدار البيضاء ويسافرون إلى مراكش أو فاس أو الرباط أو الصويرة. أخبرنا بخط سيرك عند الحجز لتأكيد شروط المسافة والتسليم.</p>
+          <p><strong>هل أحتاج إلى رخصة قيادة دولية؟</strong><br>يعتمد ذلك على بلد إصدار رخصتك. راسلنا قبل السفر ونؤكد لك حالتك تحديداً.</p>
+          <p><strong>هل التأمين مشمول في السعر؟</strong><br>تشمل أغلب عروضنا تأميناً أساسياً، مع إمكانية إضافة تغطيات أوسع أثناء الحجز.</p>
+          <h3>معلومات نقطة الاستلام</h3>
+          <ul>
+            <li><strong>الفرع:</strong> Sovana Car - قرب مطار محمد الخامس (CMN)</li>
+            <li><strong>العنوان:</strong> النواصر، بالقرب من مطار محمد الخامس، الدار البيضاء، المغرب</li>
+            <li><strong>الهاتف:</strong> <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a></li>
+            <li><strong>البريد الإلكتروني:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></li>
+          </ul>
+          <button type="button" class="btn-green" onclick="selectLocAndBook('Casablanca Airport (CMN)')">ابدأ الحجز!</button>
+        `;
+        goPage("location-detail");
+        return;
+      }
+
+      if (name.includes("مراكش") || name.includes("Marrakech") || name.includes("RAK")) {
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span style="background:var(--red);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:800;">Airport</span>
+            <span style="font-size:20px;">✈️</span>
+          </div>
+          <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار مراكش المنارة</h2>
+          <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار مراكش المنارة (RAK)</h3>
+          <p>المنارة هو أقرب مطار كبير في المغرب إلى وسط مدينته؛ لا تفصله عن ساحة جامع الفنا سوى <strong>6 كيلومترات تقريباً</strong>، أي نحو ربع ساعة بالسيارة. <strong>Sovana Car</strong> شركة مغربية بأسطول خاص، ولسنا موقع مقارنة أسعار.</p>
+          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار مراكش المنارة؛ يتم التسليم والاستلام <strong>حسب المكان الذي يريده الزبون</strong> (عند بوابة الوصول المتفق عليها، أو الفندق، أو الرياض/نقطة قريبة يمكن الوصول إليها بالسيارة) مع تنسيق مسبق عبر واتساب على مدار الساعة.</p>
+          <h3>متى تحتاج سيارة في مراكش؟ ومتى لا تحتاجها؟</h3>
+          <p>لنكن صريحين: المدينة القديمة تُزار مشياً، وهي متاهة من الأزقة المخصصة للراجلين، ومعظم الرياضات داخل الأسوار بلا مواقف. لكن السيارة تصبح ضرورية بمجرد الخروج من الأسوار:</p>
+          <ul>
+            <li><strong>الأطلس الكبير</strong> – إمليل ونقطة انطلاق توبقال على بعد ساعة ونصف جنوباً.</li>
+            <li><strong>وادي أوريكا</strong> – حوالي ساعة، شلالات وقرى أمازيغية.</li>
+            <li><strong>أكافاي</strong> – الصحراء الحجرية على بعد 40 دقيقة.</li>
+            <li><strong>الصويرة</strong> – نحو ساعتين ونصف غرباً نحو المحيط الأطلسي.</li>
+            <li><strong>ورزازات ووادي درعة</strong> – عبر ممر تيزي نتيشكا، حوالي 4 ساعات.</li>
+          </ul>
+          <h3>القيادة في مراكش وما حولها</h3>
+          <ul>
+            <li><strong>اركن خارج المدينة القديمة:</strong> توجد مواقف محروسة قرب الأبواب الرئيسية (باب دكالة، باب جديد، الكتبية).</li>
+            <li><strong>تيزي نتيشكا طريق جبلي:</strong> اختر سيارة بمحرك كافٍ وانطلق باكراً.</li>
+            <li><strong>الحرارة:</strong> في يوليوز وغشت تتجاوز الحرارة 40 درجة بانتظام؛ تأكد من عمل المكيف واحمل معك ماءً.</li>
+          </ul>
+          <h3>استلام السيارة في مراكش (RAK)</h3>
+          <ol>
+            <li>اختر مطار مراكش المنارة (RAK) أو المكان الذي يناسبك للتسليم.</li>
+            <li>أضف رقم رحلتك أو عنوان التسليم المطلوب.</li>
+            <li>يستقبلك أحد أعضاء فريقنا في الموقع المتفق عليه لإتمام الإجراءات.</li>
+            <li>نفحص السيارة معك ونسجّل حالتها قبل التوقيع.</li>
+          </ol>
+          <h3>معلومات الخدمة</h3>
+          <ul>
+            <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الطلب في مطار مراكش المنارة (RAK) أو المدينة (بدون مكتب داخل المطار)</li>
+            <li><strong>الهاتف:</strong> <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a></li>
+            <li><strong>البريد الإلكتروني:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></li>
+          </ul>
+          <button type="button" class="btn-green" onclick="selectLocAndBook('Marrakech Airport (RAK)')">ابدأ الحجز!</button>
+        `;
+        goPage("location-detail");
+        return;
+      }
+
+      if (name.includes("الرباط") || name.includes("Rabat") || name.includes("RBA")) {
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span style="background:var(--red);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:800;">Airport</span>
+            <span style="font-size:20px;">✈️</span>
+          </div>
+          <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار الرباط سلا الدولي</h2>
+          <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار الرباط سلا (RBA)</h3>
+          <p>مطار الرباط سلا يخدم عاصمة المغرب من الضفة الأخرى لنهر أبي رقراق، في سلا على بعد نحو <strong>8 كيلومترات شرق-شمال شرق الرباط</strong>. <strong>Sovana Car</strong> شركة مغربية بأسطول خاص، ولسنا موقع مقارنة أسعار.</p>
+          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار الرباط سلا؛ يتم التسليم والاستلام <strong>حسب الاتفاق سواء في المطار أو في وسط مدينة الرباط أو سلا</strong> مع تنسيق مسبق عبر واتساب على مدار الساعة.</p>
+          <h3>إلى أين تقودك الطرق من الرباط</h3>
+          <ul>
+            <li><strong>الدار البيضاء</strong> – نحو 90 كيلومتراً جنوب غرباً عبر الطريق السيار A3.</li>
+            <li><strong>مكناس ووليلي</strong> – حوالي ساعتين ونصف.</li>
+            <li><strong>فاس</strong> – نحو ساعتين ونصف عبر الطريق السيار.</li>
+            <li><strong>القنيطرة ومولاي بوسلهام</strong> – شمالاً نحو البحيرة.</li>
+            <li><strong>طنجة</strong> – حوالي 3 ساعات شمالاً عبر A1.</li>
+          </ul>
+          <h3>ملاحظات عملية</h3>
+          <ul>
+            <li><strong>المطار في سلا وليس في الرباط:</strong> احسب نحو 20 دقيقة للوصول إلى وسط الرباط.</li>
+            <li><strong>رسوم الطرق السيارة:</strong> A1 وA3 بمقابل؛ احتفظ ببعض النقد.</li>
+            <li><strong>الركن في الحي الإداري:</strong> استعمل المواقف المرخصة.</li>
+          </ul>
+          <h3>معلومات الخدمة</h3>
+          <ul>
+            <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الاتفاق في مطار الرباط سلا (RBA) أو المدينة (بدون مكتب داخل المطار)</li>
+            <li><strong>الهاتف:</strong> <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a></li>
+            <li><strong>البريد الإلكتروني:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></li>
+          </ul>
+          <button type="button" class="btn-green" onclick="selectLocAndBook('Rabat Airport (RBA)')">ابدأ الحجز!</button>
+        `;
+        goPage("location-detail");
+        return;
+      }
+
+      if (name.includes("طنجة") || name.includes("Tangier") || name.includes("TNG")) {
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span style="background:var(--red);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:800;">Airport</span>
+            <span style="font-size:20px;">✈️</span>
+          </div>
+          <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار طنجة - ابن بطوطة الدولي - TNG</h2>
+          <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير سيارات في مطار طنجة ابن بطوطة مع Sovana Car</h3>
+          <p><strong>Sovana Car</strong> توفر لك خدمة مريحة وسهلة عند وصولك إلى <strong>مطار طنجة ابن بطوطة (TNG)</strong> أو داخل مدينة طنجة بأسطول حديث وأسعار واضحة.</p>
+          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار طنجة ابن بطوطة؛ يتم التسليم والاستلام <strong>حسب الاتفاق سواء في المطار أو داخل مدينة طنجة</strong> مع تنسيق مسبق عبر واتساب على مدار الساعة طوال أيام الأسبوع.</p>
+          <h3>أين يمكنك الذهاب بسيارتك من مطار طنجة؟</h3>
+          <ul>
+            <li><strong>وسط مدينة طنجة</strong> – الفنادق، الكورنيش، الميناء والأسواق.</li>
+            <li><strong>رأس سبارتيل وكهف هرقل</strong> – إطلالات المحيط.</li>
+            <li><strong>شفشاون</strong> – المدينة الزرقاء في جبال الريف.</li>
+            <li><strong>تطوان ومارتيل</strong> – التاريخ والشواطئ على البحر المتوسط.</li>
+            <li><strong>أصيلة</strong> – مدينة هادئة بفن جداري وإطلالات بحرية جميلة.</li>
+          </ul>
+          <h3>معلومات الخدمة</h3>
+          <ul>
+            <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الاتفاق في مطار طنجة ابن بطوطة (TNG) أو مدينة طنجة (بدون مكتب داخل المطار)</li>
+            <li><strong>الهاتف:</strong> <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a></li>
+            <li><strong>البريد الإلكتروني:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></li>
+          </ul>
+          <button type="button" class="btn-green" onclick="selectLocAndBook('Tangier Airport (TNG)')">ابدأ الحجز!</button>
+        `;
+        goPage("location-detail");
+        return;
+      }
+
+      if (name.includes("أكادير") || name.includes("Agadir") || name.includes("AGA")) {
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span style="background:var(--red);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:800;">Airport</span>
+            <span style="font-size:20px;">✈️</span>
+          </div>
+          <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار أكادير المسيرة الدولي</h2>
+          <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار أكادير المسيرة (AGA)</h3>
+          <p>يقع مطار المسيرة في جماعة تمسية، على بعد نحو <strong>20 كيلومتراً جنوب شرق أكادير</strong>. <strong>Sovana Car</strong> شركة مغربية بأسطول خاص، ولسنا موقع مقارنة أسعار.</p>
+          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار أكادير المسيرة؛ يتم التسليم والاستلام <strong>حسب الاتفاق سواء في المطار أو داخل مدينة أكادير</strong> مع تنسيق مسبق عبر واتساب على مدار الساعة طوال أيام الأسبوع.</p>
+          <h3>إلى أين تأخذك السيارة</h3>
+          <ul>
+            <li><strong>تغازوت وتامراغت</strong> – قريتا ركوب الأمواج على بعد 20 كيلومتراً شمالاً.</li>
+            <li><strong>وادي الجنة (Paradise Valley)</strong> – مضيق النخيل والبرك الصخرية فوق إيموزار.</li>
+            <li><strong>المنتزه الوطني سوس ماسة</strong> – جنوباً على الساحل.</li>
+            <li><strong>تارودانت</strong> – على بعد 80 كيلومتراً عبر غابات الأركان.</li>
+            <li><strong>سيدي إفني وساحل لكزيرة</strong> – منحدرات حمراء مذهلة جنوباً.</li>
+            <li><strong>تافراوت والأطلس الصغير</strong> – مناظر غرانيتية.</li>
+          </ul>
+          <h3>معلومات الخدمة</h3>
+          <ul>
+            <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الاتفاق في مطار أكادير المسيرة (AGA) أو مدينة أكادير (بدون مكتب داخل المطار)</li>
+            <li><strong>الهاتف:</strong> <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a></li>
+            <li><strong>البريد الإلكتروني:</strong> <a href="mailto:info@sovanacars.com">info@sovanacars.com</a></li>
+          </ul>
+          <button type="button" class="btn-green" onclick="selectLocAndBook('Agadir Airport (AGA)')">ابدأ الحجز!</button>
+        `;
+        goPage("location-detail");
+        return;
+      }
+
+      selectLocAndBook("Casablanca City Center");
+    }
+
     function renderAboutPage() {
       document.getElementById("aboutContainer").innerHTML = `
         <h3 style="margin-top:0;">Sovana Car</h3>
@@ -1392,69 +1627,30 @@
           <li><strong>«MAD»:</strong> الدرهم المغربي.</li>
         </ul>
         <h3>المادة 2 – شروط الأهلية لاستئجار سيارة</h3>
-        <p>يجب تقديم جميع الوثائق والمعلومات اللازمة لإعداد عقد الإيجار، بما في ذلك: الاسم الكامل، العنوان (البريد الإلكتروني)، رقم الهاتف الثابت، رقم الهاتف المحمول، وتاريخ إصدار وصلاحية رخصة القيادة، إضافة إلى وسيلة دفع إيجارية.</p>
         <ul>
-          <li>يجب أن يكون أي سائق حاصلاً على رخصة سياقة سارية المفعول منذ <strong>12 شهراً على الأقل</strong> تتناسب مع فئة السيارة المستأجرة.</li>
-          <li>الحد الأدنى للعمر <strong>21 سنة</strong> (قد يُطبّق رسم «السائق الشاب» على من تتراوح أعمارهم بين 18 و20 سنة، ويبلغ متوسط التكلفة حوالي 200.00 درهم يومياً).</li>
-          <li>يُطلب عند بداية الإيجار دفع مقدم بمبلغ متوقع لفاتورة الإيجار بالإضافة إلى الوديعة (الضمان).</li>
+          <li>يجب أن يكون أي سائق حاصلاً على رخصة سياقة سارية المفعول منذ <strong>12 شهراً على الأقل</strong>.</li>
+          <li>الحد الأدنى للعمر <strong>21 سنة</strong> (رسم «السائق الشاب» قد يُطبّق بين 18 و20 سنة).</li>
+          <li>يُطلب عند بداية الإيجار دفع مقدم الإيجار بالإضافة إلى الوديعة (الضمان).</li>
         </ul>
         <h3>المادة 3 – السيارة</h3>
         <h4>3.1 حالة السيارة</h4>
-        <p>تُرفق بالمركبة وثيقة تصف حالتها، وتوافقون على كتابة أي ملاحظة قبل مغادرة المحطة إذا ظهرت أضرار غير مذكورة. في حال عدم القيام بذلك، تُعتبر السيارة مستلمة متوافقة مع الوصف. لا تختلف قراءة عداد الكيلومترات عن القراءة الظاهرة عند المغادرة. يجب إعادة السيارة بالحالة التي استلمتموها بها، وسيتم تحميل المستأجر تكلفة أي إعادة تهيئة زائدة.</p>
+        <p>يجب إعادة السيارة بالحالة التي استلمتموها بها، وسيتم تحميل المستأجر تكلفة أي إعادة تهيئة زائدة.</p>
         <h4>3.2 استخدام السيارة</h4>
         <ul>
-          <li>لا يجوز قيادة السيارة خارج المغرب (عبور الحدود) بدون إذن كتابي من <strong>Sovana Car</strong>.</li>
-          <li>وفقاً لمبدأ العقوبات الشخصية، أنتم مسؤولون عن المخالفات المرتكبة خلال الإيجار، ونخطركم بأننا قد نبلّغ السلطات المختصة عند الطلب.</li>
-          <li>تلتزمون باستخدام السيارة بحذر ومعقولية، ويُمنع منعاً باتاً القيادة تحت تأثير الكحول أو المخدرات أو أي مادة تضر بالقدرة على القيادة، كما هو منصوص عليه في القانون، ويُمنع استخدامها لغير الغرض المخصص لكراء الركاب بشكل أساسي (نقل الأشخاص مجاناً).</li>
-          <li>يُمنع: إعادة الإيجار من الباطن، النقل مقابل أجر أو مكافأة، تجاوز عدد الركاب المذكور في شهادة تسجيل السيارة، المشاركة في راليات أو سباقات، إعطاء دروس قيادة، دفع أو سحب سيارة أخرى، السير على طريق غير صالح، أو ارتكاب مخالفة وطنية أو دولية.</li>
+          <li>لا يجوز قيادة السيارة خارج المغرب بدون إذن كتابي من <strong>Sovana Car</strong>.</li>
+          <li>المستأجر مسؤول عن المخالفات المرتكبة خلال الإيجار.</li>
+          <li>يُمنع منعاً باتاً القيادة تحت تأثير الكحول أو المخدرات.</li>
         </ul>
-        <h4>3.3 الصيانة والمشاكل الميكانيكية</h4>
-        <p>خلال الإيجار وبحسب الكيلومترات المقطوعة، سيُطلب منكم إجراء فحص عادي (مستوى الزيت كل 1000 كم، ضغط الإطارات، إلخ)، ويجب إبلاغنا فوراً بأي إشارة تحذير على لوحة القيادة. لا تلتزم <strong>Sovana Car</strong> بتوفير سيارة من نموذج محدد أو لون معين، وتحتفظ بحق التبديل إذا لزم الأمر لضمان نفس الفئة أو فئة أعلى.</p>
-        <h3>المادة 4 – مدة الإقامة</h3>
-        <h4>4.1 تعريف الحساب</h4>
-        <p>ينعقد المستأجر بإعادة السيارة إلى الشركة في التاريخ المحدد بعقد الإيجار، تحت طائلة الإجراءات المدنية والجنائية. تُحدَّد هذه الإيجارات بالفترات غير القابلة للتقسيم لمدة 24 ساعة. إذا أردتم تمديد المدة، يجب إبلاغ مكتب <strong>Sovana Car</strong> هاتفياً لدفع فترة الإيجار الممتدة.</p>
-        <h4>4.2 نهاية الإيجار</h4>
-        <p>ينتهي الإيجار عند إعادة السيارة ومفاتيحها ووثائقها إلى مكتب الشركة أو وكيل <strong>Sovana Car</strong>. في حال إعادة السيارة بدون نظافتها، سيتم فرض تكلفة تنظيف. فقدان أو إتلاف جهاز السيارة والوثائق والمفاتيح يُحمّل المستأجر مسؤوليتها.</p>
-        <h3>المادة 5 – الدفع</h3>
-        <h4>5.1 السعر</h4>
-        <p>التكلفة المقدّرة للإيجار والخدمات مدفوعة مسبقاً، وتشمل رسوم الإيجار والخيارات المختارة والتأمين التكميلي.</p>
-        <h4>5.2 الأسعار المعمول بها</h4>
-        <p>البنزين غير مشمول في سعر الإيجار الأساسي، ويجب إرجاع السيارة بنفس مستوى الوقود (الوقود الناقص يُحسب بسعر 10 دراهم/لتر + 200 درهم رسوم خدمة التزود بالوقود).</p>
+        <h3>المادة 4 – مدة الإيجار</h3>
+        <p>تُحدَّد الإيجارات بفترات غير قابلة للتقسيم لمدة 24 ساعة. لتمديد المدة يجب إبلاغ <strong>Sovana Car</strong> مسبقاً.</p>
+        <h3>المادة 5 – الدفع والضمان وسياسة الإلغاء</h3>
         <ul>
-          <li>أعطال التزود بالوقود غير المناسب: حد أدنى 2500 درهم من الضمان.</li>
-          <li>غسيل السيارات القذرة جداً (داخلي أو خارجي): 600 درهم (شاملة ضريبة القيمة المضافة).</li>
-          <li>مقعد أمان الطفل الإضافي: 60 درهم يومياً (حد أقصى 500 درهم)، والمقعد المدمر: 1200 درهم، وتنظيف مقعد قذر جداً: 120 درهم.</li>
-          <li>الإطار المدمر/المتضرر: 2500 درهم لكل قطعة.</li>
-          <li>فقدان المفتاح أو الوثائق: 1500 درهم لكل قطعة، ولوحة التسجيل المفقودة: 250 درهم.</li>
-          <li>الإرجاع غير المصرح به خارج الحدود المغربية: عقوبة One Way دولية بمبلغ 30000 درهم.</li>
-        </ul>
-        <h4>5.3 الضمان</h4>
-        <p>عند استلام السيارة، ستقوم <strong>Sovana Car</strong> بحجز مبلغ ضمان يُسترد كاملاً في نهاية الإيجار شريطة عدم وجود أضرار أو رسوم أخرى (قد يستغرق الاسترداد حتى 14 يوماً حسب البنك):</p>
-        <ul>
-          <li><strong>15000 درهم:</strong> Hyundai i10, Dacia Logan, Dacia Sandero</li>
-          <li><strong>16000 درهم:</strong> Dacia Logan Diesel, Hyundai i20</li>
-          <li><strong>17000 درهم:</strong> Dacia Stepway, Hyundai i10</li>
-          <li><strong>18000 درهم:</strong> Renault Clio 4, Hyundai Accent</li>
-          <li><strong>22000 درهم:</strong> Hyundai Elantra</li>
-          <li><strong>25000 درهم:</strong> Hyundai Creta, Dacia Duster</li>
-          <li><strong>30000 درهم:</strong> Hyundai Tucson, Mercedes Vito</li>
-          <li><strong>35000 درهم:</strong> Hyundai Santa Fe</li>
-          <li><strong>40000 درهم:</strong> Jeep Grand Cherokee, Range Rover Evoque</li>
-          <li><strong>45000 درهم:</strong> VW Touareg</li>
-          <li><strong>80000 درهم:</strong> Range Rover Sport, Range Rover Vogue, Maserati Levante</li>
-        </ul>
-        <h4>5.4 الإرجاع المبكر / أيام الإيجار غير المستخدمة</h4>
-        <p>لا تُسترد أيام الإيجار غير المستخدمة في حال الإرجاع المبكر أو عدم الحضور.</p>
-        <h4>5.5 المنتج غير قابل للاسترداد</h4>
-        <p>في حال عدم الإلغاء قبل الاستلام، أو عدم الحضور، أو عدم تقديم الوثائق المطلوبة أو بطاقة صالحة باسم السائق الرئيسي، لا تُسترد المبالغ المدفوعة.</p>
-        <h4>5.6 سياسة الإلغاء</h4>
-        <ul>
+          <li>الوقود الناقص يُحسب بسعر 10 دراهم/لتر + 200 درهم رسوم خدمة التزود بالوقود.</li>
+          <li>فقدان المفتاح أو الوثائق: 1500 درهم لكل قطعة.</li>
           <li>أي إلغاء بإشعار أقل من 48 ساعة سيُفرض عنه رسوم 800 درهم.</li>
-          <li>لا استردادات إذا تم الإلغاء بعد وقت وتاريخ الاستلام المحجوز.</li>
         </ul>
         <h3>المادة 6 – شروط التأمين والمساعدة</h3>
-        <h4>6.1 تأمين المسؤولية</h4>
-        <p>جميع سياراتنا مغطاة بتأمين مسؤولية قانونية تجاه الغير وفقاً للقوانين واللوائح السائدة في المغرب، كما هو وارد في عقد مساعدة فنية مع <strong>Sovana Car</strong> والشركاء التعاقديين.</p>
+        <p>جميع سياراتنا مغطاة بتأمين مسؤولية قانونية تجاه الغير وفقاً للقوانين السائدة في المغرب، مع خدمة المساعدة عبر <strong>Sovana Car</strong>.</p>
       `;
     }
     function renderAdmin() {
