@@ -369,11 +369,6 @@
     .ft-legal-box button {
       background: none; border: none; color: #e5e7eb; font-size: 15px; font-weight: 600; cursor: pointer;
     }
-    .ft-payments { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
-    .pay-badge {
-      background: #fff; color: #111827; border-radius: 6px;
-      padding: 6px 10px; font-size: 11px; font-weight: 900; letter-spacing: 0.4px;
-    }
     .ft-socials { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
     .soc-btn {
       width: 38px; height: 38px; border-radius: 50%;
@@ -418,6 +413,8 @@
       <button class="drawer-link" onclick="nav('about')" data-t="ft_about_us"></button>
       <button class="drawer-link" onclick="nav('faq')" data-t="ft_faq"></button>
       <button class="drawer-link" onclick="nav('terms')" data-t="ft_terms"></button>
+      <button class="drawer-link" onclick="toggleDrawer(false); openPrivacyPage();" data-t="ft_privacy"></button>
+      <button class="drawer-link" onclick="toggleDrawer(false); openCookiesPage();" data-t="ft_cookies"></button>
       <button class="drawer-link" onclick="nav('support')" data-t="ft_support"></button>
       <button class="drawer-link" onclick="nav('admin')" data-t="admin"></button>
     </div>
@@ -691,7 +688,7 @@
   <section class="page" id="page-terms">
     <div class="wrap">
       <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button>
-      <h2 class="fleet-title" style="margin:8px 0 18px;"><span data-t="ft_terms"></span></h2>
+      <h2 class="fleet-title" style="margin:8px 0 18px;"><span id="termsPageTitle" data-t="ft_terms"></span></h2>
       <div class="card" id="termsContainer"></div>
     </div>
   </section>
@@ -750,22 +747,16 @@
         <ul class="ft-links">
           <li><button type="button" onclick="goPage('fleet')" data-t="ft_fleet"></button></li>
           <li><button type="button" onclick="goPage('fleet')" data-t="ft_deals"></button></li>
-          <li><button type="button" onclick="goPage('terms')" data-t="ft_conditions"></button></li>
+          <li><button type="button" onclick="renderTermsPage(); goPage('terms');" data-t="ft_conditions"></button></li>
           <li><a href="https://wa.me/212601974395" target="_blank" rel="noopener" data-t="ft_contact"></a></li>
           <li><button type="button" onclick="goPage('admin')" data-t="admin"></button></li>
         </ul>
       </div>
 
       <div class="ft-legal-box">
-        <button type="button" onclick="goPage('terms')" data-t="ft_terms"></button>
-        <button type="button" onclick="alert(DICT[lang].ft_privacy)" data-t="ft_privacy"></button>
-        <button type="button" onclick="alert(DICT[lang].ft_cookies)" data-t="ft_cookies"></button>
-        <button type="button" onclick="alert(DICT[lang].ft_payments)" data-t="ft_payments"></button>
-      </div>
-
-      <div class="ft-payments">
-        <span class="pay-badge">AMEX</span><span class="pay-badge">VISA</span><span class="pay-badge">DISCOVER</span>
-        <span class="pay-badge">MasterCard</span><span class="pay-badge">JCB</span><span class="pay-badge">PayPal</span>
+        <button type="button" onclick="renderTermsPage(); goPage('terms');" data-t="ft_terms"></button>
+        <button type="button" onclick="openPrivacyPage()" data-t="ft_privacy"></button>
+        <button type="button" onclick="openCookiesPage()" data-t="ft_cookies"></button>
       </div>
 
       <div class="ft-socials">
@@ -787,6 +778,7 @@
   <script>
     const FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="150"><rect width="320" height="150" rx="12" fill="#e5e7eb"/><text x="160" y="80" text-anchor="middle" font-family="Arial" font-size="16" fill="#374151">Sovana Car</text></svg>');
     const WHATSAPP_NUMBER = "212601974395";
+    const TARGET_GMAIL = "info@sovanacars.com";
     const FLAGS = {
       en: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="11"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="6"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="17"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="10"/></svg>',
       fr: '<svg viewBox="0 0 60 60"><rect width="20" height="60" x="0" fill="#0055A4"/><rect width="20" height="60" x="20" fill="#fff"/><rect width="20" height="60" x="40" fill="#EF4135"/></svg>',
@@ -859,7 +851,7 @@
         ft_help:"Help & Information", ft_faq:"FAQ", ft_support:"Help/Support", ft_about_us:"About us", ft_locations:"Locations",
         ft_dest:"TOP DESTINATIONS", ft_company:"COMPANY & BOOKING", ft_fleet:"Car Fleet", ft_deals:"Deals & Promotions",
         ft_conditions:"Rental Conditions", ft_contact:"Contact Us",
-        ft_terms:"Terms and conditions", ft_privacy:"Privacy policy", ft_cookies:"Cookies", ft_payments:"Payment methods",
+        ft_terms:"Terms and conditions", ft_privacy:"Privacy policy", ft_cookies:"Cookies",
         ft_copy:"© 2008 – 2026 Sovana Car. All Rights Reserved.",
         about_body:"Sovana Car is a Moroccan car rental brand built around transparent MAD pricing, clean vehicles, and 24/7 assistance across Casablanca, CMN Airport, Rabat, Marrakech, Tangier, and Agadir.",
         about_quote:"“Drive more, Pay less — reliable mobility with instant WhatsApp confirmation.”",
@@ -917,7 +909,7 @@
         ft_help:"Aide & Informations", ft_faq:"FAQ", ft_support:"Aide / Support", ft_about_us:"À propos", ft_locations:"Agences",
         ft_dest:"TOP DESTINATIONS", ft_company:"SOCIÉTÉ & RÉSERVATION", ft_fleet:"Flotte", ft_deals:"Offres & Promotions",
         ft_conditions:"Conditions de location", ft_contact:"Contactez-nous",
-        ft_terms:"Conditions générales", ft_privacy:"Confidentialité", ft_cookies:"Cookies", ft_payments:"Moyens de paiement",
+        ft_terms:"Conditions générales", ft_privacy:"Confidentialité", ft_cookies:"Cookies",
         ft_copy:"© 2008 – 2026 Sovana Car. Tous droits réservés.",
         about_body:"Sovana Car propose la location de voitures à Casablanca, CMN, Rabat, Marrakech, Tanger et Agadir avec tarifs transparents en MAD et assistance 24/7.",
         about_quote:"« Drive more, Pay less — mobilité fiable avec confirmation WhatsApp. »",
@@ -975,7 +967,7 @@
         ft_help:"المساعدة والمعلومات", ft_faq:"الأسئلة الشائعة", ft_support:"المساعدة / الدعم", ft_about_us:"من نحن", ft_locations:"الفروع",
         ft_dest:"أهم الوجهات", ft_company:"الشركة والحجز", ft_fleet:"الأسطول", ft_deals:"العروض والتخفيضات",
         ft_conditions:"شروط الكراء", ft_contact:"اتصل بنا",
-        ft_terms:"الشروط والأحكام", ft_privacy:"سياسة الخصوصية", ft_cookies:"ملفات تعريف الارتباط", ft_payments:"طرق الدفع",
+        ft_terms:"الشروط والأحكام", ft_privacy:"سياسة الخصوصية", ft_cookies:"ملفات تعريف الارتباط",
         ft_copy:"© 2008 – 2026 Sovana Car. جميع الحقوق محفوظة.",
         about_body:"سوفانا كارز خدمة لكراء السيارات في الدار البيضاء ومطار محمد الخامس والرباط ومراكش وطنجة وأكادير بأسعار واضحة ودعم متواصل 24/7.",
         about_quote:"«Drive more, Pay less — تجربة كراء موثوقة وتأكيد سريع عبر واتساب.»",
@@ -1033,7 +1025,7 @@
         ft_help:"Ayuda e Información", ft_faq:"FAQ", ft_support:"Ayuda / Soporte", ft_about_us:"Nosotros", ft_locations:"Ubicaciones",
         ft_dest:"DESTINOS PRINCIPALES", ft_company:"EMPRESA Y RESERVA", ft_fleet:"Flota", ft_deals:"Ofertas y Promociones",
         ft_conditions:"Condiciones de alquiler", ft_contact:"Contacto",
-        ft_terms:"Términos y condiciones", ft_privacy:"Política de privacidad", ft_cookies:"Cookies", ft_payments:"Métodos de pago",
+        ft_terms:"Términos y condiciones", ft_privacy:"Política de privacidad", ft_cookies:"Cookies",
         ft_copy:"© 2008 – 2026 Sovana Car. Todos los derechos reservados.",
         about_body:"Sovana Car ofrece alquiler de coches en Casablanca, CMN, Rabat, Marrakech, Tánger y Agadir con soporte 24/7.",
         about_quote:"“Drive more, Pay less — reserva rápida por WhatsApp.”",
@@ -1091,7 +1083,7 @@
         ft_help:"帮助与信息", ft_faq:"常见问题", ft_support:"帮助/支持", ft_about_us:"关于我们", ft_locations:"门店位置",
         ft_dest:"热门目的地", ft_company:"公司与预订", ft_fleet:"车队", ft_deals:"优惠活动",
         ft_conditions:"租赁条款", ft_contact:"联系我们",
-        ft_terms:"条款与条件", ft_privacy:"隐私政策", ft_cookies:"Cookie 政策", ft_payments:"支付方式",
+        ft_terms:"条款与条件", ft_privacy:"隐私政策", ft_cookies:"Cookie 政策",
         ft_copy:"© 2008 – 2026 Sovana Car. 保留所有权利。",
         about_body:"Sovana Car 在卡萨布兰卡、CMN 机场、拉巴特、马拉喀什、丹吉尔和阿加迪尔提供 24/7 租车服务。",
         about_quote:"“Drive more, Pay less — 支持 WhatsApp 快速确认。”",
@@ -1296,7 +1288,36 @@
         </div></div>
       `;
     }
-    function confirmBooking() {
+
+    async function sendBookingToGmail(payload) {
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(TARGET_GMAIL)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `Sovana Car Booking — ${payload.ref} (${payload.car})`,
+            reference: payload.ref,
+            vehicle: payload.car,
+            pickup: `${payload.pickup} (${payload.pDate} ${payload.pTime})`,
+            dropoff: `${payload.dropoff} (${payload.rDate} ${payload.rTime})`,
+            duration_days: `${payload.days}d`,
+            insurance: payload.ins,
+            extras: payload.extras,
+            total_mad: `${payload.total} MAD`,
+            driver_name: `${payload.fn} ${payload.ln}`,
+            phone: payload.ph,
+            email: payload.em,
+            license: payload.lic,
+            id_doc: payload.idDoc
+          })
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function confirmBooking() {
       const { days, total } = getGrandTotal();
       const pickup = document.getElementById("pickupLoc").value;
       const dropoff = document.getElementById("diffDrop").checked ? document.getElementById("dropoffLoc").value : pickup;
@@ -1306,11 +1327,26 @@
       const ph = document.getElementById("infoPhone").value.trim(), em = document.getElementById("infoEmail").value.trim();
       const lic = document.getElementById("infoLicense").value.trim(), idDoc = document.getElementById("infoIdDoc").value.trim();
       const ref = "SC-" + Date.now().toString().slice(-6);
-      bookings.unshift({ ref, car: selectedCar.name, pickup, dropoff, pDate, rDate, days, total, ins: trInsName(selectedIns), extras: getExtrasSummaryText(), driver: `${fn} ${ln}`, phone: ph });
+      const insText = trInsName(selectedIns);
+      const extrasText = getExtrasSummaryText();
+
+      bookings.unshift({ ref, car: selectedCar.name, pickup, dropoff, pDate, rDate, days, total, ins: insText, extras: extrasText, driver: `${fn} ${ln}`, phone: ph });
       localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
-      const msg = `Sovana Car Booking (${ref})\nVehicle: ${selectedCar.name}\nPickup: ${pickup} (${pDate} ${pTime})\nReturn: ${dropoff} (${rDate} ${rTime})\nDuration: ${days}d\nInsurance: ${trInsName(selectedIns)}\nExtras: ${getExtrasSummaryText()}\nTotal: ${total} MAD\nDriver: ${fn} ${ln} | ${ph} | ${em}\nLicense: ${lic} | ID: ${idDoc}`;
+
+      const mailSent = await sendBookingToGmail({
+        ref, car: selectedCar.name, pickup, dropoff, pDate, pTime, rDate, rTime,
+        days, total, ins: insText, extras: extrasText, fn, ln, ph, em, lic, idDoc
+      });
+
+      const msg = `Sovana Car Booking (${ref})\nVehicle: ${selectedCar.name}\nPickup: ${pickup} (${pDate} ${pTime})\nReturn: ${dropoff} (${rDate} ${rTime})\nDuration: ${days}d\nInsurance: ${insText}\nExtras: ${extrasText}\nTotal: ${total} MAD\nDriver: ${fn} ${ln} | ${ph} | ${em}\nLicense: ${lic} | ID: ${idDoc}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-      document.getElementById("confirmBox").innerHTML = `<h2 style="margin-top:0;color:var(--green);">✔ ${ref}</h2><p><strong>${selectedCar.name}</strong> — ${total.toLocaleString()} MAD</p><button class="book-btn" onclick="goPage('fleet')">${DICT[lang].fleet}</button>`;
+
+      document.getElementById("confirmBox").innerHTML = `
+        <h2 style="margin-top:0;color:var(--green);">✔ ${ref}</h2>
+        <p><strong>${selectedCar.name}</strong> — ${total.toLocaleString()} MAD</p>
+        <p style="color:var(--muted);font-size:14px;">${mailSent ? "تم إرسال نسخة إلى Gmail بنجاح." : "تم فتح واتساب؛ تحقق من تفعيل FormSubmit للإرسال التلقائي إلى Gmail."}</p>
+        <button class="book-btn" onclick="goPage('fleet')">${DICT[lang].fleet}</button>
+      `;
       goPage("confirmation");
     }
 
@@ -1359,7 +1395,7 @@
       const box = document.getElementById("locDetailContainer");
       if (!box) return;
 
-      if (name.includes("الدار البيضاء") && (name.includes("مطار") || name.includes("محمد الخامس")) || name.includes("CMN")) {
+      if ((name.includes("الدار البيضاء") && (name.includes("مطار") || name.includes("محمد الخامس"))) || name.includes("CMN")) {
         box.innerHTML = `
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
             <span style="background:var(--red);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:800;">Airport</span>
@@ -1368,63 +1404,7 @@
           <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار الدار البيضاء محمد الخامس</h2>
           <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار الدار البيضاء محمد الخامس (CMN)</h3>
           <p><strong>Sovana Car</strong> شركة مغربية لتأجير السيارات بأسطول خاص ومكتب قريب من <strong>مطار محمد الخامس الدولي (CMN)</strong>، البوابة الجوية الأولى للمملكة. استلم سيارتك بسهولة بعد الهبوط وابدأ رحلتك في المغرب دون وسطاء.</p>
-          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل صالة الوصول بالمطار؛ مكتبنا يوجد <strong>بالقرب من المطار (منطقة النواصر)</strong>. يستقبلك فريقنا عند بوابة الوصول أو يوجّهك مباشرة إلى نقطة الاستلام القريبة جداً من المطار، وخدمتنا متوفرة على مدار الساعة طوال أيام الأسبوع مهما كان وقت هبوط رحلتك.</p>
-          <h3>لماذا تختار Sovana Car في مطار الدار البيضاء؟</h3>
-          <ul>
-            <li><strong>نحن الشركة نفسها، ولسنا موقع مقارنة أسعار</strong> – نملك أسطولنا ومكتبنا القريب من المطار.</li>
-            <li><strong>استقبال وتسليم سريع قرب المطار</strong> – بدون تعقيد أو انتظار طويل.</li>
-            <li><strong>إلغاء مجاني وتأكيد فوري عند الحجز.</strong></li>
-            <li><strong>بدون رسوم خفية</strong> – نشرح لك الشروط قبل التوقيع.</li>
-            <li><strong>فريق محلي</strong> يتحدث العربية والفرنسية والإنجليزية والإسبانية.</li>
-            <li><strong>مساعدة على مدار الساعة</strong> طوال مدة الاستئجار.</li>
-          </ul>
-          <h3>أين تستلم سيارتك في مطار محمد الخامس؟</h3>
-          <p>يوجد مكتبنا <strong>بالقرب من مطار محمد الخامس الدولي (النواصر)</strong>، ويتم التنسيق معك عبر واتساب فور وصولك لاستلام السيارة عند أقرب نقطة متفق عليها. يبعد مطار محمد الخامس حوالي <strong>30 كيلومتراً</strong> عن وسط الدار البيضاء، أي ما بين 30 و45 دقيقة بالسيارة عبر الطريق السيار.</p>
-          <p>أرسل لنا رقم رحلتك عند الحجز إذا تأخرت الطائرة؛ نعدّل موعد التسليم دون رسوم إضافية.</p>
-          <h3>أسطولنا في الدار البيضاء</h3>
-          <ul>
-            <li><strong>سيارات اقتصادية</strong> – مناسبة للتنقل داخل المدينة وللمسافرين بمفردهم أو كثنائي.</li>
-            <li><strong>سيارات صغيرة</strong> – توازن بين المساحة وسهولة الركن.</li>
-            <li><strong>سيارات متوسطة</strong> – مريحة للمسافات الطويلة على الطريق السيار.</li>
-            <li><strong>سيارات دفع رباعي (SUV)</strong> – موصى بها لجبال الأطلس والطرق الجبلية.</li>
-            <li><strong>سيارات فاخرة</strong> – لرحلات العمل والمناسبات الخاصة.</li>
-          </ul>
-          <h3>كيف تحجز؟</h3>
-          <ol>
-            <li>اختر مطار الدار البيضاء محمد الخامس (CMN) كمكان للاستلام.</li>
-            <li>حدد التواريخ والأوقات وفئة السيارة.</li>
-            <li>أضف رقم رحلتك ليتمكن فريقنا من متابعة وصولك.</li>
-            <li>تصلك رسالة تأكيد فورية عبر واتساب أو البريد الإلكتروني.</li>
-            <li>يلتقيك فريقنا لاستلام السيارة من مكتبنا القريب من المطار أو نقطة اللقاء المتفق عليها.</li>
-            <li>نفحص السيارة معك قبل تسليمك المفاتيح.</li>
-          </ol>
-          <h3>الوثائق المطلوبة</h3>
-          <ul>
-            <li>رخصة قيادة سارية المفعول، مضى على استخراجها <strong>سنة على الأقل</strong>.</li>
-            <li>جواز سفر أو بطاقة تعريف وطنية.</li>
-            <li>بطاقة بنكية باسم السائق الرئيسي.</li>
-            <li>السن الأدنى: <strong>21 سنة</strong> (تُطبّق رسوم إضافية للسائقين بين 21 و24 سنة).</li>
-          </ul>
-          <h3>وجهات تستحق الزيارة بسيارتك</h3>
-          <p><strong>داخل الدار البيضاء (30 إلى 45 دقيقة من المطار):</strong></p>
-          <ul>
-            <li><strong>مسجد الحسن الثاني</strong> – من أكبر المساجد في العالم، على ضفاف المحيط الأطلسي.</li>
-            <li><strong>المدينة القديمة</strong> – أسواق تقليدية وأجواء محلية أصيلة.</li>
-            <li><strong>الكورنيش</strong> – ممشى بحري رائع عند الغروب.</li>
-            <li><strong>حي الأحباس</strong> – عمارة كولونيالية ومحلات للصناعة التقليدية.</li>
-          </ul>
-          <p><strong>رحلات ليوم واحد:</strong></p>
-          <ul>
-            <li><strong>الرباط</strong> – ساعة واحدة، العاصمة بقصورها وقصبتها.</li>
-            <li><strong>الجديدة</strong> – ساعة ونصف، أسوار برتغالية مصنّفة تراثاً عالمياً.</li>
-            <li><strong>الصويرة</strong> – ثلاث ساعات، ميناء أطلسي محاط بالأسوار.</li>
-            <li><strong>مراكش</strong> – ثلاث ساعات، بوابة الأطلس الكبير.</li>
-          </ul>
-          <h3>أسئلة شائعة</h3>
-          <p><strong>أين أستلم السيارة بالضبط؟</strong><br>مكتبنا يوجد بالقرب من مطار محمد الخامس (النواصر)؛ نلتقي بك عند بوابة الوصول أو نوجّهك مباشرة لاستلام السيارة بسهولة.</p>
-          <p><strong>هل يمكنني التنقل إلى مدن مغربية أخرى؟</strong><br>نعم، كثير من عملائنا يستلمون السيارة من الدار البيضاء ويسافرون إلى مراكش أو فاس أو الرباط أو الصويرة. أخبرنا بخط سيرك عند الحجز لتأكيد شروط المسافة والتسليم.</p>
-          <p><strong>هل أحتاج إلى رخصة قيادة دولية؟</strong><br>يعتمد ذلك على بلد إصدار رخصتك. راسلنا قبل السفر ونؤكد لك حالتك تحديداً.</p>
-          <p><strong>هل التأمين مشمول في السعر؟</strong><br>تشمل أغلب عروضنا تأميناً أساسياً، مع إمكانية إضافة تغطيات أوسع أثناء الحجز.</p>
+          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل صالة الوصول بالمطار؛ مكتبنا يوجد <strong>بالقرب من المطار (منطقة النواصر)</strong>. يستقبلك فريقنا عند بوابة الوصول أو يوجّهك مباشرة إلى نقطة الاستلام القريبة جداً من المطار، وخدمتنا متوفرة على مدار الساعة طوال أيام الأسبوع.</p>
           <h3>معلومات نقطة الاستلام</h3>
           <ul>
             <li><strong>الفرع:</strong> Sovana Car - قرب مطار محمد الخامس (CMN)</li>
@@ -1446,30 +1426,7 @@
           </div>
           <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار مراكش المنارة</h2>
           <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار مراكش المنارة (RAK)</h3>
-          <p>المنارة هو أقرب مطار كبير في المغرب إلى وسط مدينته؛ لا تفصله عن ساحة جامع الفنا سوى <strong>6 كيلومترات تقريباً</strong>، أي نحو ربع ساعة بالسيارة. <strong>Sovana Car</strong> شركة مغربية بأسطول خاص، ولسنا موقع مقارنة أسعار.</p>
           <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار مراكش المنارة؛ يتم التسليم والاستلام <strong>حسب المكان الذي يريده الزبون</strong> (عند بوابة الوصول المتفق عليها، أو الفندق، أو الرياض/نقطة قريبة يمكن الوصول إليها بالسيارة) مع تنسيق مسبق عبر واتساب على مدار الساعة.</p>
-          <h3>متى تحتاج سيارة في مراكش؟ ومتى لا تحتاجها؟</h3>
-          <p>لنكن صريحين: المدينة القديمة تُزار مشياً، وهي متاهة من الأزقة المخصصة للراجلين، ومعظم الرياضات داخل الأسوار بلا مواقف. لكن السيارة تصبح ضرورية بمجرد الخروج من الأسوار:</p>
-          <ul>
-            <li><strong>الأطلس الكبير</strong> – إمليل ونقطة انطلاق توبقال على بعد ساعة ونصف جنوباً.</li>
-            <li><strong>وادي أوريكا</strong> – حوالي ساعة، شلالات وقرى أمازيغية.</li>
-            <li><strong>أكافاي</strong> – الصحراء الحجرية على بعد 40 دقيقة.</li>
-            <li><strong>الصويرة</strong> – نحو ساعتين ونصف غرباً نحو المحيط الأطلسي.</li>
-            <li><strong>ورزازات ووادي درعة</strong> – عبر ممر تيزي نتيشكا، حوالي 4 ساعات.</li>
-          </ul>
-          <h3>القيادة في مراكش وما حولها</h3>
-          <ul>
-            <li><strong>اركن خارج المدينة القديمة:</strong> توجد مواقف محروسة قرب الأبواب الرئيسية (باب دكالة، باب جديد، الكتبية).</li>
-            <li><strong>تيزي نتيشكا طريق جبلي:</strong> اختر سيارة بمحرك كافٍ وانطلق باكراً.</li>
-            <li><strong>الحرارة:</strong> في يوليوز وغشت تتجاوز الحرارة 40 درجة بانتظام؛ تأكد من عمل المكيف واحمل معك ماءً.</li>
-          </ul>
-          <h3>استلام السيارة في مراكش (RAK)</h3>
-          <ol>
-            <li>اختر مطار مراكش المنارة (RAK) أو المكان الذي يناسبك للتسليم.</li>
-            <li>أضف رقم رحلتك أو عنوان التسليم المطلوب.</li>
-            <li>يستقبلك أحد أعضاء فريقنا في الموقع المتفق عليه لإتمام الإجراءات.</li>
-            <li>نفحص السيارة معك ونسجّل حالتها قبل التوقيع.</li>
-          </ol>
           <h3>معلومات الخدمة</h3>
           <ul>
             <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الطلب في مطار مراكش المنارة (RAK) أو المدينة (بدون مكتب داخل المطار)</li>
@@ -1490,22 +1447,7 @@
           </div>
           <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار الرباط سلا الدولي</h2>
           <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار الرباط سلا (RBA)</h3>
-          <p>مطار الرباط سلا يخدم عاصمة المغرب من الضفة الأخرى لنهر أبي رقراق، في سلا على بعد نحو <strong>8 كيلومترات شرق-شمال شرق الرباط</strong>. <strong>Sovana Car</strong> شركة مغربية بأسطول خاص، ولسنا موقع مقارنة أسعار.</p>
           <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار الرباط سلا؛ يتم التسليم والاستلام <strong>حسب الاتفاق سواء في المطار أو في وسط مدينة الرباط أو سلا</strong> مع تنسيق مسبق عبر واتساب على مدار الساعة.</p>
-          <h3>إلى أين تقودك الطرق من الرباط</h3>
-          <ul>
-            <li><strong>الدار البيضاء</strong> – نحو 90 كيلومتراً جنوب غرباً عبر الطريق السيار A3.</li>
-            <li><strong>مكناس ووليلي</strong> – حوالي ساعتين ونصف.</li>
-            <li><strong>فاس</strong> – نحو ساعتين ونصف عبر الطريق السيار.</li>
-            <li><strong>القنيطرة ومولاي بوسلهام</strong> – شمالاً نحو البحيرة.</li>
-            <li><strong>طنجة</strong> – حوالي 3 ساعات شمالاً عبر A1.</li>
-          </ul>
-          <h3>ملاحظات عملية</h3>
-          <ul>
-            <li><strong>المطار في سلا وليس في الرباط:</strong> احسب نحو 20 دقيقة للوصول إلى وسط الرباط.</li>
-            <li><strong>رسوم الطرق السيارة:</strong> A1 وA3 بمقابل؛ احتفظ ببعض النقد.</li>
-            <li><strong>الركن في الحي الإداري:</strong> استعمل المواقف المرخصة.</li>
-          </ul>
           <h3>معلومات الخدمة</h3>
           <ul>
             <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الاتفاق في مطار الرباط سلا (RBA) أو المدينة (بدون مكتب داخل المطار)</li>
@@ -1526,16 +1468,7 @@
           </div>
           <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار طنجة - ابن بطوطة الدولي - TNG</h2>
           <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير سيارات في مطار طنجة ابن بطوطة مع Sovana Car</h3>
-          <p><strong>Sovana Car</strong> توفر لك خدمة مريحة وسهلة عند وصولك إلى <strong>مطار طنجة ابن بطوطة (TNG)</strong> أو داخل مدينة طنجة بأسطول حديث وأسعار واضحة.</p>
-          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار طنجة ابن بطوطة؛ يتم التسليم والاستلام <strong>حسب الاتفاق سواء في المطار أو داخل مدينة طنجة</strong> مع تنسيق مسبق عبر واتساب على مدار الساعة طوال أيام الأسبوع.</p>
-          <h3>أين يمكنك الذهاب بسيارتك من مطار طنجة؟</h3>
-          <ul>
-            <li><strong>وسط مدينة طنجة</strong> – الفنادق، الكورنيش، الميناء والأسواق.</li>
-            <li><strong>رأس سبارتيل وكهف هرقل</strong> – إطلالات المحيط.</li>
-            <li><strong>شفشاون</strong> – المدينة الزرقاء في جبال الريف.</li>
-            <li><strong>تطوان ومارتيل</strong> – التاريخ والشواطئ على البحر المتوسط.</li>
-            <li><strong>أصيلة</strong> – مدينة هادئة بفن جداري وإطلالات بحرية جميلة.</li>
-          </ul>
+          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار طنجة ابن بطوطة؛ يتم التسليم والاستلام <strong>حسب الاتفاق سواء في المطار أو داخل مدينة طنجة</strong> مع تنسيق مسبق عبر واتساب على مدار الساعة.</p>
           <h3>معلومات الخدمة</h3>
           <ul>
             <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الاتفاق في مطار طنجة ابن بطوطة (TNG) أو مدينة طنجة (بدون مكتب داخل المطار)</li>
@@ -1556,17 +1489,7 @@
           </div>
           <h2 style="margin:0 0 6px;font-size:26px;color:#111827;">مطار أكادير المسيرة الدولي</h2>
           <h3 style="margin:0 0 14px;font-size:20px;color:var(--navy);">تأجير السيارات في مطار أكادير المسيرة (AGA)</h3>
-          <p>يقع مطار المسيرة في جماعة تمسية، على بعد نحو <strong>20 كيلومتراً جنوب شرق أكادير</strong>. <strong>Sovana Car</strong> شركة مغربية بأسطول خاص، ولسنا موقع مقارنة أسعار.</p>
-          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار أكادير المسيرة؛ يتم التسليم والاستلام <strong>حسب الاتفاق سواء في المطار أو داخل مدينة أكادير</strong> مع تنسيق مسبق عبر واتساب على مدار الساعة طوال أيام الأسبوع.</p>
-          <h3>إلى أين تأخذك السيارة</h3>
-          <ul>
-            <li><strong>تغازوت وتامراغت</strong> – قريتا ركوب الأمواج على بعد 20 كيلومتراً شمالاً.</li>
-            <li><strong>وادي الجنة (Paradise Valley)</strong> – مضيق النخيل والبرك الصخرية فوق إيموزار.</li>
-            <li><strong>المنتزه الوطني سوس ماسة</strong> – جنوباً على الساحل.</li>
-            <li><strong>تارودانت</strong> – على بعد 80 كيلومتراً عبر غابات الأركان.</li>
-            <li><strong>سيدي إفني وساحل لكزيرة</strong> – منحدرات حمراء مذهلة جنوباً.</li>
-            <li><strong>تافراوت والأطلس الصغير</strong> – مناظر غرانيتية.</li>
-          </ul>
+          <p><strong>كيف تستلم سيارتك:</strong> ليس لدينا مكتب داخل مطار أكادير المسيرة؛ يتم التسليم والاستلام <strong>حسب الاتفاق سواء في المطار أو داخل مدينة أكادير</strong> مع تنسيق مسبق عبر واتساب على مدار الساعة.</p>
           <h3>معلومات الخدمة</h3>
           <ul>
             <li><strong>الخدمة:</strong> Sovana Car - تسليم حسب الاتفاق في مطار أكادير المسيرة (AGA) أو مدينة أكادير (بدون مكتب داخل المطار)</li>
@@ -1614,6 +1537,8 @@
       `;
     }
     function renderTermsPage() {
+      const t = document.getElementById("termsPageTitle");
+      if (t) t.textContent = DICT[lang].ft_terms;
       const box = document.getElementById("termsContainer");
       if (!box) return;
       box.innerHTML = `
@@ -1623,36 +1548,67 @@
           <li><strong>«المستأجر»:</strong> كل سائق وكل دافع مدرج في عقد الإيجار ووقّع عليه بصفته مستأجراً.</li>
           <li><strong>«السيارة»:</strong> السيارة أو المركبة المؤجرة للقيادة وفق البنود المتفق عليها في عقد الإيجار.</li>
           <li><strong>«الأضرار»:</strong> أي تلف أو عيب يلحق بالسيارة، بما في ذلك كسر الزجاج والمصابيح والمرايا والأضواء الأمامية.</li>
-          <li><strong>«سرقة السيارة»:</strong> تشمل سرقة التخريب للإكسسوارات ومحاولة السرقة.</li>
           <li><strong>«MAD»:</strong> الدرهم المغربي.</li>
         </ul>
         <h3>المادة 2 – شروط الأهلية لاستئجار سيارة</h3>
         <ul>
           <li>يجب أن يكون أي سائق حاصلاً على رخصة سياقة سارية المفعول منذ <strong>12 شهراً على الأقل</strong>.</li>
-          <li>الحد الأدنى للعمر <strong>21 سنة</strong> (رسم «السائق الشاب» قد يُطبّق بين 18 و20 سنة).</li>
-          <li>يُطلب عند بداية الإيجار دفع مقدم الإيجار بالإضافة إلى الوديعة (الضمان).</li>
+          <li>الحد الأدنى للعمر <strong>21 سنة</strong>.</li>
         </ul>
-        <h3>المادة 3 – السيارة</h3>
-        <h4>3.1 حالة السيارة</h4>
-        <p>يجب إعادة السيارة بالحالة التي استلمتموها بها، وسيتم تحميل المستأجر تكلفة أي إعادة تهيئة زائدة.</p>
-        <h4>3.2 استخدام السيارة</h4>
-        <ul>
-          <li>لا يجوز قيادة السيارة خارج المغرب بدون إذن كتابي من <strong>Sovana Car</strong>.</li>
-          <li>المستأجر مسؤول عن المخالفات المرتكبة خلال الإيجار.</li>
-          <li>يُمنع منعاً باتاً القيادة تحت تأثير الكحول أو المخدرات.</li>
-        </ul>
-        <h3>المادة 4 – مدة الإيجار</h3>
-        <p>تُحدَّد الإيجارات بفترات غير قابلة للتقسيم لمدة 24 ساعة. لتمديد المدة يجب إبلاغ <strong>Sovana Car</strong> مسبقاً.</p>
-        <h3>المادة 5 – الدفع والضمان وسياسة الإلغاء</h3>
-        <ul>
-          <li>الوقود الناقص يُحسب بسعر 10 دراهم/لتر + 200 درهم رسوم خدمة التزود بالوقود.</li>
-          <li>فقدان المفتاح أو الوثائق: 1500 درهم لكل قطعة.</li>
-          <li>أي إلغاء بإشعار أقل من 48 ساعة سيُفرض عنه رسوم 800 درهم.</li>
-        </ul>
-        <h3>المادة 6 – شروط التأمين والمساعدة</h3>
+        <h3>المادة 3 – استخدام السيارة والمدة</h3>
+        <p>لا يجوز قيادة السيارة خارج المغرب بدون إذن كتابي من <strong>Sovana Car</strong>، والمستأجر مسؤول عن المخالفات المرتكبة خلال الإيجار.</p>
+        <h3>المادة 4 – التأمين والمساعدة</h3>
         <p>جميع سياراتنا مغطاة بتأمين مسؤولية قانونية تجاه الغير وفقاً للقوانين السائدة في المغرب، مع خدمة المساعدة عبر <strong>Sovana Car</strong>.</p>
       `;
     }
+
+    function openPrivacyPage() {
+      const t = document.getElementById("termsPageTitle");
+      if (t) t.textContent = DICT[lang].ft_privacy;
+      const box = document.getElementById("termsContainer");
+      if (!box) return;
+      box.innerHTML = `
+        <h2 style="margin-top:0;">سياسة الخصوصية — Sovana Car</h2>
+        <p style="color:var(--muted);"><em>آخر تحديث: دجنبر 2026</em></p>
+        <h3>1. البيانات التي نجمعها</h3>
+        <ul>
+          <li>بيانات التواصل: الاسم، رقم الهاتف (واتساب)، والبريد الإلكتروني.</li>
+          <li>تفاصيل الحجز: نقطة التسليم والإرجاع، التواريخ، فئة السيارة، ورقم الرحلة إن وُجد.</li>
+          <li>بيانات السائق عند الكراء: رخصة السياقة وبطاقة التعريف أو جواز السفر.</li>
+          <li>بيانات تقنية أساسية (مثل نوع المتصفح) لأمان الموقع وتشغيله.</li>
+        </ul>
+        <h3>2. أغراض الاستخدام والأساس القانوني</h3>
+        <p>نستخدم البيانات لتأكيد الحجز، التنسيق للتسليم، الدعم 24/7، والامتثال للقوانين المعمول بها في المغرب (بما فيها مقتضيات القانون <strong>09-08</strong> المتعلق بحماية المعطيات ذات الطابع الشخصي).</p>
+        <h3>3. المشاركة والاحتفاظ وحقوقك</h3>
+        <p>لا نبيع بياناتك. نحتفظ بها للمدة اللازمة لإتمام الحجز والالتزامات القانونية، ويحق لك طلب الاطلاع أو التصحيح أو الحذف عبر واتساب <a href="https://wa.me/212601974395" target="_blank" rel="noopener">+212 601 974 395</a> أو البريد <a href="mailto:info@sovanacars.com">info@sovanacars.com</a>.</p>
+      `;
+      goPage("terms");
+    }
+
+    function openCookiesPage() {
+      const t = document.getElementById("termsPageTitle");
+      if (t) t.textContent = DICT[lang].ft_cookies;
+      const box = document.getElementById("termsContainer");
+      if (!box) return;
+      box.innerHTML = `
+        <h2 style="margin-top:0;">سياسة ملفات تعريف الارتباط | Sovana Car</h2>
+        <p>يُخزّن موقع <strong>Sovana Car</strong> ملفات تعريف ارتباط صغيرة على جهازك لتحسين التصفح وحفظ إعدادات مثل اللغة. يمكنك متابعة التصفح مع حظرها، لكن بعض الميزات قد لا تعمل كما ينبغي.</p>
+        <h3>ما هو ملف تعريف الارتباط؟</h3>
+        <p>ملف نصي صغير يحفظ تفضيلاتك ولا يمنح المواقع صلاحية الوصول إلى بقية ملفات جهازك أو إلى بيانات لم تقدّمها.</p>
+        <h3>كيفية تعطيل ملفات تعريف الارتباط</h3>
+        <p>يمكنك إدارة أو حذف ملفات تعريف الارتباط مباشرة من إعدادات المتصفح.</p>
+        <h3>أنواع الملفات</h3>
+        <ul>
+          <li><strong>الملفات المؤقتة (الجلسة):</strong> تُحذف تلقائياً عند إغلاق المتصفح.</li>
+          <li><strong>الملفات الدائمة:</strong> تبقى لتذكّر إعداداتك في الزيارات اللاحقة.</li>
+          <li><strong>ملفات الطرف الأول:</strong> يضبطها الموقع مباشرة.</li>
+          <li><strong>ملفات الطرف الثالث:</strong> تأتي من محتوى مدمج أو أدوات قياس خارجية.</li>
+        </ul>
+        <p>لمزيد من التفاصيل: <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener">allaboutcookies.org</a> — <a href="https://www.youronlinechoices.eu" target="_blank" rel="noopener">youronlinechoices.eu</a>.</p>
+      `;
+      goPage("terms");
+    }
+
     function renderAdmin() {
       const box = document.getElementById("adminList");
       if (!bookings.length) { box.innerHTML = "<p style='color:var(--muted);'>No bookings yet.</p>"; return; }
