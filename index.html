@@ -527,7 +527,7 @@
         <h2 class="hero-name" id="bkCar"></h2>
         <div class="hero-sub" id="bkSub" data-t="similar_car"></div>
         <div class="hero-specs" id="bkSpecs"></div>
-        <div class="hero-img-box"><img id="bkImg" src="" alt="" /></div>
+        <div class="hero-img-box"><img id="bkImg" src="" alt="" decoding="async" /></div>
       </div>
     </div>
 
@@ -837,6 +837,12 @@
 
   <script>
     const FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="150"><rect width="320" height="150" rx="12" fill="#e5e7eb"/><text x="160" y="80" text-anchor="middle" font-family="Arial" font-size="16" fill="#374151">Sovana Car</text></svg>');
+    const IMG_VERSION = "v2";
+    function carImgSrc(img) {
+      if (!img || img.startsWith("data:")) return img || FALLBACK;
+      return `${img}?v=${IMG_VERSION}`;
+    }
+
     const WHATSAPP_NUMBER = "212601974395";
     const FLAGS = {
       en: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="11"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="6"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="17"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="10"/></svg>',
@@ -1300,7 +1306,7 @@
       document.getElementById("bkCat").textContent = trCat(selectedCar.cat);
       document.getElementById("bkCar").textContent = selectedCar.name;
       document.getElementById("bkSub").textContent = DICT[lang].similar_car;
-      document.getElementById("bkImg").src = selectedCar.img;
+      document.getElementById("bkImg").src = carImgSrc(selectedCar.img);
       document.getElementById("bkImg").onerror = function() { this.onerror = null; this.src = FALLBACK; };
       document.getElementById("bkSpecs").innerHTML = `
         <div class="spec"><i style="color:#facc15;">⛽</i><span>${trFuel(selectedCar.fuel)}</span></div>
@@ -1472,7 +1478,7 @@
           <div class="car-cat">${trCat(c.cat)}</div>
           <div class="car-name">${c.name}</div>
           <div class="car-sub">${DICT[lang].similar_car}</div>
-          <div class="img-box"><img src="${c.img}" alt="${c.name}" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK;" /></div>
+          <div class="img-box"><img src="${carImgSrc(c.img)}" alt="${c.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=FALLBACK;" /></div>
           <div class="specs-grid">
             <div class="spec"><i>⛽</i><span>${trFuel(c.fuel)}</span></div>
             <div class="spec"><i>⚙</i><span>${trGear(c.gear)}</span></div>
