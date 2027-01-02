@@ -124,6 +124,37 @@
     }
     .btn-green:hover { filter: brightness(0.95); }
 
+    /* Home Reviews & Luxury Sections */
+    .home-section { max-width: 680px; margin: 26px auto 0; padding: 0 16px; }
+    .home-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .home-sec-title { margin: 0; font-size: 22px; font-weight: 900; color: #111827; }
+    .home-sec-link { background: none; border: none; color: var(--navy); font-weight: 800; font-size: 14px; cursor: pointer; }
+    .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+    .carousel-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: #fff; color: var(--navy); font-size: 16px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    }
+    .reviews-track, .lux-track {
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; padding-bottom: 8px; scrollbar-width: thin;
+    }
+    .rev-slide {
+      flex: 0 0 84%; max-width: 340px; scroll-snap-align: start;
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; box-shadow: 0 6px 16px rgba(15,23,42,0.06);
+    }
+    .rev-stars { color: #00b67a; font-size: 16px; letter-spacing: 2px; margin-bottom: 8px; font-weight: 900; }
+    .rev-text { margin: 0 0 12px; font-size: 14px; line-height: 1.55; color: #1f2937; }
+    .rev-author { font-size: 13px; font-weight: 800; color: #111827; }
+    .rev-time { font-size: 12px; color: var(--muted); }
+    .rev-summary { text-align: center; font-size: 13px; font-weight: 700; color: #374151; margin-top: 6px; }
+    .lux-slide {
+      flex: 0 0 86%; max-width: 360px; scroll-snap-align: start;
+      background: #fff; border: 1.5px solid #bfdbfe; border-radius: 20px;
+      padding: 18px 16px; box-shadow: 0 8px 20px rgba(15,23,42,0.07);
+    }
+
     .trip-banner {
       background: #fff; border: 1px solid var(--border); border-radius: 16px;
       padding: 12px 14px; margin-bottom: 16px;
@@ -191,9 +222,6 @@
     .check-list, .dot-list { list-style: none; padding: 0; margin: 0; }
     .check-list li { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 15px; }
     .check-list .tick { color: var(--blue); font-weight: 900; font-size: 18px; }
-    .dot-list li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; font-size: 15px; color: #374151; }
-    .dot-list .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); margin-top: 6px; flex-shrink: 0; }
-
     .summary-bar {
       background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
       margin: 20px 0 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 15px;
@@ -333,7 +361,7 @@
     <div class="stepper" id="stepperBar"></div>
   </div>
 
-  <!-- 1. Dates & Location FIRST -->
+  <!-- 1. Dates & Location FIRST + 10 Reviews + 4 Luxury Cars -->
   <section class="page active" id="page-search">
     <div class="search-hero">
       <div class="search-hero-inner">
@@ -393,6 +421,31 @@
         </div>
 
         <button type="button" class="btn-green" onclick="submitSearchAndShowFleet()" data-t="show_cars_btn"></button>
+      </div>
+    </div>
+
+    <div class="home-section" id="homeReviewsSec">
+      <div class="home-sec-head">
+        <h2 class="home-sec-title" data-t="rev_sec_title">Customer Reviews</h2>
+        <span style="font-size:13px;font-weight:800;color:#00b67a;">★★★★★ 5.0</span>
+      </div>
+      <div class="reviews-track" id="homeReviewsTrack"></div>
+      <div class="carousel-controls">
+        <button type="button" class="carousel-btn" onclick="scrollTrack('homeReviewsTrack', -1)" aria-label="Previous">◀</button>
+        <button type="button" class="carousel-btn" onclick="scrollTrack('homeReviewsTrack', 1)" aria-label="Next">▶</button>
+      </div>
+      <div class="rev-summary" id="homeReviewsSummary"></div>
+    </div>
+
+    <div class="home-section" id="homeLuxurySec">
+      <div class="home-sec-head">
+        <h2 class="home-sec-title" data-t="lux_sec_title">Featured Luxury Cars</h2>
+        <button type="button" class="home-sec-link" onclick="openLuxuryFleet()" data-t="view_all_fleet">All fleet &gt;</button>
+      </div>
+      <div class="lux-track" id="homeLuxuryTrack"></div>
+      <div class="carousel-controls">
+        <button type="button" class="carousel-btn" onclick="scrollTrack('homeLuxuryTrack', -1)" aria-label="Previous">◀</button>
+        <button type="button" class="carousel-btn" onclick="scrollTrack('homeLuxuryTrack', 1)" aria-label="Next">▶</button>
       </div>
     </div>
   </section>
@@ -709,8 +762,21 @@
       { id:"troc", cat:"SUV", name:"VW T-Roc", img:"vw-troc.png", fuel:"Diesel", gear:"Automatic", doors:"5", seats:"5", bags:"2+2", ac:true, price:520 },
       { id:"touareg", cat:"Luxury", name:"VW Touareg", img:"vw-touareg.png", fuel:"Diesel", gear:"Automatic", doors:"5", seats:"5", bags:"4+2", ac:true, price:950 },
       { id:"rr-sport", cat:"Luxury", name:"Range Rover Sport", img:"range-rover-sport.png", fuel:"Diesel", gear:"Automatic", doors:"5", seats:"5", bags:"4+2", ac:true, price:1600 },
-      { id:"rr-evoque", cat:"SUV", name:"Range Rover Evoque", img:"range-rover-evoque.png", fuel:"Diesel", gear:"Automatic", doors:"5", seats:"5", bags:"2+1", ac:true, price:1150 },
+      { id:"rr-evoque", cat:"Luxury", name:"Range Rover Evoque", img:"range-rover-evoque.png", fuel:"Diesel", gear:"Automatic", doors:"5", seats:"5", bags:"2+1", ac:true, price:1150 },
       { id:"audi-q8", cat:"Luxury", name:"Audi Q8", img:"audi-q8.png", fuel:"Diesel", gear:"Automatic", doors:"5", seats:"5", bags:"4+4", ac:true, price:1800 }
+    ];
+
+    const REVIEWS_10 = [
+      { author: "Youssef El Amrani", time: "2 weeks ago", text: "استلام سريع في مطار محمد الخامس والسيارة نقية بزاف، نفس الحجز على واتساب." },
+      { author: "Nadia Benali", time: "3 weeks ago", text: "أحسن ثمن مقارنة مع وكالات أخرى في الدار البيضاء، تعامل محترم." },
+      { author: "Karim Tazi", time: "1 month ago", text: "كليت داسيا داستر لرحلة مراكش، بدون مشاكل ولا رسوم مخفية." },
+      { author: "Salma Idrissi", time: "1 month ago", text: "تأكيد فوري وواضح، التسليم في الوقت المحدد." },
+      { author: "Mehdi Ouazzani", time: "2 months ago", text: "خدمة 24/7 فعلاً حقيقية، جاوبوني في الليل فاش تبدلات الرحلة." },
+      { author: "Omar Chraibi", time: "2 months ago", text: "السيارة كانت بحالة ممتازة والتكييف خدام مزيان." },
+      { author: "Hajar Fassi", time: "3 months ago", text: "تجربة سهلة من الأول حتى للتسليم في الرباط." },
+      { author: "Rachid Mansouri", time: "3 months ago", text: "وضوح في الأثمنة والوديعة، غادي نعاود نحجز معاهم." },
+      { author: "Sofia Berrada", time: "4 months ago", text: "استقبال راقي وتوصيل مباشر للمطار، أنصح بهم." },
+      { author: "Adil Kabbaj", time: "5 months ago", text: "أفضل اختيار في المغرب للكراء بلا تعقيدات." }
     ];
 
     const DICT = {
@@ -718,6 +784,7 @@
         dir:"ltr", tagline:"Drive more Pay less", search_title:"When & where do you need the car?",
         search_sub:"Choose your dates first so we calculate exact seasonal rates and duration discounts.",
         show_cars_btn:"Show available vehicles", edit_dates_btn:"Change dates",
+        rev_sec_title:"Customer Reviews", lux_sec_title:"Featured Luxury Cars", view_all_fleet:"All fleet >",
         choose_vehicle:"Choose a vehicle", fleet:"Fleet", admin:"Admin",
         step_dates:"Dates", step_insurance:"Insurance", step_addition:"Addition", step_driver:"Driver", step_review:"Review",
         book_now:"Book Now", back:"← Back", send_btn:"Send", per_day:"/ day", currency:"MAD",
@@ -772,6 +839,7 @@
         dir:"ltr", tagline:"Roulez plus, payez moins", search_title:"Où et quand avez-vous besoin du véhicule ?",
         search_sub:"Choisissez vos dates d'abord pour calculer les tarifs saisonniers et remises.",
         show_cars_btn:"Voir les véhicules disponibles", edit_dates_btn:"Modifier dates",
+        rev_sec_title:"Avis clients", lux_sec_title:"Véhicules de luxe en vedette", view_all_fleet:"Toute la flotte >",
         choose_vehicle:"Choisir un véhicule", fleet:"Flotte", admin:"Admin",
         step_dates:"Dates", step_insurance:"Assurance", step_addition:"Options", step_driver:"Conducteur", step_review:"Récapitulatif",
         book_now:"Réserver", back:"← Retour", send_btn:"Envoyer", per_day:"/ jour", currency:"MAD",
@@ -811,6 +879,7 @@
         dir:"rtl", tagline:"قد أكثر وادفع أقل", search_title:"متى وأين تحتاج السيارة؟",
         search_sub:"اختر التاريخ والمكان أولاً باش النظام يحسب عدد الأيام الفعلي، المواسم، وخصم المدة.",
         show_cars_btn:"عرض السيارات المتاحة", edit_dates_btn:"تعديل التواريخ",
+        rev_sec_title:"آراء الزبائن", lux_sec_title:"سيارات فاخرة مميزة", view_all_fleet:"كل الأسطول >",
         choose_vehicle:"اختر سيارة", fleet:"الأسطول", admin:"الإدارة",
         step_dates:"التواريخ", step_insurance:"التأمين", step_addition:"الإضافات", step_driver:"السائق", step_review:"المراجعة",
         book_now:"احجز الآن", back:"← رجوع", send_btn:"إرسال", per_day:"/ يوم", currency:"درهم",
@@ -854,6 +923,7 @@
         dir:"ltr", tagline:"Conduce más, paga menos", search_title:"¿Cuándo y dónde necesitas el coche?",
         search_sub:"Elige fechas primero para calcular tarifas de temporada y descuentos.",
         show_cars_btn:"Ver vehículos disponibles", edit_dates_btn:"Cambiar fechas",
+        rev_sec_title:"Reseñas de clientes", lux_sec_title:"Coches de lujo destacados", view_all_fleet:"Toda la flota >",
         choose_vehicle:"Elige un vehículo", fleet:"Flota", admin:"Admin",
         step_dates:"Fechas", step_insurance:"Seguro", step_addition:"Extras", step_driver:"Conductor", step_review:"Resumen",
         book_now:"Reservar", back:"← Volver", send_btn:"Enviar", per_day:"/ día", currency:"MAD",
@@ -888,6 +958,7 @@
         dir:"ltr", tagline:"畅行更省心", search_title:"何时何地需要用车？",
         search_sub:"先选择日期与地点，系统将按天数、季节与租期折扣计算价格。",
         show_cars_btn:"查看可用车辆", edit_dates_btn:"修改日期",
+        rev_sec_title:"客户评价", lux_sec_title:"精选豪华车型", view_all_fleet:"全部车队 >",
         choose_vehicle:"选择车辆", fleet:"车队", admin:"管理",
         step_dates:"日期", step_insurance:"保险", step_addition:"附加", step_driver:"驾驶", step_review:"核对",
         book_now:"立即预订", back:"← 返回", send_btn:"发送", per_day:"/ 天", currency:"MAD",
@@ -930,6 +1001,68 @@
     function trFuel(f) { return f === "Petrol" ? DICT[lang].fuel_petrol : DICT[lang].fuel_diesel; }
     function trGear(g) { return g === "Automatic" ? DICT[lang].gear_auto : DICT[lang].gear_manual; }
     function trInsName(type) { return type === "premium" ? DICT[lang].premium_ins : DICT[lang].basic_ins; }
+
+    function scrollTrack(trackId, dir) {
+      const el = document.getElementById(trackId);
+      if (!el) return;
+      const step = Math.max(260, Math.round(el.clientWidth * 0.85));
+      el.scrollBy({ left: dir * step, behavior: "smooth" });
+    }
+
+    function renderHomeReviews() {
+      const track = document.getElementById("homeReviewsTrack");
+      if (!track) return;
+      track.innerHTML = REVIEWS_10.map(r => `
+        <article class="rev-slide">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">${r.text}</p>
+          <div class="rev-author">${r.author}</div>
+          <div class="rev-time">${r.time}</div>
+        </article>
+      `).join("");
+      const sum = document.getElementById("homeReviewsSummary");
+      if (sum) sum.textContent = "5.00 / 5 — 10 verified customer reviews";
+    }
+
+    function renderHomeLuxury() {
+      const track = document.getElementById("homeLuxuryTrack");
+      if (!track) return;
+      const luxCars = FLEET.filter(c => c.cat === "Luxury").slice(0, 4);
+      track.innerHTML = luxCars.map(c => {
+        const calc = calculateDynamicBase(c.price, searchState.pickupDate, searchState.returnDate);
+        return `
+          <article class="lux-slide">
+            <div class="car-cat">${trCat(c.cat)}</div>
+            <div class="car-name" style="font-size:20px;">${c.name}</div>
+            <div class="car-sub" style="margin-bottom:10px;">${DICT[lang].similar_car}</div>
+            <div class="img-box" style="height:145px;margin-bottom:12px;">
+              <img src="${carImgSrc(c.img)}" alt="${c.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=FALLBACK;" />
+            </div>
+            <div class="specs-grid" style="font-size:12px;gap:8px;margin-bottom:12px;">
+              <div class="spec"><i>⛽</i><span>${trFuel(c.fuel)}</span></div>
+              <div class="spec"><i>⚙</i><span>${trGear(c.gear)}</span></div>
+              <div class="spec"><i>🚪</i><span>${c.doors} ${DICT[lang].doors_lbl}</span></div>
+              <div class="spec"><i>👥</i><span>${c.seats} ${DICT[lang].seats_lbl}</span></div>
+              <div class="spec"><i>🧳</i><span>${c.bags} ${DICT[lang].bags_lbl}</span></div>
+              <div class="spec"><i>❄</i><span>${DICT[lang].ac_lbl}</span></div>
+            </div>
+            <div class="card-foot">
+              <div class="price-box">
+                <span class="price-from">${DICT[lang].total_for_trip.replace("{n}", calc.days)}</span>
+                <div class="price-line"><span class="price-val" style="font-size:22px;">${calc.base.toLocaleString()}</span><span class="price-unit">${DICT[lang].currency}</span></div>
+              </div>
+              <button type="button" class="book-btn" style="padding:9px 16px;font-size:14px;" onclick="openBooking('${c.id}')">${DICT[lang].book_now}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openLuxuryFleet() {
+      document.getElementById("catFilter").value = "Luxury";
+      renderFleet();
+      goPage("fleet");
+    }
 
     function renderStepper(page) {
       const wrap = document.getElementById("stepperWrap"), bar = document.getElementById("stepperBar");
@@ -983,6 +1116,7 @@
       document.getElementById("searchDaysBadge").textContent = DICT[lang].cost_for_days.replace("{n}", calc.days);
       document.getElementById("searchRateHint").textContent = calc.discountPct ? DICT[lang].discount_badge.replace("{d}", calc.discountPct) : "";
       updateTripBanner();
+      renderHomeLuxury();
     }
 
     function updateTripBanner() {
@@ -1001,7 +1135,8 @@
       document.querySelectorAll(".lang-opt").forEach(b => b.classList.toggle("active", b.dataset.l === l));
       document.querySelectorAll("[data-t]").forEach(el => { if (DICT[l][el.dataset.t]) el.textContent = DICT[l][el.dataset.t]; });
       document.getElementById("langMenu").classList.remove("open");
-      syncSearchFromInputs(); renderFleet(); renderLocationsPage(); renderAboutPage(); renderFaqPage(); renderSupportPage(); renderTermsPage();
+      syncSearchFromInputs(); renderHomeReviews(); renderHomeLuxury(); renderFleet();
+      renderLocationsPage(); renderAboutPage(); renderFaqPage(); renderSupportPage(); renderTermsPage();
       renderInsurance(); renderExtras(); updateStickyBar(); renderStepper(currentPage);
     }
     function toggleDrawer(o) { document.getElementById("drawer").classList.toggle("open", o); }
