@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sovana Car — Choose a vehicle</title>
+  <title>Sovana Car — Search & Choose a vehicle</title>
   <style>
     :root {
       --red: #d93848;
@@ -88,16 +88,14 @@
       content: "";
       position: absolute;
       top: 20px;
-      inset-inline-start: calc(50% + 28px);
-      width: calc(100% - 56px);
+      inset-inline-start: calc(50% + 24px);
+      width: calc(100% - 48px);
       height: 4px;
       border-radius: 99px;
       background: #d1d5db;
       z-index: -1;
     }
-    .step-item.done:not(:last-child)::after {
-      background: var(--price-red);
-    }
+    .step-item.done:not(:last-child)::after { background: var(--price-red); }
     .step-item.active:not(:last-child)::after {
       background: linear-gradient(to right, var(--price-red) 35%, #d1d5db 35%);
     }
@@ -105,28 +103,74 @@
       background: linear-gradient(to left, var(--price-red) 35%, #d1d5db 35%);
     }
     .step-circle {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: #eceef2; color: #111827; font-size: 16px; font-weight: 900;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #eceef2; color: #111827; font-size: 15px; font-weight: 900;
       display: flex; align-items: center; justify-content: center;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
     .step-item.done .step-circle,
     .step-item.active .step-circle {
       background: var(--price-red); color: #fff;
       box-shadow: 0 6px 14px rgba(225, 43, 73, 0.28);
     }
-    .step-item.active .step-circle { transform: scale(1.06); }
     .step-label {
-      margin-top: 6px; font-size: 12px; font-weight: 800; color: var(--price-red);
-      text-align: center; min-height: 16px;
+      margin-top: 6px; font-size: 11px; font-weight: 800; color: var(--price-red);
+      text-align: center; min-height: 15px;
     }
 
     .wrap { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
     .page { display: none; }
     .page.active { display: block; }
 
+    /* Search / Dates-first page */
+    .search-hero {
+      background: linear-gradient(135deg, #1d5d9b 0%, #0b4da2 100%);
+      color: #fff; padding: 26px 16px 32px;
+    }
+    .search-hero-inner { max-width: 680px; margin: 0 auto; }
+    .search-hero h1 { margin: 0 0 6px; font-size: 30px; font-weight: 900; }
+    .search-hero p { margin: 0; color: #dbeafe; font-size: 15px; }
+
+    .search-card {
+      background: var(--yellow); border-radius: 20px; padding: 20px 18px;
+      margin-top: -16px; box-shadow: 0 12px 26px rgba(15,23,42,0.12);
+    }
+    .lbl { display: block; font-size: 14px; font-weight: 800; margin: 12px 0 6px; color: #111827; }
+    .lbl:first-child { margin-top: 0; }
+    select, input {
+      width: 100%; padding: 12px 13px; border-radius: 10px;
+      border: 1px solid #d1d5db; background: #fff; font-size: 15px; font-weight: 600; color: #111827;
+    }
+    .search-card select, .search-card input { border: none; }
+    .row-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .check-row input { width: 18px; height: 18px; margin: 0; }
+
+    .search-meta {
+      background: rgba(255,255,255,0.92); border-radius: 12px; padding: 12px 14px;
+      margin: 16px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-weight: 900; font-size: 15px;
+    }
+    .btn-green {
+      width: 100%; background: var(--green); color: #fff; border: none;
+      border-radius: 12px; padding: 15px; font-size: 17px; font-weight: 900; cursor: pointer;
+    }
+    .btn-green:hover { filter: brightness(0.95); }
+
+    .trip-banner {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+    }
+    .trip-banner-info { font-size: 13px; font-weight: 800; color: #111827; line-height: 1.45; }
+    .trip-banner-info small { display: block; color: var(--muted); font-weight: 700; }
+    .btn-edit-trip {
+      background: #eff6ff; color: var(--navy); border: 1px solid #bfdbfe;
+      border-radius: 10px; padding: 8px 13px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+
     .title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-    h1.fleet-title, h2.fleet-title { margin: 0; font-size: 30px; font-weight: 800; color: #111827; }
+    h2.fleet-title { margin: 0; font-size: 28px; font-weight: 800; color: #111827; }
     .fleet-title span { display: inline-block; border-bottom: 3.5px solid var(--red); padding-bottom: 3px; }
     .filter-btn {
       width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
@@ -139,10 +183,6 @@
       padding: 14px; margin-bottom: 16px; gap: 10px;
     }
     .filter-panel.open { display: grid; grid-template-columns: 1fr 1fr; }
-    select, input {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid #d1d5db; background: #fff; font-size: 14px; color: #111827;
-    }
 
     .car-card {
       background: #fff; border: 1px solid var(--border); border-radius: 20px;
@@ -166,10 +206,10 @@
 
     .card-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .price-box { line-height: 1.15; }
-    .price-from { display: block; font-size: 13px; font-weight: 800; color: #111827; margin-bottom: 3px; }
+    .price-from { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
     .price-line { display: flex; align-items: baseline; gap: 5px; }
     .price-val { font-size: 26px; font-weight: 900; color: var(--price-red); letter-spacing: -0.3px; }
-    .price-unit { font-size: 15px; font-weight: 600; color: #374151; }
+    .price-unit { font-size: 14px; font-weight: 700; color: #374151; }
 
     .book-btn {
       background: #fff; color: var(--navy); border: 2px solid var(--navy);
@@ -202,38 +242,23 @@
     .hero-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
     .detail-section { max-width: 680px; margin: 0 auto; padding: 24px 16px 4px; }
-    .detail-section h3 { font-size: 26px; font-weight: 900; margin: 0 0 14px; color: #111827; }
+    .detail-section h3 { font-size: 24px; font-weight: 900; margin: 0 0 12px; color: #111827; }
     .check-list, .dot-list { list-style: none; padding: 0; margin: 0; }
-    .check-list li { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 16px; font-weight: 500; }
+    .check-list li { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 15px; }
     .check-list .tick { color: var(--blue); font-weight: 900; font-size: 18px; }
-    .dot-list li { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; font-size: 15px; color: #374151; }
+    .dot-list li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; font-size: 15px; color: #374151; }
     .dot-list .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); margin-top: 6px; flex-shrink: 0; }
 
-    .yellow-box { background: var(--yellow); padding: 24px 16px 32px; margin-top: 22px; }
-    .yellow-inner { max-width: 680px; margin: 0 auto; }
-    .yellow-box .lbl { display: block; font-size: 14px; font-weight: 800; margin: 12px 0 6px; color: #111827; }
-    .yellow-box select, .yellow-box input {
-      border: none; padding: 13px 14px; font-size: 15px; font-weight: 600; border-radius: 10px;
-    }
-    .row-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
-    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .check-row input { width: 18px; height: 18px; margin: 0; }
     .summary-bar {
-      background: rgba(255,255,255,0.88); border-radius: 12px; padding: 12px 14px;
-      margin: 16px 0; display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 15px;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+      margin: 20px 0 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 15px;
     }
-    .btn-green {
-      width: 100%; background: var(--green); color: #fff; border: none;
-      border-radius: 12px; padding: 14px; font-size: 17px; font-weight: 900; cursor: pointer;
-    }
-    .btn-green:hover { filter: brightness(0.95); }
 
     .ins-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
     .ins-tab {
       background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px 12px; text-align: center; font-size: 20px; font-weight: 900;
+      padding: 18px 12px; text-align: center; font-size: 19px; font-weight: 900;
       color: #111827; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.06);
-      line-height: 1.2;
     }
     .ins-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .ins-row {
@@ -246,204 +271,67 @@
     .ins-price-box { text-align: center; padding: 20px 0 12px; }
 
     .extra-card {
-      position: relative;
-      background: #fff; border: 1px solid var(--border); border-radius: 22px;
-      padding: 26px 20px 20px; margin: 30px 0 22px;
-      box-shadow: 0 8px 22px rgba(15,23,42,0.06);
+      position: relative; background: #fff; border: 1px solid var(--border); border-radius: 22px;
+      padding: 26px 20px 20px; margin: 30px 0 22px; box-shadow: 0 8px 22px rgba(15,23,42,0.06);
     }
     .extra-icon {
-      position: absolute; top: -22px; inset-inline-start: 20px;
-      width: 48px; height: 48px; border-radius: 12px;
-      background: #f3f4f6; border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+      position: absolute; top: -22px; inset-inline-start: 20px; width: 48px; height: 48px; border-radius: 12px;
+      background: #f3f4f6; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 24px;
     }
-    .extra-title { font-size: 24px; font-weight: 900; color: #111827; margin: 4px 0 8px; }
+    .extra-title { font-size: 22px; font-weight: 900; margin: 4px 0 8px; }
     .extra-desc { font-size: 15px; line-height: 1.5; color: #374151; margin: 0 0 18px; }
-    .extra-meta {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      flex-wrap: wrap; margin-bottom: 16px;
-    }
-    .extra-price { font-size: 24px; font-weight: 900; color: var(--price-red); }
-    .extra-price small { font-size: 14px; font-weight: 700; color: #374151; }
-    .qty-box {
-      display: inline-flex; align-items: center; gap: 14px;
-      border: 1px solid var(--border); border-radius: 12px; padding: 6px 12px; background: #fff;
-    }
-    .qty-btn {
-      width: 30px; height: 30px; border: none; background: #f3f4f6; border-radius: 8px;
-      font-size: 18px; font-weight: 900; color: var(--navy); cursor: pointer;
-    }
+    .extra-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .extra-price { font-size: 22px; font-weight: 900; color: var(--price-red); }
+    .qty-box { display: inline-flex; align-items: center; gap: 14px; border: 1px solid var(--border); border-radius: 12px; padding: 6px 12px; }
+    .qty-btn { width: 30px; height: 30px; border: none; background: #f3f4f6; border-radius: 8px; font-size: 18px; font-weight: 900; color: var(--navy); cursor: pointer; }
     .qty-val { font-size: 18px; font-weight: 900; min-width: 18px; text-align: center; }
     .extra-select-btn {
-      width: 100%; background: #fff; color: #111827;
-      border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 18px; font-size: 17px; font-weight: 800; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+      width: 100%; background: #fff; color: #111827; border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 18px; font-size: 17px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .extra-select-btn.selected {
-      background: var(--navy); color: #fff; border-color: var(--navy);
-    }
+    .extra-select-btn.selected { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    .info-field { margin-bottom: 18px; }
-    .info-label { display: block; font-size: 16px; font-weight: 800; color: #111827; margin-bottom: 8px; }
-    .info-input-wrap {
-      position: relative;
-      display: flex; align-items: center;
-      background: #f3f4f6; border-radius: 12px; border: 1px solid #e5e7eb;
-    }
-    .info-input-wrap .info-ico {
-      position: absolute; inset-inline-start: 14px;
-      color: var(--green); font-size: 18px; font-weight: 900; pointer-events: none;
-    }
-    .info-input-wrap input {
-      background: transparent; border: none;
-      padding: 14px 14px 14px 44px; font-size: 16px; font-weight: 600; color: #111827;
-    }
-    .info-input-wrap input:focus { outline: 2px solid var(--navy); border-radius: 12px; background: #fff; }
+    .info-field { margin-bottom: 16px; }
+    .info-label { display: block; font-size: 15px; font-weight: 800; margin-bottom: 7px; }
+    .info-input-wrap { position: relative; display: flex; align-items: center; background: #f3f4f6; border-radius: 12px; border: 1px solid #e5e7eb; }
+    .info-input-wrap .info-ico { position: absolute; inset-inline-start: 14px; color: var(--green); font-size: 17px; font-weight: 900; }
+    .info-input-wrap input { background: transparent; border: none; padding: 13px 13px 13px 42px; }
     .info-err { color: var(--price-red); font-size: 13px; font-weight: 800; margin-top: 8px; display: none; }
 
-    .rev-card {
-      background: #fff; border-radius: 16px; overflow: hidden;
-      margin-bottom: 18px; box-shadow: 0 8px 22px rgba(15,23,42,0.09); border: 1px solid var(--border);
-    }
-    .rev-head {
-      background: #f26522; color: #fff; padding: 13px 18px;
-      font-size: 14px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase;
-    }
+    .rev-card { background: #fff; border-radius: 16px; overflow: hidden; margin-bottom: 18px; border: 1px solid var(--border); }
+    .rev-head { background: #f26522; color: #fff; padding: 13px 18px; font-size: 14px; font-weight: 900; text-transform: uppercase; }
     .rev-body { padding: 14px 18px; }
-    .rev-row {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
-      padding: 8px 0; border-bottom: 1px dashed #e5e7eb; font-size: 15px;
-    }
+    .rev-row { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px dashed #e5e7eb; font-size: 15px; }
     .rev-row:last-child { border-bottom: none; }
-    .rev-lbl { color: var(--muted); font-weight: 700; flex-shrink: 0; }
-    .rev-val { color: #111827; font-weight: 800; text-align: end; word-break: break-word; }
+    .rev-lbl { color: var(--muted); font-weight: 700; }
+    .rev-val { color: #111827; font-weight: 800; text-align: end; }
     .breakdown-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .breakdown-chip {
-      background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px;
-      padding: 4px 8px; font-size: 12px; font-weight: 700; color: #1f2937;
-    }
-    .btn-send-only {
-      width: 100%; background: #f26522; color: #fff; border: none;
-      border-radius: 14px; padding: 16px 20px; font-size: 18px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 8px 20px rgba(242,101,34,0.28);
-    }
-    .btn-send-only:hover { filter: brightness(0.95); }
+    .breakdown-chip { background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 700; }
+    .btn-send-only { width: 100%; background: #f26522; color: #fff; border: none; border-radius: 14px; padding: 16px 20px; font-size: 18px; font-weight: 900; cursor: pointer; }
 
     .sticky-res {
-      display: none;
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
-      background: #fff; border-top: 1px solid var(--border);
-      box-shadow: 0 -8px 26px rgba(15,23,42,0.14);
-      padding: 12px 16px;
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+      background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -8px 26px rgba(15,23,42,0.14); padding: 12px 16px;
     }
     .sticky-res.open { display: block; }
-    .sticky-res-inner {
-      max-width: 680px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
+    .sticky-res-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .sticky-left { display: flex; align-items: center; gap: 12px; }
-    .sticky-list-btn {
-      width: 54px; height: 54px; border-radius: 50%; border: none;
-      background: var(--price-red); color: #fff; font-size: 22px; font-weight: 900;
-      cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-    }
-    .sticky-title { font-size: 13px; font-weight: 900; color: #111827; letter-spacing: 0.4px; line-height: 1.1; }
-    .sticky-sub { font-size: 14px; font-weight: 600; color: #374151; margin-top: 2px; }
-    .sticky-total { font-size: 22px; font-weight: 900; color: var(--price-red); line-height: 1.15; }
+    .sticky-list-btn { width: 52px; height: 52px; border-radius: 50%; border: none; background: var(--price-red); color: #fff; font-size: 21px; font-weight: 900; cursor: pointer; }
+    .sticky-title { font-size: 12px; font-weight: 900; color: #111827; }
+    .sticky-sub { font-size: 13px; font-weight: 600; color: #374151; }
+    .sticky-total { font-size: 21px; font-weight: 900; color: var(--price-red); }
     .sticky-delta { display: inline-block; font-size: 12px; font-weight: 800; color: var(--navy); background: #eff6ff; padding: 2px 7px; border-radius: 999px; margin-inline-start: 6px; }
-    .sticky-vat { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .btn-red-continue {
-      background: var(--price-red); color: #fff; border: none; border-radius: 14px;
-      padding: 15px 24px; font-size: 18px; font-weight: 900; cursor: pointer; flex-shrink: 0;
-    }
+    .sticky-vat { font-size: 11px; color: var(--muted); }
+    .btn-red-continue { background: var(--price-red); color: #fff; border: none; border-radius: 14px; padding: 14px 22px; font-size: 17px; font-weight: 900; cursor: pointer; }
 
-    .card {
-      background: #fff; border: 1px solid var(--border); border-radius: 18px;
-      padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(15,23,42,0.06);
-    }
-    .loc-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 18px;
-      padding: 18px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(15,23,42,0.05);
-    }
-    .loc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .loc-ico {
-      width: 34px; height: 34px; border-radius: 10px; background: #eff6ff; color: var(--navy);
-      display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
-    }
-    .loc-title { font-size: 18px; font-weight: 900; color: #111827; margin: 0; }
-    .loc-desc { margin: 0 0 12px; color: #374151; font-size: 14px; line-height: 1.55; }
-    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-q {
-      width: 100%; background: none; border: none; padding: 0; text-align: start;
-      font-size: 16px; font-weight: 800; color: #111827; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .faq-a { display: none; margin-top: 8px; color: #374151; font-size: 14px; line-height: 1.6; }
-    .faq-item.open .faq-a { display: block; }
-    .about-quote {
-      margin: 14px 0 0; padding: 12px 14px; border-inline-start: 4px solid var(--red);
-      background: #fef2f2; border-radius: 10px; font-weight: 700; color: #111827;
-    }
-    #termsContainer, #locDetailContainer { line-height: 1.75; }
-    #termsContainer h3, #locDetailContainer h3 { margin: 20px 0 8px; font-size: 19px; color: #111827; }
-    #termsContainer h4 { margin: 14px 0 6px; font-size: 16px; color: var(--navy); }
-    #termsContainer ul, #locDetailContainer ul, #locDetailContainer ol { margin: 6px 0 14px; padding-inline-start: 20px; }
-    #termsContainer li, #locDetailContainer li { margin-bottom: 6px; color: #374151; }
-
-    footer {
-      background: var(--footer); color: #e5e7eb;
-      padding: 36px 18px 28px; text-align: center; margin-top: 32px;
-    }
-    .ft-inner { max-width: 680px; margin: 0 auto; }
-    .ft-logo { font-size: 32px; font-weight: 900; color: #fff; line-height: 1.05; }
-    .ft-logo span { color: #e5e7eb; font-weight: 800; }
-    .ft-logo small { display: block; font-size: 13px; color: #cbd5e1; font-weight: 600; margin-top: 4px; }
-    .ft-about {
-      max-width: 520px; margin: 18px auto 26px;
-      font-size: 15px; line-height: 1.65; color: #d1d5db;
-    }
-    .ft-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px;
-      text-align: center; margin-bottom: 24px;
-    }
-    .ft-col-title { font-size: 17px; font-weight: 900; color: #fff; margin-bottom: 12px; }
-    .ft-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-    .ft-links a, .ft-links button {
-      background: none; border: none; color: #d1d5db; font-size: 15px; font-weight: 500;
-      text-decoration: none; cursor: pointer; padding: 0;
-    }
-    .ft-links a:hover, .ft-links button:hover { color: #fff; }
-    .ft-legal-box {
-      background: rgba(255,255,255,0.05); border-radius: 16px;
-      padding: 18px 16px; margin: 18px auto 22px;
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px;
-    }
-    .ft-legal-box button {
-      background: none; border: none; color: #e5e7eb; font-size: 15px; font-weight: 600; cursor: pointer;
-    }
-    .ft-socials { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-    .soc-btn {
-      width: 38px; height: 38px; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center;
-      color: #fff; text-decoration: none; font-size: 15px; font-weight: 900;
-    }
-    .ft-copy { font-size: 13px; color: #9ca3af; line-height: 1.6; }
-
-    .info-fab {
-      position: fixed; bottom: 104px; inset-inline-end: 18px; width: 46px; height: 46px;
-      border-radius: 50%; border: none; background: #fff; color: var(--blue);
-      font-family: Georgia, serif; font-style: italic; font-size: 22px; font-weight: 700;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.22); cursor: pointer; z-index: 55;
-    }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+    footer { background: var(--footer); color: #e5e7eb; padding: 32px 18px; text-align: center; margin-top: 32px; }
+    .ft-copy { font-size: 13px; color: #9ca3af; }
   </style>
 </head>
 <body>
   <header>
-    <div class="logo" onclick="goPage('fleet')">Sovana<span>Car</span><small data-t="tagline">Drive more Pay less</small></div>
+    <div class="logo" onclick="goPage('search')">Sovana<span>Car</span><small data-t="tagline">Drive more Pay less</small></div>
     <div class="hdr-right">
       <button type="button" class="lang-pill" id="langBtn" onclick="toggleLang()" aria-label="Language">
         <span class="flag-svg" id="langFlag"></span>
@@ -463,29 +351,95 @@
   <div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer(false)">
     <div class="drawer-card">
       <div class="drawer-top"><strong>Sovana Car</strong><button class="burger" onclick="toggleDrawer(false)">✕</button></div>
+      <button class="drawer-link" onclick="nav('search')" data-t="step_dates"></button>
       <button class="drawer-link" onclick="nav('fleet')" data-t="fleet"></button>
-      <button class="drawer-link" onclick="nav('booking')" data-t="booking"></button>
-      <button class="drawer-link" onclick="nav('locations')" data-t="ft_locations"></button>
-      <button class="drawer-link" onclick="nav('about')" data-t="ft_about_us"></button>
-      <button class="drawer-link" onclick="nav('faq')" data-t="ft_faq"></button>
-      <button class="drawer-link" onclick="nav('terms')" data-t="ft_terms"></button>
-      <button class="drawer-link" onclick="toggleDrawer(false); openPrivacyPage();" data-t="ft_privacy"></button>
-      <button class="drawer-link" onclick="toggleDrawer(false); openCookiesPage();" data-t="ft_cookies"></button>
-      <button class="drawer-link" onclick="nav('support')" data-t="ft_support"></button>
       <button class="drawer-link" onclick="nav('admin')" data-t="admin"></button>
     </div>
   </div>
 
   <div class="strip" id="topStrip"></div>
 
-  <div class="stepper-wrap" id="stepperWrap">
+  <div class="stepper-wrap open" id="stepperWrap">
     <div class="stepper" id="stepperBar"></div>
   </div>
 
-  <section class="page active" id="page-fleet">
+  <!-- 1. Dates & Location FIRST -->
+  <section class="page active" id="page-search">
+    <div class="search-hero">
+      <div class="search-hero-inner">
+        <h1 data-t="search_title"></h1>
+        <p data-t="search_sub"></p>
+      </div>
+    </div>
     <div class="wrap">
+      <div class="search-card">
+        <label class="lbl" data-t="pickup_loc"></label>
+        <select id="pickupLoc" onchange="syncSearchFromInputs()">
+          <option value="Casablanca Airport (CMN)" data-t="loc_cmn">Casablanca Airport (CMN)</option>
+          <option value="Casablanca City Center" data-t="loc_casa_city">Casablanca City Center</option>
+          <option value="Nouaceur" data-t="loc_nouaceur">Nouaceur</option>
+          <option value="Rabat Airport (RBA)" data-t="loc_rba">Rabat Airport (RBA)</option>
+          <option value="Marrakech Airport (RAK)" data-t="loc_rak">Marrakech Airport (RAK)</option>
+          <option value="Tangier Airport (TNG)" data-t="loc_tng">Tangier Airport (TNG)</option>
+          <option value="Agadir Airport (AGA)" data-t="loc_aga">Agadir Airport (AGA)</option>
+        </select>
+
+        <label class="check-row">
+          <input type="checkbox" id="diffDrop" onchange="toggleDropoff()" />
+          <span data-t="diff_dropoff"></span>
+        </label>
+        <div id="dropoffWrap" style="display:none;">
+          <label class="lbl" data-t="dropoff_loc"></label>
+          <select id="dropoffLoc" onchange="syncSearchFromInputs()">
+            <option value="Casablanca Airport (CMN)" data-t="loc_cmn">Casablanca Airport (CMN)</option>
+            <option value="Casablanca City Center" data-t="loc_casa_city">Casablanca City Center</option>
+            <option value="Nouaceur" data-t="loc_nouaceur">Nouaceur</option>
+            <option value="Rabat Airport (RBA)" data-t="loc_rba">Rabat Airport (RBA)</option>
+            <option value="Marrakech Airport (RAK)" data-t="loc_rak">Marrakech Airport (RAK)</option>
+            <option value="Tangier Airport (TNG)" data-t="loc_tng">Tangier Airport (TNG)</option>
+            <option value="Agadir Airport (AGA)" data-t="loc_aga">Agadir Airport (AGA)</option>
+          </select>
+        </div>
+
+        <label class="lbl" data-t="pickup_date"></label>
+        <div class="row-2">
+          <input type="date" id="pickupDate" onchange="syncSearchFromInputs()" />
+          <select id="pickupTime" onchange="syncSearchFromInputs()">
+            <option>09:00</option><option>12:00</option><option>15:00</option><option>18:00</option><option selected>21:00</option>
+          </select>
+        </div>
+
+        <label class="lbl" data-t="return_date"></label>
+        <div class="row-2">
+          <input type="date" id="returnDate" onchange="syncSearchFromInputs()" />
+          <select id="returnTime" onchange="syncSearchFromInputs()">
+            <option>09:00</option><option>12:00</option><option>15:00</option><option>18:00</option><option selected>21:00</option>
+          </select>
+        </div>
+
+        <div class="search-meta">
+          <span id="searchDaysBadge">3d</span>
+          <span id="searchRateHint" style="color:var(--navy);"></span>
+        </div>
+
+        <button type="button" class="btn-green" onclick="submitSearchAndShowFleet()" data-t="show_cars_btn"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Fleet with calculated trip totals -->
+  <section class="page" id="page-fleet">
+    <div class="wrap">
+      <div class="trip-banner">
+        <div class="trip-banner-info">
+          <span id="tripSummaryLine"></span>
+          <small id="tripDurationLine"></small>
+        </div>
+        <button type="button" class="btn-edit-trip" onclick="goPage('search')" data-t="edit_dates_btn"></button>
+      </div>
+
       <div class="title-row">
-        <h1 class="fleet-title"><span data-t="choose_vehicle"></span></h1>
+        <h2 class="fleet-title"><span data-t="choose_vehicle"></span></h2>
         <button type="button" class="filter-btn" onclick="toggleFilter()" aria-label="Filter">⚙</button>
       </div>
 
@@ -519,18 +473,18 @@
     </div>
   </section>
 
+  <!-- 3. Vehicle details -->
   <section class="page" id="page-booking">
     <div class="hero-car">
       <div class="hero-inner">
         <button type="button" class="back-btn" onclick="goPage('fleet')" data-t="back"></button>
         <div class="hero-cat" id="bkCat"></div>
         <h2 class="hero-name" id="bkCar"></h2>
-        <div class="hero-sub" id="bkSub" data-t="similar_car"></div>
+        <div class="hero-sub" data-t="similar_car"></div>
         <div class="hero-specs" id="bkSpecs"></div>
         <div class="hero-img-box"><img id="bkImg" src="" alt="" decoding="async" /></div>
       </div>
     </div>
-
     <div class="detail-section">
       <h3 data-t="price_includes"></h3>
       <ul class="check-list">
@@ -538,118 +492,52 @@
         <li><span class="tick">✔</span><span data-t="inc_airport"></span></li>
         <li><span class="tick">✔</span><span data-t="inc_km"></span></li>
       </ul>
-    </div>
-
-    <div class="detail-section">
-      <h3 data-t="we_recommend"></h3>
-      <ul class="dot-list">
-        <li><span class="dot"></span><span data-t="rec_1"></span></li>
-        <li><span class="dot"></span><span data-t="rec_2"></span></li>
-        <li><span class="dot"></span><span data-t="rec_3"></span></li>
-        <li><span class="dot"></span><span data-t="rec_4"></span></li>
-      </ul>
-    </div>
-
-    <div class="yellow-box">
-      <div class="yellow-inner">
-        <label class="lbl" data-t="pickup_loc"></label>
-        <select id="pickupLoc">
-          <option value="Casablanca Airport (CMN)" data-t="loc_cmn">Casablanca Airport (CMN)</option>
-          <option value="Casablanca City Center" data-t="loc_casa_city">Casablanca City Center</option>
-          <option value="Nouaceur" data-t="loc_nouaceur">Nouaceur</option>
-          <option value="Rabat Airport (RBA)" data-t="loc_rba">Rabat Airport (RBA)</option>
-          <option value="Marrakech Airport (RAK)" data-t="loc_rak">Marrakech Airport (RAK)</option>
-          <option value="Tangier Airport (TNG)" data-t="loc_tng">Tangier Airport (TNG)</option>
-          <option value="Agadir Airport (AGA)" data-t="loc_aga">Agadir Airport (AGA)</option>
-        </select>
-
-        <label class="check-row">
-          <input type="checkbox" id="diffDrop" onchange="toggleDropoff()" />
-          <span data-t="diff_dropoff"></span>
-        </label>
-        <div id="dropoffWrap" style="display:none;">
-          <label class="lbl" data-t="dropoff_loc"></label>
-          <select id="dropoffLoc">
-            <option value="Casablanca Airport (CMN)" data-t="loc_cmn">Casablanca Airport (CMN)</option>
-            <option value="Casablanca City Center" data-t="loc_casa_city">Casablanca City Center</option>
-            <option value="Nouaceur" data-t="loc_nouaceur">Nouaceur</option>
-            <option value="Rabat Airport (RBA)" data-t="loc_rba">Rabat Airport (RBA)</option>
-            <option value="Marrakech Airport (RAK)" data-t="loc_rak">Marrakech Airport (RAK)</option>
-            <option value="Tangier Airport (TNG)" data-t="loc_tng">Tangier Airport (TNG)</option>
-            <option value="Agadir Airport (AGA)" data-t="loc_aga">Agadir Airport (AGA)</option>
-          </select>
-        </div>
-
-        <label class="lbl" data-t="pickup_date"></label>
-        <div class="row-2">
-          <input type="date" id="pickupDate" onchange="updateTotal()" />
-          <select id="pickupTime">
-            <option>09:00</option><option>12:00</option><option>15:00</option><option>18:00</option><option selected>21:00</option>
-          </select>
-        </div>
-
-        <label class="lbl" data-t="return_date"></label>
-        <div class="row-2">
-          <input type="date" id="returnDate" onchange="updateTotal()" />
-          <select id="returnTime">
-            <option>09:00</option><option>12:00</option><option>15:00</option><option>18:00</option><option selected>21:00</option>
-          </select>
-        </div>
-
-        <div class="summary-bar">
-          <span id="daysLabel">3d</span>
-          <span id="totalLabel" style="color:var(--price-red);">810 MAD</span>
-        </div>
-
-        <button class="btn-green" onclick="openInsurance()" data-t="book_now"></button>
+      <div class="summary-bar">
+        <span id="daysLabel">3d</span>
+        <span id="totalLabel" style="color:var(--price-red);">810 MAD</span>
       </div>
+      <button class="btn-green" onclick="openInsurance()" data-t="book_now"></button>
     </div>
   </section>
 
+  <!-- 4. Insurance -->
   <section class="page" id="page-insurance">
     <div class="wrap">
       <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('booking')" data-t="back"></button>
       <h2 class="fleet-title" style="margin:8px 0 16px;"><span data-t="choosing_insurance"></span></h2>
-
       <div class="ins-tabs">
         <button type="button" class="ins-tab active" id="tabBasic" onclick="selectInsurance('basic')" data-t="basic_ins"></button>
         <button type="button" class="ins-tab" id="tabPremium" onclick="selectInsurance('premium')" data-t="premium_ins"></button>
       </div>
-
       <div class="card" style="padding:0;overflow:hidden;">
-        <div class="ins-row"><span data-t="deposit_lbl"></span><span id="insDeposit" style="font-weight:900;color:#111827;">10,000 MAD</span></div>
+        <div class="ins-row"><span data-t="deposit_lbl"></span><span id="insDeposit" style="font-weight:900;">10,000 MAD</span></div>
         <div class="ins-row"><span>Super CDW</span><span id="insSuperCdw" class="ins-badge-no">✕</span></div>
         <div class="ins-row"><span>TP</span><span class="ins-badge-ok">✔</span></div>
         <div class="ins-row"><span>FDW</span><span id="insFdw" class="ins-badge-no">✕</span></div>
         <div class="ins-row"><span>SCDW PREMIUM</span><span id="insScdw" class="ins-badge-no">✕</span></div>
       </div>
-
-      <div class="ins-price-box">
-        <span class="price-val" id="insExtraPrice">0 MAD</span>
-        <span class="price-unit" data-t="per_day"></span>
-      </div>
+      <div class="ins-price-box"><span class="price-val" id="insExtraPrice">0 MAD</span><span class="price-unit" data-t="per_day"></span></div>
     </div>
   </section>
 
+  <!-- 5. Extras -->
   <section class="page" id="page-extras">
     <div class="wrap">
       <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('insurance')" data-t="back"></button>
       <h2 class="fleet-title" style="margin:8px 0 22px;"><span data-t="extras_title"></span></h2>
-
       <article class="extra-card">
         <div class="extra-icon">📶</div>
         <h3 class="extra-title" data-t="wifi_title"></h3>
         <p class="extra-desc" data-t="wifi_desc"></p>
-        <div class="extra-meta"><div class="extra-price">50 <span data-t="currency"></span> <small data-t="per_day"></small></div></div>
+        <div class="extra-meta"><div class="extra-price">50 MAD <small data-t="per_day"></small></div></div>
         <button type="button" class="extra-select-btn" id="btnWifi" onclick="toggleWifi()"><span id="btnWifiText">Select</span> <span>&gt;</span></button>
       </article>
-
       <article class="extra-card">
         <div class="extra-icon">🪪</div>
         <h3 class="extra-title" data-t="driver_title"></h3>
         <p class="extra-desc" data-t="driver_desc"></p>
         <div class="extra-meta">
-          <div class="extra-price">60 <span data-t="currency"></span> <small data-t="per_day"></small></div>
+          <div class="extra-price">60 MAD <small data-t="per_day"></small></div>
           <div class="qty-box">
             <button type="button" class="qty-btn" onclick="changeExtraQty('driver', -1)">−</button>
             <span class="qty-val" id="qtyDriver">1</span>
@@ -658,13 +546,12 @@
         </div>
         <button type="button" class="extra-select-btn" id="btnDriver" onclick="toggleExtra('driver')"><span id="btnDriverText">Select</span> <span>&gt;</span></button>
       </article>
-
       <article class="extra-card">
         <div class="extra-icon">👶</div>
         <h3 class="extra-title" data-t="seat_title"></h3>
         <p class="extra-desc" data-t="seat_desc"></p>
         <div class="extra-meta">
-          <div class="extra-price">40 <span data-t="currency"></span> <small data-t="per_day"></small></div>
+          <div class="extra-price">40 MAD <small data-t="per_day"></small></div>
           <div class="qty-box">
             <button type="button" class="qty-btn" onclick="changeExtraQty('seat', -1)">−</button>
             <span class="qty-val" id="qtySeat">1</span>
@@ -676,6 +563,7 @@
     </div>
   </section>
 
+  <!-- 6. Driver Info -->
   <section class="page" id="page-info">
     <div class="wrap">
       <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('extras')" data-t="back"></button>
@@ -694,6 +582,7 @@
     </div>
   </section>
 
+  <!-- 7. Review -->
   <section class="page" id="page-review">
     <div class="wrap">
       <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('info')" data-t="back"></button>
@@ -702,142 +591,29 @@
     </div>
   </section>
 
-  <section class="page" id="page-confirmation">
-    <div class="wrap"><div class="card" id="confirmBox"></div></div>
-  </section>
-
-  <section class="page" id="page-locations">
-    <div class="wrap">
-      <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button>
-      <h2 class="fleet-title" style="margin:8px 0 18px;"><span data-t="ft_locations"></span></h2>
-      <div id="locationsContainer"></div>
-    </div>
-  </section>
-
-  <section class="page" id="page-location-detail">
-    <div class="wrap">
-      <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('locations')" data-t="back"></button>
-      <div class="card" id="locDetailContainer"></div>
-    </div>
-  </section>
-
-  <section class="page" id="page-about">
-    <div class="wrap">
-      <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button>
-      <h2 class="fleet-title" style="margin:8px 0 18px;"><span data-t="ft_about_us"></span></h2>
-      <div class="card" id="aboutContainer"></div>
-    </div>
-  </section>
-
-  <section class="page" id="page-faq">
-    <div class="wrap">
-      <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button>
-      <h2 class="fleet-title" style="margin:8px 0 18px;"><span data-t="ft_faq"></span></h2>
-      <div class="card" id="faqContainer"></div>
-    </div>
-  </section>
-
-  <section class="page" id="page-support">
-    <div class="wrap">
-      <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button>
-      <h2 class="fleet-title" style="margin:8px 0 18px;"><span data-t="ft_support"></span></h2>
-      <div class="card" id="supportContainer"></div>
-    </div>
-  </section>
-
-  <section class="page" id="page-terms">
-    <div class="wrap">
-      <button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button>
-      <h2 class="fleet-title" style="margin:8px 0 18px;"><span id="termsPageTitle" data-t="ft_terms"></span></h2>
-      <div class="card" id="termsContainer"></div>
-    </div>
-  </section>
-
-  <section class="page" id="page-admin">
-    <div class="wrap"><div class="card"><h2 style="margin-top:0;" data-t="admin"></h2><div id="adminList"></div></div></div>
-  </section>
+  <section class="page" id="page-confirmation"><div class="wrap"><div class="card" id="confirmBox"></div></div></section>
+  <section class="page" id="page-admin"><div class="wrap"><div class="card"><h2 style="margin-top:0;" data-t="admin"></h2><div id="adminList"></div></div></div></section>
 
   <div class="sticky-res" id="stickyRes">
     <div class="sticky-res-inner">
       <div class="sticky-left">
-        <button type="button" class="sticky-list-btn" onclick="showResSummary()" aria-label="Summary">☰</button>
+        <button type="button" class="sticky-list-btn" onclick="showResSummary()">☰</button>
         <div>
           <div class="sticky-title" data-t="total_res"></div>
           <div class="sticky-sub" id="stickyDays">Cost for 3 day(s)</div>
-          <div>
-            <span class="sticky-total" id="stickyTotal">810 MAD</span>
-            <span class="sticky-delta" id="stickyDelta">+0 MAD</span>
-          </div>
+          <div><span class="sticky-total" id="stickyTotal">810 MAD</span><span class="sticky-delta" id="stickyDelta">+0 MAD</span></div>
           <div class="sticky-vat" data-t="vat_inc"></div>
         </div>
       </div>
-      <button type="button" class="btn-red-continue" id="stickyContinueBtn" onclick="onStickyContinue()" data-t="continue_btn"></button>
+      <button type="button" class="btn-red-continue" onclick="onStickyContinue()" data-t="continue_btn"></button>
     </div>
   </div>
 
-  <footer>
-    <div class="ft-inner">
-      <div class="ft-logo">Sovana<span>Car</span><small data-t="tagline">Drive more Pay less</small></div>
-      <p class="ft-about" data-t="ft_about"></p>
-
-      <div class="ft-grid">
-        <div>
-          <div class="ft-col-title" data-t="ft_help"></div>
-          <ul class="ft-links">
-            <li><button type="button" onclick="goPage('faq')" data-t="ft_faq"></button></li>
-            <li><button type="button" onclick="goPage('support')" data-t="ft_support"></button></li>
-            <li><button type="button" onclick="goPage('about')" data-t="ft_about_us"></button></li>
-            <li><button type="button" onclick="goPage('locations')" data-t="ft_locations"></button></li>
-          </ul>
-        </div>
-        <div>
-          <div class="ft-col-title" data-t="ft_dest"></div>
-          <ul class="ft-links">
-            <li><button type="button" onclick="openLocationDetail('Casablanca Airport (CMN)')" data-t="loc_cmn"></button></li>
-            <li><button type="button" onclick="openLocationDetail('Marrakech Airport (RAK)')" data-t="loc_rak"></button></li>
-            <li><button type="button" onclick="openLocationDetail('Rabat Airport (RBA)')" data-t="loc_rba"></button></li>
-            <li><button type="button" onclick="openLocationDetail('Tangier Airport (TNG)')" data-t="loc_tng"></button></li>
-            <li><button type="button" onclick="openLocationDetail('Agadir Airport (AGA)')" data-t="loc_aga"></button></li>
-          </ul>
-        </div>
-      </div>
-
-      <div style="margin-bottom:22px;">
-        <div class="ft-col-title" data-t="ft_company"></div>
-        <ul class="ft-links">
-          <li><button type="button" onclick="goPage('fleet')" data-t="ft_fleet"></button></li>
-          <li><button type="button" onclick="goPage('fleet')" data-t="ft_deals"></button></li>
-          <li><button type="button" onclick="renderTermsPage(); goPage('terms');" data-t="ft_conditions"></button></li>
-          <li><a href="https://wa.me/212601974395" target="_blank" rel="noopener" data-t="ft_contact"></a></li>
-          <li><button type="button" onclick="goPage('admin')" data-t="admin"></button></li>
-        </ul>
-      </div>
-
-      <div class="ft-legal-box">
-        <button type="button" onclick="renderTermsPage(); goPage('terms');" data-t="ft_terms"></button>
-        <button type="button" onclick="openPrivacyPage()" data-t="ft_privacy"></button>
-        <button type="button" onclick="openCookiesPage()" data-t="ft_cookies"></button>
-      </div>
-
-      <div class="ft-socials">
-        <a class="soc-btn" style="background:#1877f2;" href="#" onclick="event.preventDefault()">f</a>
-        <a class="soc-btn" style="background:#c13584;" href="#" onclick="event.preventDefault()">◎</a>
-        <a class="soc-btn" style="background:#0a66c2;" href="#" onclick="event.preventDefault()">in</a>
-        <a class="soc-btn" style="background:#ff0000;" href="#" onclick="event.preventDefault()">▶</a>
-        <a class="soc-btn" style="background:#1da1f2;" href="#" onclick="event.preventDefault()">𝕏</a>
-        <a class="soc-btn" style="background:#e60023;" href="#" onclick="event.preventDefault()">P</a>
-        <a class="soc-btn" style="background:#25d366;" href="https://wa.me/212601974395" target="_blank" rel="noopener">✆</a>
-      </div>
-
-      <div class="ft-copy" data-t="ft_copy"></div>
-    </div>
-  </footer>
-
-  <button class="info-fab" onclick="goPage('support')">i</button>
+  <footer><div class="ft-copy">© 2008 – 2027 Sovana Car. All Rights Reserved.</div></footer>
 
   <script>
     const FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="150"><rect width="320" height="150" rx="12" fill="#e5e7eb"/><text x="160" y="80" text-anchor="middle" font-family="Arial" font-size="16" fill="#374151">Sovana Car</text></svg>');
-    const IMG_VERSION = "v3";
+    const IMG_VERSION = "v2";
     function carImgSrc(img) {
       if (!img || img.startsWith("data:")) return img || FALLBACK;
       return `${img}?v=${IMG_VERSION}`;
@@ -845,15 +621,15 @@
 
     const WHATSAPP_NUMBER = "212601974395";
     const FLAGS = {
-      en: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="11"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="6"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="17"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="10"/></svg>',
+      en: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="11"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="10"/></svg>',
       fr: '<svg viewBox="0 0 60 60"><rect width="20" height="60" x="0" fill="#0055A4"/><rect width="20" height="60" x="20" fill="#fff"/><rect width="20" height="60" x="40" fill="#EF4135"/></svg>',
-      ar: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#006C35"/><rect x="12" y="34" width="36" height="4" rx="2" fill="#fff"/><circle cx="20" cy="24" r="3" fill="#fff"/><circle cx="30" cy="24" r="3" fill="#fff"/><circle cx="40" cy="24" r="3" fill="#fff"/></svg>',
-      es: '<svg viewBox="0 0 60 60"><rect width="60" height="15" y="0" fill="#AA151B"/><rect width="60" height="30" y="15" fill="#F1BF00"/><rect width="60" height="15" y="45" fill="#AA151B"/><circle cx="20" cy="30" r="6" fill="#AA151B"/></svg>',
-      zh: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#DE2910"/><polygon points="16,12 19,21 28,21 21,26 24,35 16,29 8,35 11,26 4,21 13,21" fill="#FFDE00"/></svg>'
+      ar: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#006C35"/><rect x="12" y="34" width="36" height="4" rx="2" fill="#fff"/></svg>',
+      es: '<svg viewBox="0 0 60 60"><rect width="60" height="20" y="0" fill="#AA151B"/><rect width="60" height="20" y="20" fill="#F1BF00"/><rect width="60" height="20" y="40" fill="#AA151B"/></svg>',
+      zh: '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#DE2910"/><circle cx="20" cy="24" r="9" fill="#FFDE00"/></svg>'
     };
     const INSURANCE_PLANS = {
-      basic:   { key:"Basic Insurance",   deposit:10000, extraPerDay:0,   superCdw:false, fdw:false, scdw:false },
-      premium: { key:"Premium Insurance", deposit:5000,  extraPerDay:100, superCdw:true,  fdw:true,  scdw:false }
+      basic:   { deposit:10000, extraPerDay:0,   superCdw:false, fdw:false, scdw:false },
+      premium: { deposit:5000,  extraPerDay:100, superCdw:true,  fdw:true,  scdw:false }
     };
     const EXTRA_RATES = { wifi: 50, driver: 60, seat: 40 };
 
@@ -879,11 +655,12 @@
     };
 
     const STEPS_META = [
-      { id: "booking",   num: "1", key: "step_dates" },
-      { id: "insurance", num: "2", key: "step_insurance" },
-      { id: "extras",    num: "3", key: "step_addition" },
-      { id: "info",      num: "4", key: "step_driver" },
-      { id: "review",    num: "5", key: "step_review" }
+      { id: "search",    num: "1", key: "step_dates" },
+      { id: "fleet",     num: "2", key: "fleet" },
+      { id: "insurance", num: "3", key: "step_insurance" },
+      { id: "extras",    num: "4", key: "step_addition" },
+      { id: "info",      num: "5", key: "step_driver" },
+      { id: "review",    num: "6", key: "step_review" }
     ];
 
     const FLEET = [
@@ -909,305 +686,160 @@
 
     const DICT = {
       en: {
-        dir:"ltr", tagline:"Drive more Pay less", choose_vehicle:"Choose a vehicle", fleet:"Fleet", booking:"Booking", admin:"Admin",
+        dir:"ltr", tagline:"Drive more Pay less", search_title:"When & where do you need the car?",
+        search_sub:"Choose your dates first so we calculate exact seasonal rates and duration discounts.",
+        show_cars_btn:"Show available vehicles", edit_dates_btn:"Change dates",
+        choose_vehicle:"Choose a vehicle", fleet:"Fleet", admin:"Admin",
         step_dates:"Dates", step_insurance:"Insurance", step_addition:"Addition", step_driver:"Driver", step_review:"Review",
-        book_now:"Book Now", back:"← Back", send_btn:"Send", from_lbl:"From", per_day:"/ per day", currency:"MAD",
+        book_now:"Book Now", back:"← Back", send_btn:"Send", per_day:"/ day", currency:"MAD",
         similar_car:"or similar vehicle...", fuel_petrol:"Petrol", fuel_diesel:"Diesel", gear_manual:"Manual", gear_auto:"Automatic",
         doors_lbl:"door(s)", seats_lbl:"people", bags_lbl:"bag(s)", ac_lbl:"A/C",
         cat_economy:"Economy", cat_compact:"Compact", cat_suv:"SUV", cat_luxury:"Luxury",
         all_cats:"All categories", all_gears:"All gearboxes",
-        price_all:"All prices", price_300:"Up to 300 MAD / per day", price_600:"Up to 600 MAD / per day", price_1200:"Up to 1200 MAD / per day",
+        price_all:"All prices", price_300:"Up to 300 MAD / day", price_600:"Up to 600 MAD / day", price_1200:"Up to 1200 MAD / day",
         sort_default:"Default order", sort_asc:"Price: Low to High", sort_desc:"Price: High to Low",
-        no_cars:"No vehicles match this price filter.",
-        price_includes:"Price includes:", inc_cdw:"CDW / TP", inc_airport:"Airport Surcharge", inc_km:"Unlimited Mileage",
-        we_recommend:"We recommend",
-        rec_1:"Bring your valid driver's license and ID / passport at pickup.",
-        rec_2:"Free cancellation up to 24 hours before pickup time.",
-        rec_3:"24/7 roadside assistance across Casablanca and Morocco.",
-        rec_4:"Clean and inspected vehicle ready at your chosen time.",
+        no_cars:"No vehicles match this filter.", price_includes:"Price includes:", inc_cdw:"CDW / TP", inc_airport:"Airport Surcharge", inc_km:"Unlimited Mileage",
         pickup_loc:"Pickup location", diff_dropoff:"Different Drop-off Location?", dropoff_loc:"Drop-off location",
         loc_cmn:"Casablanca Airport (CMN)", loc_casa_city:"Casablanca City Center", loc_nouaceur:"Nouaceur",
         loc_rba:"Rabat Airport (RBA)", loc_rak:"Marrakech Airport (RAK)", loc_tng:"Tangier Airport (TNG)", loc_aga:"Agadir Airport (AGA)",
         pickup_date:"Date of pickup", return_date:"Date of return",
         choosing_insurance:"Choosing insurance", basic_ins:"Basic Insurance", premium_ins:"Premium Insurance",
         deposit_lbl:"Deposit", total_res:"TOTAL RESERVATION", vat_inc:"VAT Included", continue_btn:"Continue >",
-        cost_for_days:"Cost for {n} day(s)",
-        extras_title:"Select your extras",
-        wifi_title:"Wi-Fi", wifi_desc:"Stay connected on the go with in-car Wi-Fi for navigation, music, and browsing.",
-        driver_title:"Additional Driver", driver_desc:"Share the drive by adding an extra driver legally to your rental agreement.",
-        seat_title:"Child Seat", seat_desc:"Safe and comfortable child seat installed for younger passengers.",
+        cost_for_days:"Cost for {n} day(s)", extras_title:"Select your extras",
+        wifi_title:"Wi-Fi", wifi_desc:"In-car Wi-Fi for navigation and browsing.",
+        driver_title:"Additional Driver", driver_desc:"Add an extra driver to your rental.",
+        seat_title:"Child Seat", seat_desc:"Safe and comfortable child seat.",
         select_lbl:"Select", selected_lbl:"Selected", no_extras:"No extras",
-        driver_info_title:"Driver information",
-        lbl_first_name:"First name", lbl_last_name:"Last name", lbl_email:"E-mail", lbl_phone:"Phone",
-        lbl_license:"Driver's license", lbl_issue_date:"Date of issue", lbl_valid_until:"Valid until", lbl_id_doc:"ID / Passport",
-        info_required_err:"Please fill in all driver information fields.",
+        driver_info_title:"Driver information", lbl_first_name:"First name", lbl_last_name:"Last name",
+        lbl_email:"E-mail", lbl_phone:"Phone", lbl_license:"Driver's license",
+        lbl_issue_date:"Date of issue", lbl_valid_until:"Valid until", lbl_id_doc:"ID / Passport",
+        info_required_err:"Please fill in all fields.",
         rev_order:"ORDER DETAILS", rev_vehicle:"Vehicle", rev_duration:"Duration", rev_pickup:"Pickup", rev_return:"Return", rev_amount:"Amount",
         rev_ins_extras:"INSURANCE & EXTRAS", rev_ins:"Insurance", rev_extras:"Extras", rev_customer:"CUSTOMER INFORMATION",
-        ft_about:"Our goal is to provide the best service and the most competitive rental prices without sacrificing quality or service levels.",
-        ft_help:"Help & Information", ft_faq:"FAQ", ft_support:"Help/Support", ft_about_us:"About us", ft_locations:"Locations",
-        ft_dest:"TOP DESTINATIONS", ft_company:"COMPANY & BOOKING", ft_fleet:"Car Fleet", ft_deals:"Deals & Promotions",
-        ft_conditions:"Rental Conditions", ft_contact:"Contact Us",
-        ft_terms:"Terms and conditions", ft_privacy:"Privacy policy", ft_cookies:"Cookies",
-        ft_copy:"© 2008 – 2026 Sovana Car. All Rights Reserved.",
-        about_body:"Sovana Car is a Moroccan car rental brand built around transparent MAD pricing, clean vehicles, and 24/7 assistance across Casablanca, CMN Airport, Rabat, Marrakech, Tangier, and Agadir.",
-        about_quote:"“Drive more, Pay less — reliable mobility with instant WhatsApp confirmation.”",
-        locations_list:[
-          { type:"✈", name:"Casablanca Mohammed V Airport (CMN)", desc:"Office near the airport (Nouaceur) with fast handover, flexible cancellation, and 24/7 support." },
-          { type:"⌖", name:"Casablanca City Center", desc:"Downtown Casablanca delivery with transparent rates and 24/7 support." },
-          { type:"✈", name:"Marrakech Menara Airport (RAK)", desc:"Delivery by agreement at your chosen location (no airport desk) with 24/7 support." },
-          { type:"✈", name:"Rabat-Salé Airport (RBA)", desc:"Delivery by agreement at the airport or city (no airport desk) with 24/7 support." },
-          { type:"✈", name:"Tangier Ibn Battouta Airport (TNG)", desc:"Delivery by agreement at the airport or city (no airport desk) with 24/7 support." },
-          { type:"✈", name:"Agadir Al Massira Airport (AGA)", desc:"Delivery by agreement at the airport or city (no airport desk) with 24/7 support." }
-        ],
-        faq_list:[
-          { q:"What documents do I need to rent a car?", a:"A valid driver's license held for at least 1 year, passport or ID card, and a driver's credentials at pickup." },
-          { q:"What is the minimum age?", a:"21 years old for most categories. Young driver fees may apply between 21 and 24." },
-          { q:"Is a security deposit required?", a:"Yes, a refundable deposit is held according to the selected insurance plan and clarified before pickup." },
-          { q:"How do I cancel or modify my booking?", a:"Contact us via WhatsApp (+212 601 974 395) before pickup." }
-        ],
-        support_intro:"24/7 customer assistance for bookings, flight delays, and roadside support in Morocco."
+        total_for_trip:"Total for {n} day(s)", avg_day:"Avg {p} MAD/day", discount_badge:"{d}% duration discount"
       },
       fr: {
-        dir:"ltr", tagline:"Roulez plus, payez moins", choose_vehicle:"Choisir un véhicule", fleet:"Flotte", booking:"Réservation", admin:"Admin",
+        dir:"ltr", tagline:"Roulez plus, payez moins", search_title:"Où et quand avez-vous besoin du véhicule ?",
+        search_sub:"Choisissez vos dates d'abord pour calculer les tarifs saisonniers et remises.",
+        show_cars_btn:"Voir les véhicules disponibles", edit_dates_btn:"Modifier dates",
+        choose_vehicle:"Choisir un véhicule", fleet:"Flotte", admin:"Admin",
         step_dates:"Dates", step_insurance:"Assurance", step_addition:"Options", step_driver:"Conducteur", step_review:"Récapitulatif",
-        book_now:"Réserver", back:"← Retour", send_btn:"Envoyer", from_lbl:"À partir de", per_day:"/ par jour", currency:"MAD",
+        book_now:"Réserver", back:"← Retour", send_btn:"Envoyer", per_day:"/ jour", currency:"MAD",
         similar_car:"ou véhicule similaire...", fuel_petrol:"Essence", fuel_diesel:"Diesel", gear_manual:"Manuelle", gear_auto:"Automatique",
         doors_lbl:"porte(s)", seats_lbl:"personnes", bags_lbl:"bagage(s)", ac_lbl:"Clim",
         cat_economy:"Économique", cat_compact:"Compacte", cat_suv:"SUV", cat_luxury:"Luxe",
         all_cats:"Toutes catégories", all_gears:"Toutes boîtes",
         price_all:"Tous les prix", price_300:"Jusqu'à 300 MAD / jour", price_600:"Jusqu'à 600 MAD / jour", price_1200:"Jusqu'à 1200 MAD / jour",
         sort_default:"Ordre par défaut", sort_asc:"Prix : croissant", sort_desc:"Prix : décroissant",
-        no_cars:"Aucun véhicule pour ce filtre de prix.",
-        price_includes:"Le prix comprend :", inc_cdw:"CDW / TP", inc_airport:"Supplément aéroport", inc_km:"Kilométrage illimité",
-        we_recommend:"Nous recommandons",
-        rec_1:"Apportez votre permis de conduire valide et passeport / CIN.",
-        rec_2:"Annulation gratuite jusqu'à 24h avant la prise en charge.",
-        rec_3:"Assistance routière 24h/24 et 7j/7 partout au Maroc.",
-        rec_4:"Véhicule propre et vérifié prêt à l'heure choisie.",
+        no_cars:"Aucun véhicule.", price_includes:"Le prix comprend :", inc_cdw:"CDW / TP", inc_airport:"Supplément aéroport", inc_km:"Kilométrage illimité",
         pickup_loc:"Lieu de prise en charge", diff_dropoff:"Lieu de retour différent ?", dropoff_loc:"Lieu de retour",
         loc_cmn:"Aéroport Casablanca (CMN)", loc_casa_city:"Centre-ville Casablanca", loc_nouaceur:"Nouaceur",
         loc_rba:"Aéroport Rabat (RBA)", loc_rak:"Aéroport Marrakech (RAK)", loc_tng:"Aéroport Tanger (TNG)", loc_aga:"Aéroport Agadir (AGA)",
         pickup_date:"Date de prise en charge", return_date:"Date de retour",
         choosing_insurance:"Choisir l'assurance", basic_ins:"Assurance Basique", premium_ins:"Assurance Premium",
         deposit_lbl:"Caution", total_res:"TOTAL RÉSERVATION", vat_inc:"TVA incluse", continue_btn:"Continuer >",
-        cost_for_days:"Tarif pour {n} jour(s)",
-        extras_title:"Choisir vos options",
-        wifi_title:"Wi-Fi", wifi_desc:"Restez connecté en déplacement avec le Wi-Fi à bord.",
-        driver_title:"Conducteur additionnel", driver_desc:"Partagez la conduite en ajoutant un conducteur supplémentaire.",
-        seat_title:"Siège enfant", seat_desc:"Siège auto sécurisé et confortable pour les enfants.",
-        select_lbl:"Choisir", selected_lbl:"Sélectionné", no_extras:"Sans options",
-        driver_info_title:"Informations conducteur",
-        lbl_first_name:"Prénom", lbl_last_name:"Nom", lbl_email:"E-mail", lbl_phone:"Téléphone",
-        lbl_license:"Permis de conduire", lbl_issue_date:"Date de délivrance", lbl_valid_until:"Valable jusqu'au", lbl_id_doc:"CIN / Passeport",
+        cost_for_days:"Tarif pour {n} jour(s)", extras_title:"Choisir vos options",
+        wifi_title:"Wi-Fi", wifi_desc:"Wi-Fi à bord.", driver_title:"Conducteur additionnel", driver_desc:"Conducteur supplémentaire.",
+        seat_title:"Siège enfant", seat_desc:"Siège auto sécurisé.", select_lbl:"Choisir", selected_lbl:"Sélectionné", no_extras:"Sans options",
+        driver_info_title:"Informations conducteur", lbl_first_name:"Prénom", lbl_last_name:"Nom",
+        lbl_email:"E-mail", lbl_phone:"Téléphone", lbl_license:"Permis de conduire",
+        lbl_issue_date:"Date de délivrance", lbl_valid_until:"Valable jusqu'au", lbl_id_doc:"CIN / Passeport",
         info_required_err:"Veuillez remplir tous les champs.",
         rev_order:"DÉTAILS DE COMMANDE", rev_vehicle:"Véhicule", rev_duration:"Durée", rev_pickup:"Prise en charge", rev_return:"Retour", rev_amount:"Montant",
         rev_ins_extras:"ASSURANCE & OPTIONS", rev_ins:"Assurance", rev_extras:"Options", rev_customer:"INFORMATIONS CLIENT",
-        ft_about:"Notre objectif est d'offrir le meilleur service et les tarifs de location les plus compétitifs au Maroc.",
-        ft_help:"Aide & Informations", ft_faq:"FAQ", ft_support:"Aide / Support", ft_about_us:"À propos", ft_locations:"Agences",
-        ft_dest:"TOP DESTINATIONS", ft_company:"SOCIÉTÉ & RÉSERVATION", ft_fleet:"Flotte", ft_deals:"Offres & Promotions",
-        ft_conditions:"Conditions de location", ft_contact:"Contactez-nous",
-        ft_terms:"Conditions générales", ft_privacy:"Confidentialité", ft_cookies:"Cookies",
-        ft_copy:"© 2008 – 2026 Sovana Car. Tous droits réservés.",
-        about_body:"Sovana Car propose la location de voitures à Casablanca, CMN, Rabat, Marrakech, Tanger et Agadir avec tarifs transparents en MAD et assistance 24/7.",
-        about_quote:"« Drive more, Pay less — mobilité fiable avec confirmation WhatsApp. »",
-        locations_list:[
-          { type:"✈", name:"Aéroport Mohammed V (CMN)", desc:"Bureau près de l'aéroport (Nouaceur), remise rapide et support 24/7." },
-          { type:"⌖", name:"Casablanca Centre-Ville", desc:"Livraison en centre-ville de Casablanca sans frais cachés." },
-          { type:"✈", name:"Aéroport Marrakech Ménara (RAK)", desc:"Livraison selon votre lieu (sans bureau à l'aéroport), support 24/7." },
-          { type:"✈", name:"Aéroport Rabat-Salé (RBA)", desc:"Livraison selon accord (aéroport ou ville), sans bureau à l'aéroport." },
-          { type:"✈", name:"Aéroport Tanger Ibn Battouta (TNG)", desc:"Livraison selon accord (aéroport ou ville), sans bureau à l'aéroport." },
-          { type:"✈", name:"Aéroport Agadir Al Massira (AGA)", desc:"Livraison selon accord (aéroport ou ville), sans bureau à l'aéroport." }
-        ],
-        faq_list:[
-          { q:"Quels documents faut-il pour louer ?", a:"Permis valide depuis au moins 1 an, passeport ou CIN." },
-          { q:"Quel est l'âge minimum ?", a:"21 ans pour la plupart des catégories." },
-          { q:"Une caution est-elle exigée ?", a:"Oui, selon l'assurance choisie (Basique ou Premium)." },
-          { q:"Comment modifier ma réservation ?", a:"Contactez-nous sur WhatsApp (+212 601 974 395)." }
-        ],
-        support_intro:"Assistance 24/7 pour vos réservations, retards de vol et dépannage au Maroc."
+        total_for_trip:"Total pour {n} jour(s)", avg_day:"Moy. {p} MAD/j", discount_badge:"Remise -{d}%"
       },
       ar: {
-        dir:"rtl", tagline:"قد أكثر وادفع أقل", choose_vehicle:"اختر سيارة", fleet:"الأسطول", booking:"الحجز", admin:"الإدارة",
+        dir:"rtl", tagline:"قد أكثر وادفع أقل", search_title:"متى وأين تحتاج السيارة؟",
+        search_sub:"اختر التاريخ والمكان أولاً باش النظام يحسب عدد الأيام الفعلي، المواسم، وخصم المدة.",
+        show_cars_btn:"عرض السيارات المتاحة", edit_dates_btn:"تعديل التواريخ",
+        choose_vehicle:"اختر سيارة", fleet:"الأسطول", admin:"الإدارة",
         step_dates:"التواريخ", step_insurance:"التأمين", step_addition:"الإضافات", step_driver:"السائق", step_review:"المراجعة",
-        book_now:"احجز الآن", back:"← رجوع", send_btn:"إرسال", from_lbl:"ابتداءً من", per_day:"/ لليوم", currency:"درهم",
+        book_now:"احجز الآن", back:"← رجوع", send_btn:"إرسال", per_day:"/ يوم", currency:"درهم",
         similar_car:"أو سيارة مشابهة...", fuel_petrol:"بنزين", fuel_diesel:"ديزل", gear_manual:"يدوي", gear_auto:"أوتوماتيك",
         doors_lbl:"أبواب", seats_lbl:"أشخاص", bags_lbl:"حقائب", ac_lbl:"تكييف",
         cat_economy:"اقتصادية", cat_compact:"مدمجة", cat_suv:"SUV", cat_luxury:"فاخرة",
         all_cats:"كل الفئات", all_gears:"كل نواقل الحركة",
         price_all:"كل الأسعار", price_300:"حتى 300 درهم / يوم", price_600:"حتى 600 درهم / يوم", price_1200:"حتى 1200 درهم / يوم",
         sort_default:"الترتيب الافتراضي", sort_asc:"السعر: من الأرخص للأغلى", sort_desc:"السعر: من الأغلى للأرخص",
-        no_cars:"لا توجد سيارات مطابقة لفلتر السعر.",
-        price_includes:"السعر يشمل:", inc_cdw:"تأمين CDW / TP", inc_airport:"رسوم المطار", inc_km:"كيلومترات مفتوحة",
-        we_recommend:"ننصحك بـ",
-        rec_1:"إحضار رخصة السياقة السارية وبطاقة التعريف أو جواز السفر عند الاستلام.",
-        rec_2:"إلغاء مجاني حتى 24 ساعة قبل موعد الاستلام.",
-        rec_3:"مساعدة على الطريق 24/24 في الدار البيضاء وجميع مدن المغرب.",
-        rec_4:"سيارة نظيفة ومفحوصة وجاهزة في الوقت المحدد.",
+        no_cars:"لا توجد سيارات مطابقة.", price_includes:"السعر يشمل:", inc_cdw:"تأمين CDW / TP", inc_airport:"رسوم المطار", inc_km:"كيلومترات مفتوحة",
         pickup_loc:"مكان الاستلام", diff_dropoff:"مكان إرجاع مختلف؟", dropoff_loc:"مكان الإرجاع",
         loc_cmn:"مطار محمد الخامس (CMN)", loc_casa_city:"وسط الدار البيضاء", loc_nouaceur:"النواصر",
         loc_rba:"مطار الرباط (RBA)", loc_rak:"مطار مراكش (RAK)", loc_tng:"مطار طنجة (TNG)", loc_aga:"مطار أكادير (AGA)",
         pickup_date:"تاريخ الاستلام", return_date:"تاريخ الإرجاع",
         choosing_insurance:"اختيار التأمين", basic_ins:"التأمين الأساسي", premium_ins:"التأمين الشامل",
         deposit_lbl:"الوديعة", total_res:"إجمالي الحجز", vat_inc:"شامل للضريبة", continue_btn:"متابعة >",
-        cost_for_days:"التكلفة لـ {n} يوم",
-        extras_title:"حدد الإضافات الخاصة بك",
-        wifi_title:"واي فاي", wifi_desc:"ابقَ على اتصال دائم أثناء التنقل مع إضافة الواي فاي داخل السيارة.",
-        driver_title:"سائق إضافي", driver_desc:"شارك في قيادة السيارة بإضافة سائق إضافي إلى عقد الكراء.",
-        seat_title:"مقعد أطفال", seat_desc:"مقعد أطفال آمن ومريح للرحلات العائلية.",
-        select_lbl:"حدد", selected_lbl:"محدد", no_extras:"بدون إضافات",
-        driver_info_title:"معلومات السائق",
-        lbl_first_name:"الاسم الشخصي", lbl_last_name:"النسب", lbl_email:"البريد الإلكتروني", lbl_phone:"رقم الهاتف",
-        lbl_license:"رقم رخصة السياقة", lbl_issue_date:"تاريخ إصدار الرخصة", lbl_valid_until:"تاريخ انتهاء الرخصة", lbl_id_doc:"رقم البطاقة الوطنية أو جواز السفر",
-        info_required_err:"يرجى تعبئة جميع حقول معلومات السائق.",
+        cost_for_days:"التكلفة لـ {n} يوم", extras_title:"حدد الإضافات",
+        wifi_title:"واي فاي", wifi_desc:"واي فاي داخل السيارة.", driver_title:"سائق إضافي", driver_desc:"إضافة سائق ثاني.",
+        seat_title:"مقعد أطفال", seat_desc:"مقعد أطفال آمن.", select_lbl:"حدد", selected_lbl:"محدد", no_extras:"بدون إضافات",
+        driver_info_title:"معلومات السائق", lbl_first_name:"الاسم الشخصي", lbl_last_name:"النسب",
+        lbl_email:"البريد الإلكتروني", lbl_phone:"رقم الهاتف", lbl_license:"رقم رخصة السياقة",
+        lbl_issue_date:"تاريخ الإصدار", lbl_valid_until:"تاريخ الانتهاء", lbl_id_doc:"البطاقة الوطنية / الجواز",
+        info_required_err:"يرجى تعبئة جميع الحقول.",
         rev_order:"تفاصيل الطلب", rev_vehicle:"السيارة", rev_duration:"المدة", rev_pickup:"الاستلام", rev_return:"الإرجاع", rev_amount:"المبلغ",
         rev_ins_extras:"التأمين والإضافات", rev_ins:"التأمين", rev_extras:"الإضافات", rev_customer:"معلومات الزبون",
-        ft_about:"هدفنا هو تقديم أفضل خدمة وأفضل أسعار الكراء في المغرب دون التنازل عن الجودة.",
-        ft_help:"المساعدة والمعلومات", ft_faq:"الأسئلة الشائعة", ft_support:"المساعدة / الدعم", ft_about_us:"من نحن", ft_locations:"الفروع",
-        ft_dest:"أهم الوجهات", ft_company:"الشركة والحجز", ft_fleet:"الأسطول", ft_deals:"العروض والتخفيضات",
-        ft_conditions:"شروط الكراء", ft_contact:"اتصل بنا",
-        ft_terms:"الشروط والأحكام", ft_privacy:"سياسة الخصوصية", ft_cookies:"ملفات تعريف الارتباط",
-        ft_copy:"© 2008 – 2026 Sovana Car. جميع الحقوق محفوظة.",
-        about_body:"سوفانا كارز خدمة لكراء السيارات في الدار البيضاء ومطار محمد الخامس والرباط ومراكش وطنجة وأكادير بأسعار واضحة ودعم متواصل 24/7.",
-        about_quote:"«Drive more, Pay less — تجربة كراء موثوقة وتأكيد سريع عبر واتساب.»",
-        locations_list:[
-          { type:"✈", name:"مطار الدار البيضاء محمد الخامس (CMN)", desc:"مكتبنا بالقرب من المطار (النواصر)، استقبال وتسليم سريع ودعم 24/7." },
-          { type:"⌖", name:"مدينة الدار البيضاء", desc:"تسليم في وسط الدار البيضاء بدون رسوم إضافية ودعم متواصل." },
-          { type:"✈", name:"مطار مراكش المنارة (RAK)", desc:"بدون مكتب داخل المطار — التسليم حسب المكان الذي يريده الزبون." },
-          { type:"✈", name:"مطار الرباط سلا الدولي (RBA)", desc:"بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة." },
-          { type:"✈", name:"مطار طنجة ابن بطوطة الدولي (TNG)", desc:"بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة." },
-          { type:"✈", name:"مطار أكادير المسيرة الدولي (AGA)", desc:"بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة." }
-        ],
-        faq_list:[
-          { q:"ما الوثائق المطلوبة لكراء سيارة؟", a:"رخصة سياقة سارية منذ سنة على الأقل، جواز سفر أو بطاقة وطنية." },
-          { q:"ما الحد الأدنى للسن؟", a:"21 سنة لمعظم الفئات، وقد تُطبّق رسوم سائق شاب بين 21 و24 سنة." },
-          { q:"هل توجد وديعة (تأمين)؟", a:"نعم، تختلف حسب نوع التأمين المختار (أساسي أو شامل) وتُوضّح قبل الاستلام." },
-          { q:"كيف أعدّل أو ألغي حجزي؟", a:"تواصل معنا عبر واتساب (+212 601 974 395)." }
-        ],
-        support_intro:"دعم متواصل 24/7 للحجوزات، تأخر الرحلات، والمساعدة على الطريق في المغرب."
+        total_for_trip:"المجموع لـ {n} يوم", avg_day:"المتوسط {p} درهم/يوم", discount_badge:"خصم مدة -{d}%"
       },
       es: {
-        dir:"ltr", tagline:"Conduce más, paga menos", choose_vehicle:"Elige un vehículo", fleet:"Flota", booking:"Reserva", admin:"Admin",
+        dir:"ltr", tagline:"Conduce más, paga menos", search_title:"¿Cuándo y dónde necesitas el coche?",
+        search_sub:"Elige fechas primero para calcular tarifas de temporada y descuentos.",
+        show_cars_btn:"Ver vehículos disponibles", edit_dates_btn:"Cambiar fechas",
+        choose_vehicle:"Elige un vehículo", fleet:"Flota", admin:"Admin",
         step_dates:"Fechas", step_insurance:"Seguro", step_addition:"Extras", step_driver:"Conductor", step_review:"Resumen",
-        book_now:"Reservar", back:"← Volver", send_btn:"Enviar", from_lbl:"Desde", per_day:"/ por día", currency:"MAD",
-        similar_car:"o vehículo similar...", fuel_petrol:"Gasolina", fuel_diesel:"Diésel", gear_manual:"Manual", gear_auto:"Automático",
+        book_now:"Reservar", back:"← Volver", send_btn:"Enviar", per_day:"/ día", currency:"MAD",
+        similar_car:"o similar...", fuel_petrol:"Gasolina", fuel_diesel:"Diésel", gear_manual:"Manual", gear_auto:"Automático",
         doors_lbl:"puerta(s)", seats_lbl:"personas", bags_lbl:"maleta(s)", ac_lbl:"A/A",
         cat_economy:"Económico", cat_compact:"Compacto", cat_suv:"SUV", cat_luxury:"Lujo",
-        all_cats:"Todas las categorías", all_gears:"Todas las cajas",
-        price_all:"Todos los precios", price_300:"Hasta 300 MAD / día", price_600:"Hasta 600 MAD / día", price_1200:"Hasta 1200 MAD / día",
-        sort_default:"Orden predeterminado", sort_asc:"Precio: menor a mayor", sort_desc:"Precio: mayor a menor",
-        no_cars:"No hay vehículos para este filtro.",
-        price_includes:"El precio incluye:", inc_cdw:"CDW / TP", inc_airport:"Recargo aeropuerto", inc_km:"Kilometraje ilimitado",
-        we_recommend:"Recomendamos",
-        rec_1:"Trae tu licencia de conducir válida y DNI / pasaporte al recoger.",
-        rec_2:"Cancelación gratuita hasta 24 horas antes de la recogida.",
-        rec_3:"Asistencia en carretera 24/7 en Casablanca y Marruecos.",
-        rec_4:"Vehículo limpio e inspeccionado listo a tu hora.",
-        pickup_loc:"Lugar de recogida", diff_dropoff:"¿Lugar de devolución diferente?", dropoff_loc:"Lugar de devolución",
-        loc_cmn:"Aeropuerto Casablanca (CMN)", loc_casa_city:"Centro de Casablanca", loc_nouaceur:"Nouaceur",
-        loc_rba:"Aeropuerto Rabat (RBA)", loc_rak:"Aeropuerto Marrakech (RAK)", loc_tng:"Aeropuerto Tánger (TNG)", loc_aga:"Aeropuerto Agadir (AGA)",
-        pickup_date:"Fecha de recogida", return_date:"Fecha de devolución",
-        choosing_insurance:"Elegir seguro", basic_ins:"Seguro Básico", premium_ins:"Seguro Premium",
-        deposit_lbl:"Fianza", total_res:"TOTAL RESERVA", vat_inc:"IVA incluido", continue_btn:"Continuar >",
-        cost_for_days:"Coste por {n} día(s)",
-        extras_title:"Selecciona tus extras",
-        wifi_title:"Wi-Fi", wifi_desc:"Mantente conectado con Wi-Fi a bordo para navegación y música.",
-        driver_title:"Conductor adicional", driver_desc:"Comparte la conducción añadiendo un conductor extra.",
-        seat_title:"Silla infantil", seat_desc:"Silla infantil segura y cómoda para los más pequeños.",
-        select_lbl:"Elegir", selected_lbl:"Seleccionado", no_extras:"Sin extras",
-        driver_info_title:"Datos del conductor",
-        lbl_first_name:"Nombre", lbl_last_name:"Apellido", lbl_email:"Correo electrónico", lbl_phone:"Teléfono",
-        lbl_license:"Licencia de conducir", lbl_issue_date:"Fecha de emisión", lbl_valid_until:"Válido hasta", lbl_id_doc:"DNI / Pasaporte",
-        info_required_err:"Completa todos los campos del conductor.",
-        rev_order:"DETALLES DEL PEDIDO", rev_vehicle:"Vehículo", rev_duration:"Duración", rev_pickup:"Recogida", rev_return:"Devolución", rev_amount:"Importe",
-        rev_ins_extras:"SEGURO Y EXTRAS", rev_ins:"Seguro", rev_extras:"Extras", rev_customer:"DATOS DEL CLIENTE",
-        ft_about:"Nuestro objetivo es ofrecer el mejor servicio y los precios más competitivos en Marruecos.",
-        ft_help:"Ayuda e Información", ft_faq:"FAQ", ft_support:"Ayuda / Soporte", ft_about_us:"Nosotros", ft_locations:"Ubicaciones",
-        ft_dest:"DESTINOS PRINCIPALES", ft_company:"EMPRESA Y RESERVA", ft_fleet:"Flota", ft_deals:"Ofertas y Promociones",
-        ft_conditions:"Condiciones de alquiler", ft_contact:"Contacto",
-        ft_terms:"Términos y condiciones", ft_privacy:"Política de privacidad", ft_cookies:"Cookies",
-        ft_copy:"© 2008 – 2026 Sovana Car. Todos los derechos reservados.",
-        about_body:"Sovana Car ofrece alquiler de coches en Casablanca, CMN, Rabat, Marrakech, Tánger y Agadir con soporte 24/7.",
-        about_quote:"“Drive more, Pay less — reserva rápida por WhatsApp.”",
-        locations_list:[
-          { type:"✈", name:"Aeropuerto Mohammed V (CMN)", desc:"Oficina cerca del aeropuerto (Nouaceur) y soporte 24/7." },
-          { type:"⌖", name:"Casablanca Centro", desc:"Entrega en el centro sin cargos ocultos." },
-          { type:"✈", name:"Aeropuerto Marrakech (RAK)", desc:"Entrega según lugar acordado (sin oficina en el aeropuerto)." },
-          { type:"✈", name:"Aeropuerto Rabat-Salé (RBA)", desc:"Entrega según acuerdo en aeropuerto o ciudad." },
-          { type:"✈", name:"Aeropuerto Tánger (TNG)", desc:"Entrega según acuerdo en aeropuerto o ciudad." },
-          { type:"✈", name:"Aeropuerto Agadir (AGA)", desc:"Entrega según acuerdo en aeropuerto o ciudad." }
-        ],
-        faq_list:[
-          { q:"¿Qué documentos necesito?", a:"Permiso válido de al menos 1 año, pasaporte o DNI." },
-          { q:"¿Edad mínima?", a:"21 años para la mayoría de categorías." },
-          { q:"¿Hay fianza?", a:"Sí, según el seguro elegido." },
-          { q:"¿Cómo cancelar?", a:"Escríbenos por WhatsApp (+212 601 974 395)." }
-        ],
-        support_intro:"Asistencia 24/7 para reservas, retrasos de vuelo y carretera en Marruecos."
+        all_cats:"Todas", all_gears:"Todas", price_all:"Todos", price_300:"Hasta 300 MAD", price_600:"Hasta 600 MAD", price_1200:"Hasta 1200 MAD",
+        sort_default:"Defecto", sort_asc:"Precio: menor a mayor", sort_desc:"Precio: mayor a menor",
+        no_cars:"Sin resultados.", price_includes:"Incluye:", inc_cdw:"CDW / TP", inc_airport:"Aeropuerto", inc_km:"Km ilimitados",
+        pickup_loc:"Recogida", diff_dropoff:"¿Devolución distinta?", dropoff_loc:"Devolución",
+        loc_cmn:"Casablanca (CMN)", loc_casa_city:"Centro Casablanca", loc_nouaceur:"Nouaceur",
+        loc_rba:"Rabat (RBA)", loc_rak:"Marrakech (RAK)", loc_tng:"Tánger (TNG)", loc_aga:"Agadir (AGA)",
+        pickup_date:"Fecha recogida", return_date:"Fecha devolución",
+        choosing_insurance:"Seguro", basic_ins:"Básico", premium_ins:"Premium", deposit_lbl:"Fianza",
+        total_res:"TOTAL", vat_inc:"IVA incluido", continue_btn:"Continuar >", cost_for_days:"{n} día(s)",
+        extras_title:"Extras", wifi_title:"Wi-Fi", wifi_desc:"Wi-Fi a bordo.", driver_title:"Conductor extra", driver_desc:"Conductor adicional.",
+        seat_title:"Silla infantil", seat_desc:"Silla segura.", select_lbl:"Elegir", selected_lbl:"Elegido", no_extras:"Sin extras",
+        driver_info_title:"Datos conductor", lbl_first_name:"Nombre", lbl_last_name:"Apellido", lbl_email:"Email", lbl_phone:"Teléfono",
+        lbl_license:"Licencia", lbl_issue_date:"Emisión", lbl_valid_until:"Validez", lbl_id_doc:"DNI / Pasaporte",
+        info_required_err:"Completa todo.", rev_order:"PEDIDO", rev_vehicle:"Vehículo", rev_duration:"Duración", rev_pickup:"Recogida",
+        rev_return:"Devolución", rev_amount:"Importe", rev_ins_extras:"SEGURO Y EXTRAS", rev_ins:"Seguro", rev_extras:"Extras", rev_customer:"CLIENTE",
+        total_for_trip:"Total {n} día(s)", avg_day:"Prom. {p} MAD/d", discount_badge:"-{d}%"
       },
       zh: {
-        dir:"ltr", tagline:"畅行更省心", choose_vehicle:"选择车辆", fleet:"车队", booking:"预订", admin:"管理",
+        dir:"ltr", tagline:"畅行更省心", search_title:"何时何地需要用车？",
+        search_sub:"先选择日期与地点，系统将按天数、季节与租期折扣计算价格。",
+        show_cars_btn:"查看可用车辆", edit_dates_btn:"修改日期",
+        choose_vehicle:"选择车辆", fleet:"车队", admin:"管理",
         step_dates:"日期", step_insurance:"保险", step_addition:"附加", step_driver:"驾驶", step_review:"核对",
-        book_now:"立即预订", back:"← 返回", send_btn:"发送", from_lbl:"起价", per_day:"/ 天", currency:"MAD",
-        similar_car:"或同级车型...", fuel_petrol:"汽油", fuel_diesel:"柴油", gear_manual:"手动挡", gear_auto:"自动挡",
+        book_now:"立即预订", back:"← 返回", send_btn:"发送", per_day:"/ 天", currency:"MAD",
+        similar_car:"或同级车型...", fuel_petrol:"汽油", fuel_diesel:"柴油", gear_manual:"手动", gear_auto:"自动",
         doors_lbl:"门", seats_lbl:"座", bags_lbl:"行李", ac_lbl:"空调",
         cat_economy:"经济型", cat_compact:"紧凑型", cat_suv:"SUV", cat_luxury:"豪华型",
-        all_cats:"所有类别", all_gears:"所有变速箱",
-        price_all:"所有价格", price_300:"300 MAD/天及以下", price_600:"600 MAD/天及以下", price_1200:"1200 MAD/天及以下",
-        sort_default:"默认排序", sort_asc:"价格：从低到高", sort_desc:"价格：从高到低",
-        no_cars:"没有符合价格筛选的车辆。",
-        price_includes:"价格包含：", inc_cdw:"CDW / TP", inc_airport:"机场附加费", inc_km:"无限里程",
-        we_recommend:"温馨提示",
-        rec_1:"取车时请携带有效驾照及身份证或护照。",
-        rec_2:"取车前24小时可免费取消。",
-        rec_3:"卡萨布兰卡及全摩洛哥 24/7 道路救援。",
-        rec_4:"车辆已清洁并检修完毕，按时交付。",
+        all_cats:"全部", all_gears:"全部", price_all:"全部", price_300:"300 MAD/天内", price_600:"600 MAD/天内", price_1200:"1200 MAD/天内",
+        sort_default:"默认", sort_asc:"价格从低到高", sort_desc:"价格从高到低",
+        no_cars:"无匹配车辆。", price_includes:"包含：", inc_cdw:"CDW / TP", inc_airport:"机场附加费", inc_km:"无限里程",
         pickup_loc:"取车地点", diff_dropoff:"异地还车？", dropoff_loc:"还车地点",
-        loc_cmn:"卡萨布兰卡机场 (CMN)", loc_casa_city:"卡萨布兰卡市中心", loc_nouaceur:"努瓦瑟尔",
+        loc_cmn:"卡萨布兰卡机场 (CMN)", loc_casa_city:"卡萨布兰卡市区", loc_nouaceur:"努瓦瑟尔",
         loc_rba:"拉巴特机场 (RBA)", loc_rak:"马拉喀什机场 (RAK)", loc_tng:"丹吉尔机场 (TNG)", loc_aga:"阿加迪尔机场 (AGA)",
         pickup_date:"取车日期", return_date:"还车日期",
-        choosing_insurance:"选择保险", basic_ins:"基础保险", premium_ins:"尊享保险",
-        deposit_lbl:"押金", total_res:"预订总计", vat_inc:"含税", continue_btn:"继续 >",
-        cost_for_days:"{n} 天费用",
-        extras_title:"选择附加服务",
-        wifi_title:"车载 Wi-Fi", wifi_desc:"随时保持网络连接，方便导航、听歌和浏览。",
-        driver_title:"额外驾驶员", driver_desc:"添加额外驾驶员至租赁合同，轻松分担驾驶。",
-        seat_title:"儿童安全座椅", seat_desc:"为儿童提供安全舒适的车载座椅。",
-        select_lbl:"选择", selected_lbl:"已选择", no_extras:"无附加服务",
-        driver_info_title:"驾驶员信息",
-        lbl_first_name:"名", lbl_last_name:"姓", lbl_email:"电子邮箱", lbl_phone:"电话",
-        lbl_license:"驾驶证号", lbl_issue_date:"签发日期", lbl_valid_until:"有效期至", lbl_id_doc:"身份证 / 护照",
-        info_required_err:"请填写所有驾驶员信息。",
-        rev_order:"订单详情", rev_vehicle:"车辆", rev_duration:"租期", rev_pickup:"取车", rev_return:"还车", rev_amount:"金额",
-        rev_ins_extras:"保险与附加服务", rev_ins:"保险", rev_extras:"附加服务", rev_customer:"客户信息",
-        ft_about:"我们的目标是在不牺牲品质与服务的前提下，提供最具竞争力的租车价格。",
-        ft_help:"帮助与信息", ft_faq:"常见问题", ft_support:"帮助/支持", ft_about_us:"关于我们", ft_locations:"门店位置",
-        ft_dest:"热门目的地", ft_company:"公司与预订", ft_fleet:"车队", ft_deals:"优惠活动",
-        ft_conditions:"租赁条款", ft_contact:"联系我们",
-        ft_terms:"条款与条件", ft_privacy:"隐私政策", ft_cookies:"Cookie 政策",
-        ft_copy:"© 2008 – 2026 Sovana Car. 保留所有权利。",
-        about_body:"Sovana Car 在卡萨布兰卡、CMN 机场、拉巴特、马拉喀什、丹吉尔和阿加迪尔提供 24/7 租车服务。",
-        about_quote:"“Drive more, Pay less — 支持 WhatsApp 快速确认。”",
-        locations_list:[
-          { type:"✈", name:"卡萨布兰卡穆罕默德五世机场 (CMN)", desc:"机场附近设有门店（努瓦瑟尔），24/7 服务。" },
-          { type:"⌖", name:"卡萨布兰卡市中心", desc:"市中心送车，价格透明。" },
-          { type:"✈", name:"马拉喀什机场 (RAK)", desc:"机场内无门店，按客户指定地点交车。" },
-          { type:"✈", name:"拉巴特机场 (RBA)", desc:"机场内无门店，按约定在机场或市区交车。" },
-          { type:"✈", name:"丹吉尔机场 (TNG)", desc:"机场内无门店，按约定在机场或市区交车。" },
-          { type:"✈", name:"阿加迪尔机场 (AGA)", desc:"机场内无门店，按约定在机场或市区交车。" }
-        ],
-        faq_list:[
-          { q:"需要哪些证件？", a:"有效期满 1 年的驾照、护照或身份证。" },
-          { q:"最低年龄要求？", a:"多数车型为 21 岁。" },
-          { q:"需要押金吗？", a:"需要，按所选保险方案冻结。" },
-          { q:"如何修改或取消？", a:"可通过 WhatsApp (+212 601 974 395) 联系。" }
-        ],
-        support_intro:"摩洛哥全境 24/7 预订、航班延误与道路救援支持。"
+        choosing_insurance:"选择保险", basic_ins:"基础险", premium_ins:"尊享险", deposit_lbl:"押金",
+        total_res:"总计", vat_inc:"含税", continue_btn:"继续 >", cost_for_days:"{n} 天费用",
+        extras_title:"附加服务", wifi_title:"Wi-Fi", wifi_desc:"车载 Wi-Fi。", driver_title:"额外驾驶员", driver_desc:"增加驾驶员。",
+        seat_title:"儿童座椅", seat_desc:"安全座椅。", select_lbl:"选择", selected_lbl:"已选", no_extras:"无附加",
+        driver_info_title:"驾驶员信息", lbl_first_name:"名", lbl_last_name:"姓", lbl_email:"邮箱", lbl_phone:"电话",
+        lbl_license:"驾照", lbl_issue_date:"签发日", lbl_valid_until:"有效期", lbl_id_doc:"证件号",
+        info_required_err:"请填写完整。", rev_order:"订单", rev_vehicle:"车辆", rev_duration:"租期", rev_pickup:"取车",
+        rev_return:"还车", rev_amount:"金额", rev_ins_extras:"保险与附加", rev_ins:"保险", rev_extras:"附加", rev_customer:"客户",
+        total_for_trip:"{n} 天总价", avg_day:"均价 {p} MAD/天", discount_badge:"-{d}%"
       }
     };
 
-    let lang = "en", selectedCar = FLEET[0], selectedIns = "basic", currentPage = "fleet";
+    let lang = "en", selectedCar = FLEET[0], selectedIns = "basic", currentPage = "search";
     let extrasState = { wifi: false, driver: false, seat: false, driverQty: 1, seatQty: 1 };
     let bookings = JSON.parse(localStorage.getItem("sovana_bookings") || "[]");
+    const searchState = { pickupLoc: "Casablanca Airport (CMN)", dropoffLoc: "Casablanca Airport (CMN)", diffDrop: false, pickupDate: "", pickupTime: "21:00", returnDate: "", returnTime: "21:00" };
 
     function initFlags() { document.querySelectorAll("[data-flag]").forEach(el => { el.innerHTML = FLAGS[el.dataset.flag] || ""; }); }
     function trCat(cat) { return { Economy:DICT[lang].cat_economy, Compact:DICT[lang].cat_compact, SUV:DICT[lang].cat_suv, Luxury:DICT[lang].cat_luxury }[cat] || cat; }
@@ -1216,16 +848,13 @@
     function trInsName(type) { return type === "premium" ? DICT[lang].premium_ins : DICT[lang].basic_ins; }
 
     function renderStepper(page) {
-      const wrap = document.getElementById("stepperWrap");
-      const bar  = document.getElementById("stepperBar");
-      const idx  = STEPS_META.findIndex(s => s.id === page);
+      const wrap = document.getElementById("stepperWrap"), bar = document.getElementById("stepperBar");
+      const idx = STEPS_META.findIndex(s => s.id === page);
       if (idx === -1) { wrap.classList.remove("open"); return; }
       wrap.classList.add("open");
       bar.innerHTML = STEPS_META.map((s, i) => {
         const cls = i < idx ? "done" : (i === idx ? "active" : "");
-        const content = i < idx ? "✔" : s.num;
-        const label = (i === idx && DICT[lang][s.key]) ? DICT[lang][s.key] : "";
-        return `<div class="step-item ${cls}" onclick="goPage('${s.id}')"><div class="step-circle">${content}</div><div class="step-label">${label}</div></div>`;
+        return `<div class="step-item ${cls}" onclick="goPage('${s.id}')"><div class="step-circle">${i < idx ? "✔" : s.num}</div><div class="step-label">${i === idx ? (DICT[lang][s.key] || "") : ""}</div></div>`;
       }).join("");
     }
 
@@ -1234,78 +863,87 @@
       if (Number.isNaN(d.getTime())) return { rate: carPrice, tag: "Base" };
       const holiday = PRICING_RULES.holidays.find(h => isoDate >= h.start && isoDate <= h.end);
       let factor, tag;
-      if (holiday) {
-        factor = holiday.factor;
-        tag = holiday.name;
-      } else {
-        const month = d.getMonth() + 1;
-        factor = PRICING_RULES.seasonFactor(month) * (PRICING_RULES.dayFactors[d.getDay()] ?? 1);
-        tag = (month >= 6 && month <= 8) ? "Summer" : (month === 12 || month <= 2) ? "Winter" : "Standard";
+      if (holiday) { factor = holiday.factor; tag = holiday.name; }
+      else {
+        const m = d.getMonth() + 1;
+        factor = PRICING_RULES.seasonFactor(m) * (PRICING_RULES.dayFactors[d.getDay()] ?? 1);
+        tag = (m >= 6 && m <= 8) ? "Summer" : (m === 12 || m <= 2) ? "Winter" : "Standard";
       }
       factor = Math.max(PRICING_RULES.minFactor, Math.min(PRICING_RULES.maxFactor, factor));
       return { rate: Math.round((carPrice * factor) / 10) * 10, tag };
     }
 
     function calculateDynamicBase(carPrice, pickupIso, returnIso) {
-      const p = new Date(pickupIso + "T00:00:00");
-      const r = new Date(returnIso + "T00:00:00");
+      const p = new Date(pickupIso + "T00:00:00"), r = new Date(returnIso + "T00:00:00");
       const days = Math.round((r - p) / 86400000);
-      if (!Number.isFinite(days) || days <= 0) {
-        return { days: 3, base: carPrice * 3, discountPct: 0, breakdown: [] };
-      }
-      let subtotal = 0;
-      const breakdown = [];
+      if (!Number.isFinite(days) || days <= 0) return { days: 3, base: carPrice * 3, discountPct: 0, breakdown: [] };
+      let subtotal = 0; const breakdown = [];
       for (let i = 0; i < days; i++) {
-        const cur = new Date(p.getTime() + i * 86400000);
-        const iso = cur.toISOString().split("T")[0];
+        const iso = new Date(p.getTime() + i * 86400000).toISOString().split("T")[0];
         const { rate, tag } = getDayRate(carPrice, iso);
-        subtotal += rate;
-        breakdown.push({ iso, rate, tag });
+        subtotal += rate; breakdown.push({ iso, rate, tag });
       }
       const durFactor = PRICING_RULES.durationFactor(days);
-      const discountPct = Math.round((1 - durFactor) * 100);
-      const base = Math.round((subtotal * durFactor) / 10) * 10;
-      return { days, base, discountPct, breakdown };
+      return { days, base: Math.round((subtotal * durFactor) / 10) * 10, discountPct: Math.round((1 - durFactor) * 100), breakdown };
+    }
+
+    function syncSearchFromInputs() {
+      searchState.pickupLoc = document.getElementById("pickupLoc").value;
+      searchState.diffDrop = document.getElementById("diffDrop").checked;
+      searchState.dropoffLoc = searchState.diffDrop ? document.getElementById("dropoffLoc").value : searchState.pickupLoc;
+      searchState.pickupDate = document.getElementById("pickupDate").value;
+      searchState.pickupTime = document.getElementById("pickupTime").value;
+      searchState.returnDate = document.getElementById("returnDate").value;
+      searchState.returnTime = document.getElementById("returnTime").value;
+      const calc = calculateDynamicBase(270, searchState.pickupDate, searchState.returnDate);
+      document.getElementById("searchDaysBadge").textContent = DICT[lang].cost_for_days.replace("{n}", calc.days);
+      document.getElementById("searchRateHint").textContent = calc.discountPct ? DICT[lang].discount_badge.replace("{d}", calc.discountPct) : "";
+      updateTripBanner();
+    }
+
+    function updateTripBanner() {
+      const calc = calculateDynamicBase(270, searchState.pickupDate, searchState.returnDate);
+      const dropText = searchState.diffDrop && searchState.dropoffLoc !== searchState.pickupLoc ? ` → ${searchState.dropoffLoc}` : "";
+      document.getElementById("tripSummaryLine").textContent = `${searchState.pickupLoc}${dropText}`;
+      document.getElementById("tripDurationLine").textContent = `${searchState.pickupDate} ${searchState.pickupTime} — ${searchState.returnDate} ${searchState.returnTime} (${calc.days}d${calc.discountPct ? ` · -${calc.discountPct}%` : ""})`;
+    }
+
+    function submitSearchAndShowFleet() {
+      syncSearchFromInputs();
+      renderFleet();
+      goPage("fleet");
     }
 
     function toggleLang() { document.getElementById("langMenu").classList.toggle("open"); }
     function setLang(l) {
       lang = l;
-      document.documentElement.lang = l;
-      document.documentElement.dir = DICT[l].dir;
+      document.documentElement.lang = l; document.documentElement.dir = DICT[l].dir;
       document.getElementById("langFlag").innerHTML = FLAGS[l] || FLAGS.en;
       document.querySelectorAll(".lang-opt").forEach(b => b.classList.toggle("active", b.dataset.l === l));
       document.querySelectorAll("[data-t]").forEach(el => { if (DICT[l][el.dataset.t]) el.textContent = DICT[l][el.dataset.t]; });
       document.getElementById("langMenu").classList.remove("open");
-      renderFleet();
-      renderLocationsPage();
-      renderAboutPage();
-      renderFaqPage();
-      renderSupportPage();
-      renderTermsPage();
-      if (currentPage === "booking") openBooking(selectedCar.id, true);
-      updateTotal(); renderInsurance(); renderExtras(); updateStickyBar(); renderAdmin();
-      renderStepper(currentPage);
-      if (currentPage === "review") renderReview();
+      syncSearchFromInputs(); renderFleet(); renderInsurance(); renderExtras(); updateStickyBar(); renderStepper(currentPage);
     }
     function toggleDrawer(o) { document.getElementById("drawer").classList.toggle("open", o); }
     function nav(p) { toggleDrawer(false); goPage(p); }
     function toggleFilter() { document.getElementById("filterPanel").classList.toggle("open"); }
+    function toggleDropoff() {
+      document.getElementById("dropoffWrap").style.display = document.getElementById("diffDrop").checked ? "block" : "none";
+      syncSearchFromInputs();
+    }
+
     function goPage(p) {
       currentPage = p;
       document.querySelectorAll(".page").forEach(s => s.classList.toggle("active", s.id === "page-" + p));
-      document.getElementById("topStrip").style.display = (p === "booking") ? "none" : "block";
+      document.getElementById("topStrip").style.display = (p === "booking" || p === "search") ? "none" : "block";
       document.getElementById("stickyRes").classList.toggle("open", p === "insurance" || p === "extras" || p === "info");
-      renderStepper(p);
-      updateStickyBar(); renderAdmin(); window.scrollTo(0, 0);
+      renderStepper(p); updateStickyBar(); renderAdmin(); window.scrollTo(0, 0);
     }
-    function selectLocAndBook(loc) { openBooking("clio6"); document.getElementById("pickupLoc").value = loc; }
 
-    function openBooking(id, keepDates = false) {
+    function openBooking(id) {
       selectedCar = FLEET.find(c => c.id === id) || FLEET[0];
       document.getElementById("bkCat").textContent = trCat(selectedCar.cat);
       document.getElementById("bkCar").textContent = selectedCar.name;
-      document.getElementById("bkSub").textContent = DICT[lang].similar_car;
       document.getElementById("bkImg").src = carImgSrc(selectedCar.img);
       document.getElementById("bkImg").onerror = function() { this.onerror = null; this.src = FALLBACK; };
       document.getElementById("bkSpecs").innerHTML = `
@@ -1316,34 +954,17 @@
         <div class="spec"><i style="color:#facc15;">🧳</i><span>${selectedCar.bags} ${DICT[lang].bags_lbl}</span></div>
         <div class="spec"><i style="color:#facc15;">❄</i><span>${DICT[lang].ac_lbl}</span></div>
       `;
-      if (!keepDates) {
-        const today = new Date(), ret = new Date(today.getTime() + 3 * 86400000);
-        document.getElementById("pickupDate").value = today.toISOString().split("T")[0];
-        document.getElementById("returnDate").value = ret.toISOString().split("T")[0];
-      }
-      updateTotal(); goPage("booking");
+      const { days, base, discountPct } = getGrandTotal();
+      document.getElementById("daysLabel").textContent = DICT[lang].total_for_trip.replace("{n}", days) + (discountPct ? ` (-${discountPct}%)` : "");
+      document.getElementById("totalLabel").textContent = base.toLocaleString() + " " + DICT[lang].currency;
+      goPage("booking");
     }
 
-    function toggleDropoff() { document.getElementById("dropoffWrap").style.display = document.getElementById("diffDrop").checked ? "block" : "none"; }
-    function getExtrasPerDay() {
-      return (extrasState.wifi ? EXTRA_RATES.wifi : 0) +
-        (extrasState.driver ? EXTRA_RATES.driver * extrasState.driverQty : 0) +
-        (extrasState.seat ? EXTRA_RATES.seat * extrasState.seatQty : 0);
-    }
+    function getExtrasPerDay() { return (extrasState.wifi ? EXTRA_RATES.wifi : 0) + (extrasState.driver ? EXTRA_RATES.driver * extrasState.driverQty : 0) + (extrasState.seat ? EXTRA_RATES.seat * extrasState.seatQty : 0); }
     function getGrandTotal() {
-      const pDate = document.getElementById("pickupDate")?.value || "";
-      const rDate = document.getElementById("returnDate")?.value || "";
-      const { days, base, discountPct, breakdown } = calculateDynamicBase(selectedCar.price, pDate, rDate);
-      const ins = INSURANCE_PLANS[selectedIns].extraPerDay * days;
-      const ext = getExtrasPerDay() * days;
+      const { days, base, discountPct, breakdown } = calculateDynamicBase(selectedCar.price, searchState.pickupDate, searchState.returnDate);
+      const ins = INSURANCE_PLANS[selectedIns].extraPerDay * days, ext = getExtrasPerDay() * days;
       return { days, base, ins, ext, total: base + ins + ext, discountPct, breakdown };
-    }
-    function updateTotal() {
-      const { days, base, discountPct } = getGrandTotal();
-      const discText = discountPct ? ` (-${discountPct}%)` : "";
-      document.getElementById("daysLabel").textContent = days + "d" + discText;
-      document.getElementById("totalLabel").textContent = base.toLocaleString() + " " + DICT[lang].currency;
-      updateStickyBar();
     }
     function openInsurance() { selectInsurance(selectedIns); goPage("insurance"); }
     function selectInsurance(type) {
@@ -1365,40 +986,25 @@
     }
     function toggleWifi() { extrasState.wifi = !extrasState.wifi; renderExtras(); updateStickyBar(); }
     function toggleExtra(k) { extrasState[k] = !extrasState[k]; renderExtras(); updateStickyBar(); }
-    function changeExtraQty(k, d) {
-      const prop = k + "Qty";
-      extrasState[prop] = Math.max(1, Math.min(5, extrasState[prop] + d));
-      extrasState[k] = true;
-      renderExtras(); updateStickyBar();
-    }
+    function changeExtraQty(k, d) { extrasState[k + "Qty"] = Math.max(1, Math.min(5, extrasState[k + "Qty"] + d)); extrasState[k] = true; renderExtras(); updateStickyBar(); }
     function renderExtras() {
       document.getElementById("qtyDriver").textContent = extrasState.driverQty;
       document.getElementById("qtySeat").textContent = extrasState.seatQty;
-      const setBtn = (id, txtId, active) => {
-        document.getElementById(id).classList.toggle("selected", active);
-        document.getElementById(txtId).textContent = active ? DICT[lang].selected_lbl : DICT[lang].select_lbl;
-      };
-      setBtn("btnWifi", "btnWifiText", extrasState.wifi);
-      setBtn("btnDriver", "btnDriverText", extrasState.driver);
-      setBtn("btnSeat", "btnSeatText", extrasState.seat);
+      const setBtn = (id, txtId, active) => { document.getElementById(id).classList.toggle("selected", active); document.getElementById(txtId).textContent = active ? DICT[lang].selected_lbl : DICT[lang].select_lbl; };
+      setBtn("btnWifi", "btnWifiText", extrasState.wifi); setBtn("btnDriver", "btnDriverText", extrasState.driver); setBtn("btnSeat", "btnSeatText", extrasState.seat);
     }
     function updateStickyBar() {
       const { days, ins, ext, total, discountPct } = getGrandTotal(), delta = ins + ext;
-      const discText = discountPct ? ` (-${discountPct}%)` : "";
-      document.getElementById("stickyDays").textContent = DICT[lang].cost_for_days.replace("{n}", days) + discText;
+      document.getElementById("stickyDays").textContent = DICT[lang].cost_for_days.replace("{n}", days) + (discountPct ? ` (-${discountPct}%)` : "");
       document.getElementById("stickyTotal").textContent = total.toLocaleString() + " " + DICT[lang].currency;
       document.getElementById("stickyDelta").textContent = "+" + delta.toLocaleString() + " " + DICT[lang].currency;
     }
-    function showResSummary() {
-      const { days, base, ins, ext, total, discountPct } = getGrandTotal();
-      alert(`${selectedCar.name} (${days}d)\nBase: ${base} MAD${discountPct ? ` (-${discountPct}%)` : ""}\n${trInsName(selectedIns)}: +${ins} MAD\nExtras: +${ext} MAD\nTotal: ${total} MAD`);
-    }
+    function showResSummary() { const { days, base, ins, ext, total } = getGrandTotal(); alert(`${selectedCar.name} (${days}d)\nBase: ${base}\nIns: +${ins}\nExtras: +${ext}\nTotal: ${total} MAD`); }
     function onStickyContinue() {
       if (currentPage === "insurance") { renderExtras(); goPage("extras"); }
       else if (currentPage === "extras") goPage("info");
       else if (currentPage === "info") {
-        const vals = ["infoFirstName","infoLastName","infoEmail","infoPhone","infoLicense","infoIssueDate","infoValidUntil","infoIdDoc"].map(id => document.getElementById(id).value.trim());
-        const ok = vals.every(Boolean);
+        const ok = ["infoFirstName","infoLastName","infoEmail","infoPhone","infoLicense","infoIssueDate","infoValidUntil","infoIdDoc"].every(id => document.getElementById(id).value.trim());
         document.getElementById("infoErr").style.display = ok ? "none" : "block";
         if (!ok) return;
         renderReview(); goPage("review");
@@ -1413,10 +1019,6 @@
     }
     function renderReview() {
       const { days, base, total, discountPct, breakdown } = getGrandTotal();
-      const pickup = document.getElementById("pickupLoc").value;
-      const dropoff = document.getElementById("diffDrop").checked ? document.getElementById("dropoffLoc").value : pickup;
-      const pDate = document.getElementById("pickupDate").value, pTime = document.getElementById("pickupTime").value;
-      const rDate = document.getElementById("returnDate").value, rTime = document.getElementById("returnTime").value;
       const fn = document.getElementById("infoFirstName").value.trim(), ln = document.getElementById("infoLastName").value.trim();
       const em = document.getElementById("infoEmail").value.trim(), ph = document.getElementById("infoPhone").value.trim();
       const lic = document.getElementById("infoLicense").value.trim(), idDoc = document.getElementById("infoIdDoc").value.trim();
@@ -1425,9 +1027,9 @@
         <div class="rev-card"><div class="rev-head">${DICT[lang].rev_order}</div><div class="rev-body">
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_vehicle}</span><span class="rev-val">${selectedCar.name}</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_duration}</span><span class="rev-val">${days}d${discountPct ? ` (-${discountPct}%)` : ""}</span></div>
-          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_pickup}</span><span class="rev-val">${pickup} (${pDate} ${pTime})</span></div>
-          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_return}</span><span class="rev-val">${dropoff} (${rDate} ${rTime})</span></div>
-          <div class="rev-row"><span class="rev-lbl">Base (${days}d)</span><span class="rev-val">${base.toLocaleString()} MAD</span></div>
+          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_pickup}</span><span class="rev-val">${searchState.pickupLoc} (${searchState.pickupDate} ${searchState.pickupTime})</span></div>
+          <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_return}</span><span class="rev-val">${searchState.dropoffLoc} (${searchState.returnDate} ${searchState.returnTime})</span></div>
+          <div class="rev-row"><span class="rev-lbl">Base</span><span class="rev-val">${base.toLocaleString()} MAD</span></div>
           <div class="rev-row"><span class="rev-lbl">${DICT[lang].rev_amount}</span><span class="rev-val" style="color:var(--price-red);">${total.toLocaleString()} MAD</span></div>
           ${chips ? `<div class="breakdown-list">${chips}</div>` : ""}
         </div></div>
@@ -1446,22 +1048,16 @@
     }
     function confirmBooking() {
       const { days, total, discountPct, breakdown } = getGrandTotal();
-      const pickup = document.getElementById("pickupLoc").value;
-      const dropoff = document.getElementById("diffDrop").checked ? document.getElementById("dropoffLoc").value : pickup;
-      const pDate = document.getElementById("pickupDate").value, pTime = document.getElementById("pickupTime").value;
-      const rDate = document.getElementById("returnDate").value, rTime = document.getElementById("returnTime").value;
       const fn = document.getElementById("infoFirstName").value.trim(), ln = document.getElementById("infoLastName").value.trim();
       const ph = document.getElementById("infoPhone").value.trim(), em = document.getElementById("infoEmail").value.trim();
       const lic = document.getElementById("infoLicense").value.trim(), idDoc = document.getElementById("infoIdDoc").value.trim();
       const ref = "SC-" + Date.now().toString().slice(-6);
-      const insText = trInsName(selectedIns);
-      const extrasText = getExtrasSummaryText();
-      bookings.unshift({ ref, car: selectedCar.name, pickup, dropoff, pDate, rDate, days, total, discountPct, ins: insText, extras: extrasText, driver: `${fn} ${ln}`, phone: ph });
+      bookings.unshift({ ref, car: selectedCar.name, pickup: searchState.pickupLoc, dropoff: searchState.dropoffLoc, pDate: searchState.pickupDate, rDate: searchState.returnDate, days, total, driver: `${fn} ${ln}`, phone: ph });
       localStorage.setItem("sovana_bookings", JSON.stringify(bookings));
       const ratesLine = breakdown.map(b => `${b.iso}(${b.tag}):${b.rate}`).join(" | ");
-      const msg = `Sovana Car Booking (${ref})\nVehicle: ${selectedCar.name}\nPickup: ${pickup} (${pDate} ${pTime})\nReturn: ${dropoff} (${rDate} ${rTime})\nDuration: ${days}d${discountPct ? ` (-${discountPct}%)` : ""}\nDaily rates: ${ratesLine}\nInsurance: ${insText}\nExtras: ${extrasText}\nTotal: ${total} MAD\nDriver: ${fn} ${ln} | ${ph} | ${em}\nLicense: ${lic} | ID: ${idDoc}`;
+      const msg = `Sovana Car Booking (${ref})\nVehicle: ${selectedCar.name}\nPickup: ${searchState.pickupLoc} (${searchState.pickupDate} ${searchState.pickupTime})\nReturn: ${searchState.dropoffLoc} (${searchState.returnDate} ${searchState.returnTime})\nDuration: ${days}d${discountPct ? ` (-${discountPct}%)` : ""}\nRates: ${ratesLine}\nTotal: ${total} MAD\nDriver: ${fn} ${ln} | ${ph} | ${em}\nLicense: ${lic} | ID: ${idDoc}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-      document.getElementById("confirmBox").innerHTML = `<h2 style="margin-top:0;color:var(--green);">✔ ${ref}</h2><p><strong>${selectedCar.name}</strong> — ${total.toLocaleString()} MAD</p><p style="color:var(--muted);font-size:14px;">تم إرسال طلب الحجز عبر واتساب وحفظه في لوحة الإدارة.</p><button class="book-btn" onclick="goPage('fleet')">${DICT[lang].fleet}</button>`;
+      document.getElementById("confirmBox").innerHTML = `<h2 style="margin-top:0;color:var(--green);">✔ ${ref}</h2><p><strong>${selectedCar.name}</strong> — ${total.toLocaleString()} MAD</p><button class="book-btn" onclick="goPage('search')">${DICT[lang].step_dates}</button>`;
       goPage("confirmation");
     }
 
@@ -1469,11 +1065,15 @@
       const cat = document.getElementById("catFilter").value, gear = document.getElementById("gearFilter").value;
       const pr = document.getElementById("priceRangeFilter").value, sort = document.getElementById("priceSort").value;
       let list = FLEET.filter(c => (cat === "all" || c.cat === cat) && (gear === "all" || c.gear === gear) && (pr === "all" || c.price <= Number(pr)));
-      if (sort === "asc") list = [...list].sort((a,b) => a.price - b.price);
-      if (sort === "desc") list = [...list].sort((a,b) => b.price - a.price);
+      const enriched = list.map(c => {
+        const calc = calculateDynamicBase(c.price, searchState.pickupDate, searchState.returnDate);
+        return { car: c, calc, avg: Math.round(calc.base / calc.days) };
+      });
+      if (sort === "asc") enriched.sort((a,b) => a.calc.base - b.calc.base);
+      if (sort === "desc") enriched.sort((a,b) => b.calc.base - a.calc.base);
       const box = document.getElementById("fleetList");
-      if (!list.length) { box.innerHTML = `<div class="car-card">${DICT[lang].no_cars}</div>`; return; }
-      box.innerHTML = list.map(c => `
+      if (!enriched.length) { box.innerHTML = `<div class="car-card">${DICT[lang].no_cars}</div>`; return; }
+      box.innerHTML = enriched.map(({ car: c, calc, avg }) => `
         <article class="car-card">
           <div class="car-cat">${trCat(c.cat)}</div>
           <div class="car-name">${c.name}</div>
@@ -1488,90 +1088,30 @@
             <div class="spec"><i>❄</i><span>${DICT[lang].ac_lbl}</span></div>
           </div>
           <div class="card-foot">
-            <div class="price-box"><span class="price-from">${DICT[lang].from_lbl}</span><div class="price-line"><span class="price-val">${c.price}</span><span class="price-unit">${DICT[lang].currency} ${DICT[lang].per_day}</span></div></div>
+            <div class="price-box">
+              <span class="price-from">${DICT[lang].total_for_trip.replace("{n}", calc.days)}${calc.discountPct ? ` · ${DICT[lang].discount_badge.replace("{d}", calc.discountPct)}` : ""}</span>
+              <div class="price-line"><span class="price-val">${calc.base.toLocaleString()}</span><span class="price-unit">${DICT[lang].currency}</span></div>
+              <small style="color:var(--muted);font-weight:700;">${DICT[lang].avg_day.replace("{p}", avg)}</small>
+            </div>
             <button type="button" class="book-btn" onclick="openBooking('${c.id}')">${DICT[lang].book_now}</button>
           </div>
         </article>
       `).join("");
     }
 
-    function renderLocationsPage() {
-      const list = DICT[lang].locations_list || [];
-      document.getElementById("locationsContainer").innerHTML = list.map(l => `
-        <div class="loc-card">
-          <div class="loc-head"><span class="loc-ico">${l.type}</span><h3 class="loc-title">${l.name}</h3></div>
-          <p class="loc-desc">${l.desc}</p>
-          <button type="button" class="book-btn" onclick="openLocationDetail('${l.name.replace(/'/g,"\\'")}')">${DICT[lang].book_now}</button>
-        </div>
-      `).join("");
-    }
-
-    function openLocationDetail(name) {
-      const box = document.getElementById("locDetailContainer");
-      if (!box) return;
-      if ((name.includes("الدار البيضاء") && (name.includes("مطار") || name.includes("محمد الخامس"))) || name.includes("CMN")) {
-        box.innerHTML = `<h2 style="margin:0 0 8px;">مطار الدار البيضاء محمد الخامس (CMN)</h2><p>مكتبنا يوجد <strong>بالقرب من المطار (منطقة النواصر)</strong>، بدون مكتب داخل صالة الوصول، مع دعم 24/7.</p><button type="button" class="btn-green" onclick="selectLocAndBook('Casablanca Airport (CMN)')">ابدأ الحجز!</button>`;
-      } else if (name.includes("مراكش") || name.includes("Marrakech") || name.includes("RAK")) {
-        box.innerHTML = `<h2 style="margin:0 0 8px;">مطار مراكش المنارة (RAK)</h2><p>بدون مكتب داخل المطار — التسليم حسب المكان الذي يريده الزبون مع تنسيق مسبق عبر واتساب.</p><button type="button" class="btn-green" onclick="selectLocAndBook('Marrakech Airport (RAK)')">ابدأ الحجز!</button>`;
-      } else if (name.includes("الرباط") || name.includes("Rabat") || name.includes("RBA")) {
-        box.innerHTML = `<h2 style="margin:0 0 8px;">مطار الرباط سلا الدولي (RBA)</h2><p>بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة.</p><button type="button" class="btn-green" onclick="selectLocAndBook('Rabat Airport (RBA)')">ابدأ الحجز!</button>`;
-      } else if (name.includes("طنجة") || name.includes("Tangier") || name.includes("TNG")) {
-        box.innerHTML = `<h2 style="margin:0 0 8px;">مطار طنجة ابن بطوطة الدولي (TNG)</h2><p>بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة.</p><button type="button" class="btn-green" onclick="selectLocAndBook('Tangier Airport (TNG)')">ابدأ الحجز!</button>`;
-      } else if (name.includes("أكادير") || name.includes("Agadir") || name.includes("AGA")) {
-        box.innerHTML = `<h2 style="margin:0 0 8px;">مطار أكادير المسيرة الدولي (AGA)</h2><p>بدون مكتب داخل المطار — التسليم حسب الاتفاق في المطار أو المدينة.</p><button type="button" class="btn-green" onclick="selectLocAndBook('Agadir Airport (AGA)')">ابدأ الحجز!</button>`;
-      } else {
-        selectLocAndBook("Casablanca City Center");
-        return;
-      }
-      goPage("location-detail");
-    }
-
-    function renderAboutPage() {
-      document.getElementById("aboutContainer").innerHTML = `<h3 style="margin-top:0;">Sovana Car</h3><p style="color:#374151;line-height:1.65;">${DICT[lang].about_body}</p><blockquote class="about-quote">${DICT[lang].about_quote}</blockquote>`;
-    }
-    function renderFaqPage() {
-      const list = DICT[lang].faq_list || [];
-      const box = document.getElementById("faqContainer");
-      box.innerHTML = list.map((item, i) => `<div class="faq-item ${i===0?"open":""}"><button type="button" class="faq-q"><span>${item.q}</span><span>${i===0?"−":"+"}</span></button><div class="faq-a">${item.a}</div></div>`).join("");
-      box.querySelectorAll(".faq-q").forEach(btn => btn.addEventListener("click", () => {
-        const item = btn.closest(".faq-item");
-        const open = item.classList.toggle("open");
-        btn.lastElementChild.textContent = open ? "−" : "+";
-      }));
-    }
-    function renderSupportPage() {
-      document.getElementById("supportContainer").innerHTML = `<p style="margin-top:0;color:#374151;">${DICT[lang].support_intro}</p><p style="margin-bottom:0;"><strong>WhatsApp 24/7:</strong> <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">+212 601 974 395</a></p>`;
-    }
-    function renderTermsPage() {
-      const t = document.getElementById("termsPageTitle");
-      if (t) t.textContent = DICT[lang].ft_terms;
-      const box = document.getElementById("termsContainer");
-      if (!box) return;
-      box.innerHTML = `<p style="color:var(--muted);margin-top:0;"><em>آخر تحديث: 09.12.2025 — Sovana Car</em></p><h3>المادة 1 – الشروط العامة</h3><ul><li>رخصة سياقة سارية منذ 12 شهراً على الأقل والحد الأدنى للسن 21 سنة.</li><li>لا يجوز قيادة السيارة خارج المغرب بدون إذن كتابي من Sovana Car.</li></ul>`;
-    }
-    function openPrivacyPage() {
-      const t = document.getElementById("termsPageTitle");
-      if (t) t.textContent = DICT[lang].ft_privacy;
-      const box = document.getElementById("termsContainer");
-      if (!box) return;
-      box.innerHTML = `<h2 style="margin-top:0;">سياسة الخصوصية — Sovana Car</h2><p>نجمع بيانات التواصل والحجز والسائق لتأكيد الكراء والتنسيق عبر واتساب وفق القانون 09-08، ولا نستخدم بوابات دفع أو بطائق بنكية على الموقع.</p>`;
-      goPage("terms");
-    }
-    function openCookiesPage() {
-      const t = document.getElementById("termsPageTitle");
-      if (t) t.textContent = DICT[lang].ft_cookies;
-      const box = document.getElementById("termsContainer");
-      if (!box) return;
-      box.innerHTML = `<h2 style="margin-top:0;">سياسة ملفات تعريف الارتباط | Sovana Car</h2><p>يُخزّن الموقع ملفات تعريف ارتباط صغيرة لحفظ اللغة وتفضيلات التصفح، ويمكنك إدارتها من إعدادات المتصفح.</p>`;
-      goPage("terms");
-    }
     function renderAdmin() {
       const box = document.getElementById("adminList");
       if (!bookings.length) { box.innerHTML = "<p style='color:var(--muted);'>No bookings yet.</p>"; return; }
-      box.innerHTML = bookings.map(b => `<div style="border-bottom:1px solid var(--border);padding:10px 0;"><strong>${b.ref}</strong> — ${b.car} (${b.days}d${b.discountPct ? ` -${b.discountPct}%` : ""}, ${b.total} MAD)<br><small>${b.pickup} → ${b.dropoff} | ${b.driver} (${b.phone})</small></div>`).join("");
+      box.innerHTML = bookings.map(b => `<div style="border-bottom:1px solid var(--border);padding:10px 0;"><strong>${b.ref}</strong> — ${b.car} (${b.days}d, ${b.total} MAD)<br><small>${b.pickup} → ${b.dropoff} | ${b.driver} (${b.phone})</small></div>`).join("");
     }
 
-    try { initFlags(); setLang("en"); } catch (e) { console.error(e); }
+    (function init() {
+      initFlags();
+      const today = new Date(), ret = new Date(today.getTime() + 3 * 86400000);
+      document.getElementById("pickupDate").value = today.toISOString().split("T")[0];
+      document.getElementById("returnDate").value = ret.toISOString().split("T")[0];
+      setLang("en");
+    })();
   </script>
 </body>
 </html>
