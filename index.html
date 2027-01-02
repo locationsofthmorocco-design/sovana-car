@@ -837,7 +837,7 @@
 
   <script>
     const FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="150"><rect width="320" height="150" rx="12" fill="#e5e7eb"/><text x="160" y="80" text-anchor="middle" font-family="Arial" font-size="16" fill="#374151">Sovana Car</text></svg>');
-    const IMG_VERSION = "v2";
+    const IMG_VERSION = "v3";
     function carImgSrc(img) {
       if (!img || img.startsWith("data:")) return img || FALLBACK;
       return `${img}?v=${IMG_VERSION}`;
