@@ -71,65 +71,34 @@
 
     .strip { height: 68px; background: linear-gradient(180deg, #567698 0%, #374f6b 100%); }
 
-    /* Stepper */
-    .stepper-wrap {
-      max-width: 680px; margin: 16px auto 0; padding: 0 16px; display: none;
-    }
+    .stepper-wrap { max-width: 680px; margin: 16px auto 0; padding: 0 16px; display: none; }
     .stepper-wrap.open { display: block; }
-    .stepper {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      position: relative;
-    }
-    .step-item {
-      flex: 1; display: flex; flex-direction: column; align-items: center;
-      position: relative; cursor: pointer; z-index: 1;
-    }
+    .stepper { display: flex; align-items: flex-start; justify-content: space-between; position: relative; }
+    .step-item { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer; z-index: 1; }
     .step-item:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      top: 20px;
-      inset-inline-start: calc(50% + 24px);
-      width: calc(100% - 48px);
-      height: 4px;
-      border-radius: 99px;
-      background: #d1d5db;
-      z-index: -1;
+      content: ""; position: absolute; top: 20px; inset-inline-start: calc(50% + 24px);
+      width: calc(100% - 48px); height: 4px; border-radius: 99px; background: #d1d5db; z-index: -1;
     }
     .step-item.done:not(:last-child)::after { background: var(--price-red); }
-    .step-item.active:not(:last-child)::after {
-      background: linear-gradient(to right, var(--price-red) 35%, #d1d5db 35%);
-    }
-    [dir="rtl"] .step-item.active:not(:last-child)::after {
-      background: linear-gradient(to left, var(--price-red) 35%, #d1d5db 35%);
-    }
+    .step-item.active:not(:last-child)::after { background: linear-gradient(to right, var(--price-red) 35%, #d1d5db 35%); }
+    [dir="rtl"] .step-item.active:not(:last-child)::after { background: linear-gradient(to left, var(--price-red) 35%, #d1d5db 35%); }
     .step-circle {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: #eceef2; color: #111827; font-size: 15px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 50%; background: #eceef2; color: #111827;
+      font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center;
     }
-    .step-item.done .step-circle,
-    .step-item.active .step-circle {
-      background: var(--price-red); color: #fff;
-      box-shadow: 0 6px 14px rgba(225, 43, 73, 0.28);
+    .step-item.done .step-circle, .step-item.active .step-circle {
+      background: var(--price-red); color: #fff; box-shadow: 0 6px 14px rgba(225, 43, 73, 0.28);
     }
-    .step-label {
-      margin-top: 6px; font-size: 11px; font-weight: 800; color: var(--price-red);
-      text-align: center; min-height: 15px;
-    }
+    .step-label { margin-top: 6px; font-size: 11px; font-weight: 800; color: var(--price-red); text-align: center; min-height: 15px; }
 
     .wrap { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
     .page { display: none; }
     .page.active { display: block; }
 
-    /* Search / Dates-first page */
-    .search-hero {
-      background: linear-gradient(135deg, #1d5d9b 0%, #0b4da2 100%);
-      color: #fff; padding: 26px 16px 32px;
-    }
+    .search-hero { background: linear-gradient(135deg, #1d5d9b 0%, #0b4da2 100%); color: #fff; padding: 26px 16px 32px; }
     .search-hero-inner { max-width: 680px; margin: 0 auto; }
     .search-hero h1 { margin: 0 0 6px; font-size: 30px; font-weight: 900; }
     .search-hero p { margin: 0; color: #dbeafe; font-size: 15px; }
-
     .search-card {
       background: var(--yellow); border-radius: 20px; padding: 20px 18px;
       margin-top: -16px; box-shadow: 0 12px 26px rgba(15,23,42,0.12);
@@ -144,7 +113,6 @@
     .row-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
     .check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
     .check-row input { width: 18px; height: 18px; margin: 0; }
-
     .search-meta {
       background: rgba(255,255,255,0.92); border-radius: 12px; padding: 12px 14px;
       margin: 16px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -177,11 +145,7 @@
       background: #fff; color: var(--navy); font-size: 20px; font-weight: 900; cursor: pointer;
       display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,0.05);
     }
-
-    .filter-panel {
-      display: none; background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; margin-bottom: 16px; gap: 10px;
-    }
+    .filter-panel { display: none; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 16px; gap: 10px; }
     .filter-panel.open { display: grid; grid-template-columns: 1fr 1fr; }
 
     .car-card {
@@ -196,21 +160,15 @@
       display: flex; align-items: center; justify-content: center; margin-bottom: 16px; overflow: hidden;
     }
     .img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-    .specs-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px;
-      margin-bottom: 18px; font-size: 14px; font-weight: 600; color: #1f2937;
-    }
+    .specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px; margin-bottom: 18px; font-size: 14px; font-weight: 600; color: #1f2937; }
     .spec { display: flex; align-items: center; gap: 7px; }
     .spec i { color: var(--blue); font-style: normal; font-weight: 900; font-size: 16px; }
-
     .card-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .price-box { line-height: 1.15; }
     .price-from { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
     .price-line { display: flex; align-items: baseline; gap: 5px; }
     .price-val { font-size: 26px; font-weight: 900; color: var(--price-red); letter-spacing: -0.3px; }
     .price-unit { font-size: 14px; font-weight: 700; color: #374151; }
-
     .book-btn {
       background: #fff; color: var(--navy); border: 2px solid var(--navy);
       border-radius: 12px; padding: 11px 22px; font-size: 15px; font-weight: 800; cursor: pointer;
@@ -218,27 +176,14 @@
     }
     .book-btn:hover { background: var(--navy); color: #fff; }
 
-    .hero-car {
-      background: linear-gradient(135deg, #1d5d9b 0%, #0b4da2 100%);
-      color: #fff; padding: 24px 16px 28px;
-    }
+    .hero-car { background: linear-gradient(135deg, #1d5d9b 0%, #0b4da2 100%); color: #fff; padding: 24px 16px 28px; }
     .hero-inner { max-width: 680px; margin: 0 auto; }
-    .back-btn {
-      background: rgba(255,255,255,0.16); color: #fff; border: none; border-radius: 10px;
-      padding: 7px 14px; font-size: 13px; font-weight: 800; cursor: pointer; margin-bottom: 12px;
-    }
+    .back-btn { background: rgba(255,255,255,0.16); color: #fff; border: none; border-radius: 10px; padding: 7px 14px; font-size: 13px; font-weight: 800; cursor: pointer; margin-bottom: 12px; }
     .hero-cat { color: var(--yellow); font-weight: 800; font-size: 15px; }
     .hero-name { font-size: 32px; font-weight: 900; margin: 4px 0; line-height: 1.15; }
     .hero-sub { color: #dbeafe; font-size: 14px; margin-bottom: 16px; }
-    .hero-specs {
-      background: var(--navy-dark); border-radius: 14px; padding: 14px 16px;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px;
-      font-size: 13px; font-weight: 600;
-    }
-    .hero-img-box {
-      background: #fff; border-radius: 14px; margin-top: 16px; height: 175px;
-      display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px;
-    }
+    .hero-specs { background: var(--navy-dark); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; font-size: 13px; font-weight: 600; }
+    .hero-img-box { background: #fff; border-radius: 14px; margin-top: 16px; height: 175px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px; }
     .hero-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
     .detail-section { max-width: 680px; margin: 0 auto; padding: 24px 16px 4px; }
@@ -255,29 +200,16 @@
     }
 
     .ins-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .ins-tab {
-      background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px 12px; text-align: center; font-size: 19px; font-weight: 900;
-      color: #111827; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.06);
-    }
+    .ins-tab { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 18px 12px; text-align: center; font-size: 19px; font-weight: 900; color: #111827; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
     .ins-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .ins-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 15px 18px; border-bottom: 1px solid var(--border); font-size: 16px; font-weight: 700;
-    }
+    .ins-row { display: flex; align-items: center; justify-content: space-between; padding: 15px 18px; border-bottom: 1px solid var(--border); font-size: 16px; font-weight: 700; }
     .ins-row:last-child { border-bottom: none; }
     .ins-badge-ok { color: var(--navy); font-weight: 900; font-size: 20px; }
     .ins-badge-no { color: var(--red); font-weight: 900; font-size: 20px; }
     .ins-price-box { text-align: center; padding: 20px 0 12px; }
 
-    .extra-card {
-      position: relative; background: #fff; border: 1px solid var(--border); border-radius: 22px;
-      padding: 26px 20px 20px; margin: 30px 0 22px; box-shadow: 0 8px 22px rgba(15,23,42,0.06);
-    }
-    .extra-icon {
-      position: absolute; top: -22px; inset-inline-start: 20px; width: 48px; height: 48px; border-radius: 12px;
-      background: #f3f4f6; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 24px;
-    }
+    .extra-card { position: relative; background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 26px 20px 20px; margin: 30px 0 22px; box-shadow: 0 8px 22px rgba(15,23,42,0.06); }
+    .extra-icon { position: absolute; top: -22px; inset-inline-start: 20px; width: 48px; height: 48px; border-radius: 12px; background: #f3f4f6; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 24px; }
     .extra-title { font-size: 22px; font-weight: 900; margin: 4px 0 8px; }
     .extra-desc { font-size: 15px; line-height: 1.5; color: #374151; margin: 0 0 18px; }
     .extra-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -285,10 +217,7 @@
     .qty-box { display: inline-flex; align-items: center; gap: 14px; border: 1px solid var(--border); border-radius: 12px; padding: 6px 12px; }
     .qty-btn { width: 30px; height: 30px; border: none; background: #f3f4f6; border-radius: 8px; font-size: 18px; font-weight: 900; color: var(--navy); cursor: pointer; }
     .qty-val { font-size: 18px; font-weight: 900; min-width: 18px; text-align: center; }
-    .extra-select-btn {
-      width: 100%; background: #fff; color: #111827; border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 18px; font-size: 17px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
+    .extra-select-btn { width: 100%; background: #fff; color: #111827; border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; font-size: 17px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .extra-select-btn.selected { background: var(--navy); color: #fff; border-color: var(--navy); }
 
     .info-field { margin-bottom: 16px; }
@@ -309,10 +238,7 @@
     .breakdown-chip { background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 700; }
     .btn-send-only { width: 100%; background: #f26522; color: #fff; border: none; border-radius: 14px; padding: 16px 20px; font-size: 18px; font-weight: 900; cursor: pointer; }
 
-    .sticky-res {
-      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
-      background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -8px 26px rgba(15,23,42,0.14); padding: 12px 16px;
-    }
+    .sticky-res { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -8px 26px rgba(15,23,42,0.14); padding: 12px 16px; }
     .sticky-res.open { display: block; }
     .sticky-res-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .sticky-left { display: flex; align-items: center; gap: 12px; }
@@ -324,9 +250,46 @@
     .sticky-vat { font-size: 11px; color: var(--muted); }
     .btn-red-continue { background: var(--price-red); color: #fff; border: none; border-radius: 14px; padding: 14px 22px; font-size: 17px; font-weight: 900; cursor: pointer; }
 
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
-    footer { background: var(--footer); color: #e5e7eb; padding: 32px 18px; text-align: center; margin-top: 32px; }
-    .ft-copy { font-size: 13px; color: #9ca3af; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(15,23,42,0.06); }
+    .loc-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(15,23,42,0.05); }
+    .loc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .loc-ico { width: 34px; height: 34px; border-radius: 10px; background: #eff6ff; color: var(--navy); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; }
+    .loc-title { font-size: 18px; font-weight: 900; color: #111827; margin: 0; }
+    .loc-desc { margin: 0 0 12px; color: #374151; font-size: 14px; line-height: 1.55; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { width: 100%; background: none; border: none; padding: 0; text-align: start; font-size: 16px; font-weight: 800; color: #111827; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .faq-a { display: none; margin-top: 8px; color: #374151; font-size: 14px; line-height: 1.6; }
+    .faq-item.open .faq-a { display: block; }
+    .about-quote { margin: 14px 0 0; padding: 12px 14px; border-inline-start: 4px solid var(--red); background: #fef2f2; border-radius: 10px; font-weight: 700; color: #111827; }
+    #termsContainer, #locDetailContainer { line-height: 1.75; }
+    #termsContainer h3, #locDetailContainer h3 { margin: 20px 0 8px; font-size: 19px; color: #111827; }
+    #termsContainer ul, #locDetailContainer ul { margin: 6px 0 14px; padding-inline-start: 20px; }
+    #termsContainer li, #locDetailContainer li { margin-bottom: 6px; color: #374151; }
+
+    footer { background: var(--footer); color: #e5e7eb; padding: 36px 18px 28px; text-align: center; margin-top: 32px; }
+    .ft-inner { max-width: 680px; margin: 0 auto; }
+    .ft-logo { font-size: 32px; font-weight: 900; color: #fff; line-height: 1.05; }
+    .ft-logo span { color: #e5e7eb; font-weight: 800; }
+    .ft-logo small { display: block; font-size: 13px; color: #cbd5e1; font-weight: 600; margin-top: 4px; }
+    .ft-about { max-width: 520px; margin: 18px auto 26px; font-size: 15px; line-height: 1.65; color: #d1d5db; }
+    .ft-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; text-align: center; margin-bottom: 24px; }
+    .ft-col-title { font-size: 17px; font-weight: 900; color: #fff; margin-bottom: 12px; }
+    .ft-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .ft-links a, .ft-links button { background: none; border: none; color: #d1d5db; font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer; padding: 0; }
+    .ft-links a:hover, .ft-links button:hover { color: #fff; }
+    .ft-legal-box { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 18px 16px; margin: 18px auto 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; }
+    .ft-legal-box button { background: none; border: none; color: #e5e7eb; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .ft-socials { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .soc-btn { width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; font-size: 15px; font-weight: 900; }
+    .ft-copy { font-size: 13px; color: #9ca3af; line-height: 1.6; }
+
+    .info-fab {
+      position: fixed; bottom: 104px; inset-inline-end: 18px; width: 46px; height: 46px;
+      border-radius: 50%; border: none; background: #fff; color: var(--blue);
+      font-family: Georgia, serif; font-style: italic; font-size: 22px; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.22); cursor: pointer; z-index: 55;
+    }
   </style>
 </head>
 <body>
@@ -353,6 +316,13 @@
       <div class="drawer-top"><strong>Sovana Car</strong><button class="burger" onclick="toggleDrawer(false)">✕</button></div>
       <button class="drawer-link" onclick="nav('search')" data-t="step_dates"></button>
       <button class="drawer-link" onclick="nav('fleet')" data-t="fleet"></button>
+      <button class="drawer-link" onclick="nav('locations')" data-t="ft_locations"></button>
+      <button class="drawer-link" onclick="nav('about')" data-t="ft_about_us"></button>
+      <button class="drawer-link" onclick="nav('faq')" data-t="ft_faq"></button>
+      <button class="drawer-link" onclick="nav('terms')" data-t="ft_terms"></button>
+      <button class="drawer-link" onclick="toggleDrawer(false); openPrivacyPage();" data-t="ft_privacy"></button>
+      <button class="drawer-link" onclick="toggleDrawer(false); openCookiesPage();" data-t="ft_cookies"></button>
+      <button class="drawer-link" onclick="nav('support')" data-t="ft_support"></button>
       <button class="drawer-link" onclick="nav('admin')" data-t="admin"></button>
     </div>
   </div>
@@ -427,7 +397,7 @@
     </div>
   </section>
 
-  <!-- 2. Fleet with calculated trip totals -->
+  <!-- 2. Fleet -->
   <section class="page" id="page-fleet">
     <div class="wrap">
       <div class="trip-banner">
@@ -458,9 +428,9 @@
         </select>
         <select id="priceRangeFilter" onchange="renderFleet()">
           <option value="all" data-t="price_all">All prices</option>
-          <option value="300" data-t="price_300">Up to 300 MAD / per day</option>
-          <option value="600" data-t="price_600">Up to 600 MAD / per day</option>
-          <option value="1200" data-t="price_1200">Up to 1200 MAD / per day</option>
+          <option value="300" data-t="price_300">Up to 300 MAD / day</option>
+          <option value="600" data-t="price_600">Up to 600 MAD / day</option>
+          <option value="1200" data-t="price_1200">Up to 1200 MAD / day</option>
         </select>
         <select id="priceSort" onchange="renderFleet()">
           <option value="default" data-t="sort_default">Default order</option>
@@ -592,6 +562,12 @@
   </section>
 
   <section class="page" id="page-confirmation"><div class="wrap"><div class="card" id="confirmBox"></div></div></section>
+  <section class="page" id="page-locations"><div class="wrap"><button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button><h2 class="fleet-title" style="margin:8px 0 18px;"><span data-t="ft_locations"></span></h2><div id="locationsContainer"></div></div></section>
+  <section class="page" id="page-location-detail"><div class="wrap"><button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('locations')" data-t="back"></button><div class="card" id="locDetailContainer"></div></div></section>
+  <section class="page" id="page-about"><div class="wrap"><button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button><h2 class="fleet-title" style="margin:8px 0 18px;"><span data-t="ft_about_us"></span></h2><div class="card" id="aboutContainer"></div></div></section>
+  <section class="page" id="page-faq"><div class="wrap"><button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button><h2 class="fleet-title" style="margin:8px 0 18px;"><span data-t="ft_faq"></span></h2><div class="card" id="faqContainer"></div></div></section>
+  <section class="page" id="page-support"><div class="wrap"><button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button><h2 class="fleet-title" style="margin:8px 0 18px;"><span data-t="ft_support"></span></h2><div class="card" id="supportContainer"></div></div></section>
+  <section class="page" id="page-terms"><div class="wrap"><button type="button" class="back-btn" style="background:#e5e7eb;color:#111827;" onclick="goPage('fleet')" data-t="back"></button><h2 class="fleet-title" style="margin:8px 0 18px;"><span id="termsPageTitle" data-t="ft_terms"></span></h2><div class="card" id="termsContainer"></div></div></section>
   <section class="page" id="page-admin"><div class="wrap"><div class="card"><h2 style="margin-top:0;" data-t="admin"></h2><div id="adminList"></div></div></div></section>
 
   <div class="sticky-res" id="stickyRes">
@@ -609,7 +585,60 @@
     </div>
   </div>
 
-  <footer><div class="ft-copy">© 2008 – 2027 Sovana Car. All Rights Reserved.</div></footer>
+  <footer>
+    <div class="ft-inner">
+      <div class="ft-logo">Sovana<span>Car</span><small data-t="tagline">Drive more Pay less</small></div>
+      <p class="ft-about" data-t="ft_about"></p>
+      <div class="ft-grid">
+        <div>
+          <div class="ft-col-title" data-t="ft_help"></div>
+          <ul class="ft-links">
+            <li><button type="button" onclick="goPage('faq')" data-t="ft_faq"></button></li>
+            <li><button type="button" onclick="goPage('support')" data-t="ft_support"></button></li>
+            <li><button type="button" onclick="goPage('about')" data-t="ft_about_us"></button></li>
+            <li><button type="button" onclick="goPage('locations')" data-t="ft_locations"></button></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ft-col-title" data-t="ft_dest"></div>
+          <ul class="ft-links">
+            <li><button type="button" onclick="openLocationDetail('Casablanca Airport (CMN)')" data-t="loc_cmn"></button></li>
+            <li><button type="button" onclick="openLocationDetail('Marrakech Airport (RAK)')" data-t="loc_rak"></button></li>
+            <li><button type="button" onclick="openLocationDetail('Rabat Airport (RBA)')" data-t="loc_rba"></button></li>
+            <li><button type="button" onclick="openLocationDetail('Tangier Airport (TNG)')" data-t="loc_tng"></button></li>
+            <li><button type="button" onclick="openLocationDetail('Agadir Airport (AGA)')" data-t="loc_aga"></button></li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-bottom:22px;">
+        <div class="ft-col-title" data-t="ft_company"></div>
+        <ul class="ft-links">
+          <li><button type="button" onclick="goPage('fleet')" data-t="ft_fleet"></button></li>
+          <li><button type="button" onclick="goPage('fleet')" data-t="ft_deals"></button></li>
+          <li><button type="button" onclick="renderTermsPage(); goPage('terms');" data-t="ft_conditions"></button></li>
+          <li><a href="https://wa.me/212601974395" target="_blank" rel="noopener" data-t="ft_contact"></a></li>
+          <li><button type="button" onclick="goPage('admin')" data-t="admin"></button></li>
+        </ul>
+      </div>
+      <div class="ft-legal-box">
+        <button type="button" onclick="renderTermsPage(); goPage('terms');" data-t="ft_terms"></button>
+        <button type="button" onclick="openPrivacyPage()" data-t="ft_privacy"></button>
+        <button type="button" onclick="openCookiesPage()" data-t="ft_cookies"></button>
+      </div>
+      <div class="ft-socials">
+        <a class="soc-btn" style="background:#1877f2;" href="#" onclick="event.preventDefault()">f</a>
+        <a class="soc-btn" style="background:#c13584;" href="#" onclick="event.preventDefault()">◎</a>
+        <a class="soc-btn" style="background:#0a66c2;" href="#" onclick="event.preventDefault()">in</a>
+        <a class="soc-btn" style="background:#ff0000;" href="#" onclick="event.preventDefault()">▶</a>
+        <a class="soc-btn" style="background:#1da1f2;" href="#" onclick="event.preventDefault()">𝕏</a>
+        <a class="soc-btn" style="background:#e60023;" href="#" onclick="event.preventDefault()">P</a>
+        <a class="soc-btn" style="background:#25d366;" href="https://wa.me/212601974395" target="_blank" rel="noopener">✆</a>
+      </div>
+      <div class="ft-copy" data-t="ft_copy"></div>
+    </div>
+  </footer>
+
+  <button class="info-fab" onclick="goPage('support')">i</button>
 
   <script>
     const FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="150"><rect width="320" height="150" rx="12" fill="#e5e7eb"/><text x="160" y="80" text-anchor="middle" font-family="Arial" font-size="16" fill="#374151">Sovana Car</text></svg>');
@@ -716,7 +745,28 @@
         info_required_err:"Please fill in all fields.",
         rev_order:"ORDER DETAILS", rev_vehicle:"Vehicle", rev_duration:"Duration", rev_pickup:"Pickup", rev_return:"Return", rev_amount:"Amount",
         rev_ins_extras:"INSURANCE & EXTRAS", rev_ins:"Insurance", rev_extras:"Extras", rev_customer:"CUSTOMER INFORMATION",
-        total_for_trip:"Total for {n} day(s)", avg_day:"Avg {p} MAD/day", discount_badge:"{d}% duration discount"
+        total_for_trip:"Total for {n} day(s)", avg_day:"Avg {p} MAD/day", discount_badge:"-{d}% duration discount",
+        ft_about:"Our goal is to provide the best service and the most competitive rental prices without sacrificing quality.",
+        ft_help:"Help & Information", ft_faq:"FAQ", ft_support:"Help/Support", ft_about_us:"About us", ft_locations:"Locations",
+        ft_dest:"TOP DESTINATIONS", ft_company:"COMPANY & BOOKING", ft_fleet:"Car Fleet", ft_deals:"Deals & Promotions",
+        ft_conditions:"Rental Conditions", ft_contact:"Contact Us", ft_terms:"Terms and conditions", ft_privacy:"Privacy policy", ft_cookies:"Cookies",
+        ft_copy:"© 2008 – 2027 Sovana Car. All Rights Reserved.",
+        about_body:"Sovana Car offers transparent MAD car rentals across Casablanca, CMN, Rabat, Marrakech, Tangier, and Agadir.",
+        about_quote:"“Drive more, Pay less — instant WhatsApp confirmation.”",
+        locations_list:[
+          { type:"✈", name:"Casablanca Mohammed V Airport (CMN)", desc:"Office near Nouaceur with 24/7 support." },
+          { type:"⌖", name:"Casablanca City Center", desc:"Downtown delivery with 24/7 support." },
+          { type:"✈", name:"Marrakech Menara Airport (RAK)", desc:"Delivery by agreement (no airport desk)." },
+          { type:"✈", name:"Rabat-Salé Airport (RBA)", desc:"Delivery by agreement (no airport desk)." },
+          { type:"✈", name:"Tangier Ibn Battouta Airport (TNG)", desc:"Delivery by agreement (no airport desk)." },
+          { type:"✈", name:"Agadir Al Massira Airport (AGA)", desc:"Delivery by agreement (no airport desk)." }
+        ],
+        faq_list:[
+          { q:"What documents do I need?", a:"Valid driver's license (1+ year) and ID/passport." },
+          { q:"Minimum age?", a:"21 years old for most categories." },
+          { q:"Security deposit?", a:"Depends on Basic or Premium insurance." }
+        ],
+        support_intro:"24/7 WhatsApp assistance: +212 601 974 395."
       },
       fr: {
         dir:"ltr", tagline:"Roulez plus, payez moins", search_title:"Où et quand avez-vous besoin du véhicule ?",
@@ -747,7 +797,15 @@
         info_required_err:"Veuillez remplir tous les champs.",
         rev_order:"DÉTAILS DE COMMANDE", rev_vehicle:"Véhicule", rev_duration:"Durée", rev_pickup:"Prise en charge", rev_return:"Retour", rev_amount:"Montant",
         rev_ins_extras:"ASSURANCE & OPTIONS", rev_ins:"Assurance", rev_extras:"Options", rev_customer:"INFORMATIONS CLIENT",
-        total_for_trip:"Total pour {n} jour(s)", avg_day:"Moy. {p} MAD/j", discount_badge:"Remise -{d}%"
+        total_for_trip:"Total pour {n} jour(s)", avg_day:"Moy. {p} MAD/j", discount_badge:"Remise -{d}%",
+        ft_about:"Service fiable et tarifs compétitifs au Maroc.", ft_help:"Aide & Informations", ft_faq:"FAQ", ft_support:"Aide / Support",
+        ft_about_us:"À propos", ft_locations:"Agences", ft_dest:"TOP DESTINATIONS", ft_company:"SOCIÉTÉ & RÉSERVATION",
+        ft_fleet:"Flotte", ft_deals:"Offres", ft_conditions:"Conditions", ft_contact:"Contact",
+        ft_terms:"Conditions générales", ft_privacy:"Confidentialité", ft_cookies:"Cookies",
+        ft_copy:"© 2008 – 2027 Sovana Car. Tous droits réservés.",
+        about_body:"Sovana Car propose la location au Maroc avec support 24/7.", about_quote:"« Drive more, Pay less. »",
+        locations_list:[{ type:"✈", name:"Aéroport Mohammed V (CMN)", desc:"Près de Nouaceur, support 24/7." }],
+        faq_list:[{ q:"Documents requis ?", a:"Permis valide et CIN/passeport." }], support_intro:"Support WhatsApp 24/7 : +212 601 974 395."
       },
       ar: {
         dir:"rtl", tagline:"قد أكثر وادفع أقل", search_title:"متى وأين تحتاج السيارة؟",
@@ -778,7 +836,19 @@
         info_required_err:"يرجى تعبئة جميع الحقول.",
         rev_order:"تفاصيل الطلب", rev_vehicle:"السيارة", rev_duration:"المدة", rev_pickup:"الاستلام", rev_return:"الإرجاع", rev_amount:"المبلغ",
         rev_ins_extras:"التأمين والإضافات", rev_ins:"التأمين", rev_extras:"الإضافات", rev_customer:"معلومات الزبون",
-        total_for_trip:"المجموع لـ {n} يوم", avg_day:"المتوسط {p} درهم/يوم", discount_badge:"خصم مدة -{d}%"
+        total_for_trip:"المجموع لـ {n} يوم", avg_day:"المتوسط {p} درهم/يوم", discount_badge:"خصم مدة -{d}%",
+        ft_about:"هدفنا تقديم أفضل خدمة وأفضل أسعار الكراء في المغرب.", ft_help:"المساعدة والمعلومات", ft_faq:"الأسئلة الشائعة",
+        ft_support:"المساعدة / الدعم", ft_about_us:"من نحن", ft_locations:"الفروع", ft_dest:"أهم الوجهات",
+        ft_company:"الشركة والحجز", ft_fleet:"الأسطول", ft_deals:"العروض", ft_conditions:"شروط الكراء",
+        ft_contact:"اتصل بنا", ft_terms:"الشروط والأحكام", ft_privacy:"سياسة الخصوصية", ft_cookies:"ملفات تعريف الارتباط",
+        ft_copy:"© 2008 – 2027 Sovana Car. جميع الحقوق محفوظة.",
+        about_body:"سوفانا كارز خدمة لكراء السيارات في المغرب بدعم متواصل 24/7.", about_quote:"«Drive more, Pay less.»",
+        locations_list:[
+          { type:"✈", name:"مطار الدار البيضاء محمد الخامس (CMN)", desc:"مكتبنا بالقرب من المطار (النواصر) ودعم 24/7." },
+          { type:"⌖", name:"مدينة الدار البيضاء", desc:"تسليم في وسط الدار البيضاء." }
+        ],
+        faq_list:[{ q:"ما الوثائق المطلوبة؟", a:"رخصة سياقة سارية وبطاقة وطنية أو جواز سفر." }],
+        support_intro:"دعم متواصل 24/7 عبر واتساب: +212 601 974 395."
       },
       es: {
         dir:"ltr", tagline:"Conduce más, paga menos", search_title:"¿Cuándo y dónde necesitas el coche?",
@@ -805,7 +875,14 @@
         lbl_license:"Licencia", lbl_issue_date:"Emisión", lbl_valid_until:"Validez", lbl_id_doc:"DNI / Pasaporte",
         info_required_err:"Completa todo.", rev_order:"PEDIDO", rev_vehicle:"Vehículo", rev_duration:"Duración", rev_pickup:"Recogida",
         rev_return:"Devolución", rev_amount:"Importe", rev_ins_extras:"SEGURO Y EXTRAS", rev_ins:"Seguro", rev_extras:"Extras", rev_customer:"CLIENTE",
-        total_for_trip:"Total {n} día(s)", avg_day:"Prom. {p} MAD/d", discount_badge:"-{d}%"
+        total_for_trip:"Total {n} día(s)", avg_day:"Prom. {p} MAD/d", discount_badge:"-{d}%",
+        ft_about:"Alquiler competitivo en Marruecos.", ft_help:"Ayuda", ft_faq:"FAQ", ft_support:"Soporte", ft_about_us:"Nosotros",
+        ft_locations:"Ubicaciones", ft_dest:"DESTINOS", ft_company:"EMPRESA", ft_fleet:"Flota", ft_deals:"Ofertas",
+        ft_conditions:"Condiciones", ft_contact:"Contacto", ft_terms:"Términos", ft_privacy:"Privacidad", ft_cookies:"Cookies",
+        ft_copy:"© 2008 – 2027 Sovana Car. Todos los derechos reservados.",
+        about_body:"Sovana Car con soporte 24/7.", about_quote:"“Drive more, Pay less.”",
+        locations_list:[{ type:"✈", name:"Aeropuerto Mohammed V (CMN)", desc:"Cerca de Nouaceur, 24/7." }],
+        faq_list:[{ q:"¿Documentos?", a:"Permiso válido y DNI/pasaporte." }], support_intro:"WhatsApp 24/7: +212 601 974 395."
       },
       zh: {
         dir:"ltr", tagline:"畅行更省心", search_title:"何时何地需要用车？",
@@ -832,7 +909,14 @@
         lbl_license:"驾照", lbl_issue_date:"签发日", lbl_valid_until:"有效期", lbl_id_doc:"证件号",
         info_required_err:"请填写完整。", rev_order:"订单", rev_vehicle:"车辆", rev_duration:"租期", rev_pickup:"取车",
         rev_return:"还车", rev_amount:"金额", rev_ins_extras:"保险与附加", rev_ins:"保险", rev_extras:"附加", rev_customer:"客户",
-        total_for_trip:"{n} 天总价", avg_day:"均价 {p} MAD/天", discount_badge:"-{d}%"
+        total_for_trip:"{n} 天总价", avg_day:"均价 {p} MAD/天", discount_badge:"-{d}%",
+        ft_about:"摩洛哥全境高性价比租车。", ft_help:"帮助", ft_faq:"常见问题", ft_support:"支持", ft_about_us:"关于我们",
+        ft_locations:"门店", ft_dest:"热门目的地", ft_company:"公司与预订", ft_fleet:"车队", ft_deals:"优惠",
+        ft_conditions:"条款", ft_contact:"联系", ft_terms:"条款与条件", ft_privacy:"隐私政策", ft_cookies:"Cookie",
+        ft_copy:"© 2008 – 2027 Sovana Car. 保留所有权利。",
+        about_body:"Sovana Car 24/7 服务。", about_quote:"“Drive more, Pay less.”",
+        locations_list:[{ type:"✈", name:"卡萨布兰卡穆罕默德五世机场 (CMN)", desc:"24/7 服务。" }],
+        faq_list:[{ q:"需要什么证件？", a:"有效驾照和身份证/护照。" }], support_intro:"WhatsApp 24/7: +212 601 974 395。"
       }
     };
 
@@ -908,12 +992,7 @@
       document.getElementById("tripDurationLine").textContent = `${searchState.pickupDate} ${searchState.pickupTime} — ${searchState.returnDate} ${searchState.returnTime} (${calc.days}d${calc.discountPct ? ` · -${calc.discountPct}%` : ""})`;
     }
 
-    function submitSearchAndShowFleet() {
-      syncSearchFromInputs();
-      renderFleet();
-      goPage("fleet");
-    }
-
+    function submitSearchAndShowFleet() { syncSearchFromInputs(); renderFleet(); goPage("fleet"); }
     function toggleLang() { document.getElementById("langMenu").classList.toggle("open"); }
     function setLang(l) {
       lang = l;
@@ -922,15 +1001,13 @@
       document.querySelectorAll(".lang-opt").forEach(b => b.classList.toggle("active", b.dataset.l === l));
       document.querySelectorAll("[data-t]").forEach(el => { if (DICT[l][el.dataset.t]) el.textContent = DICT[l][el.dataset.t]; });
       document.getElementById("langMenu").classList.remove("open");
-      syncSearchFromInputs(); renderFleet(); renderInsurance(); renderExtras(); updateStickyBar(); renderStepper(currentPage);
+      syncSearchFromInputs(); renderFleet(); renderLocationsPage(); renderAboutPage(); renderFaqPage(); renderSupportPage(); renderTermsPage();
+      renderInsurance(); renderExtras(); updateStickyBar(); renderStepper(currentPage);
     }
     function toggleDrawer(o) { document.getElementById("drawer").classList.toggle("open", o); }
     function nav(p) { toggleDrawer(false); goPage(p); }
     function toggleFilter() { document.getElementById("filterPanel").classList.toggle("open"); }
-    function toggleDropoff() {
-      document.getElementById("dropoffWrap").style.display = document.getElementById("diffDrop").checked ? "block" : "none";
-      syncSearchFromInputs();
-    }
+    function toggleDropoff() { document.getElementById("dropoffWrap").style.display = document.getElementById("diffDrop").checked ? "block" : "none"; syncSearchFromInputs(); }
 
     function goPage(p) {
       currentPage = p;
@@ -1099,6 +1176,42 @@
       `).join("");
     }
 
+    function renderLocationsPage() {
+      const list = DICT[lang].locations_list || [];
+      document.getElementById("locationsContainer").innerHTML = list.map(l => `
+        <div class="loc-card">
+          <div class="loc-head"><span class="loc-ico">${l.type}</span><h3 class="loc-title">${l.name}</h3></div>
+          <p class="loc-desc">${l.desc}</p>
+          <button type="button" class="book-btn" onclick="openLocationDetail('${l.name.replace(/'/g,"\\'")}')">${DICT[lang].book_now}</button>
+        </div>
+      `).join("");
+    }
+    function openLocationDetail(name) {
+      const box = document.getElementById("locDetailContainer");
+      box.innerHTML = `<h3 style="margin-top:0;">${name}</h3><p style="color:#374151;">24/7 delivery and WhatsApp coordination across Morocco.</p><button type="button" class="btn-green" onclick="goPage('search')">${DICT[lang].show_cars_btn}</button>`;
+      goPage("location-detail");
+    }
+    function renderAboutPage() { document.getElementById("aboutContainer").innerHTML = `<h3 style="margin-top:0;">Sovana Car</h3><p>${DICT[lang].about_body}</p><blockquote class="about-quote">${DICT[lang].about_quote}</blockquote>`; }
+    function renderFaqPage() {
+      const box = document.getElementById("faqContainer"), list = DICT[lang].faq_list || [];
+      box.innerHTML = list.map((it, i) => `<div class="faq-item ${i===0?"open":""}"><button type="button" class="faq-q"><span>${it.q}</span><span>${i===0?"−":"+"}</span></button><div class="faq-a">${it.a}</div></div>`).join("");
+      box.querySelectorAll(".faq-q").forEach(b => b.addEventListener("click", () => { const p = b.closest(".faq-item"); b.lastElementChild.textContent = p.classList.toggle("open") ? "−" : "+"; }));
+    }
+    function renderSupportPage() { document.getElementById("supportContainer").innerHTML = `<p>${DICT[lang].support_intro}</p>`; }
+    function renderTermsPage() {
+      document.getElementById("termsPageTitle").textContent = DICT[lang].ft_terms;
+      document.getElementById("termsContainer").innerHTML = `<h3>Terms & Conditions</h3><ul><li>Valid driver's license (12+ months) and minimum age 21.</li><li>No driving outside Morocco without written permission.</li></ul>`;
+    }
+    function openPrivacyPage() {
+      document.getElementById("termsPageTitle").textContent = DICT[lang].ft_privacy;
+      document.getElementById("termsContainer").innerHTML = `<h3>Privacy Policy</h3><p>Booking data is used strictly for WhatsApp coordination.</p>`;
+      goPage("terms");
+    }
+    function openCookiesPage() {
+      document.getElementById("termsPageTitle").textContent = DICT[lang].ft_cookies;
+      document.getElementById("termsContainer").innerHTML = `<h3>Cookies</h3><p>Local storage saves language and booking history.</p>`;
+      goPage("terms");
+    }
     function renderAdmin() {
       const box = document.getElementById("adminList");
       if (!bookings.length) { box.innerHTML = "<p style='color:var(--muted);'>No bookings yet.</p>"; return; }
